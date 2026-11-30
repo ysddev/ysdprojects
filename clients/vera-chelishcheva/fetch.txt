@@ -10,3 +10,8 @@ img/angel.jpg https://i.ytimg.com/vi/nTPyzUS9JMM/maxresdefault.jpg
 img/kurds.jpg https://i.ytimg.com/vi/SrDAVHiiurk/maxresdefault.jpg
 img/check.jpg https://i.ytimg.com/vi/2-kxO63_Uo8/maxresdefault.jpg
 img/antonov.jpg https://drive.google.com/thumbnail?id=1oWXqODZq4cdtFxI6kGXcmZrXAqHPqVD7&sz=w1280
+img/stalin.jpg https://i.ytimg.com/vi/zwO25Sdul-4/maxresdefault.jpg
+img/mikhoels.jpg https://i.ytimg.com/vi/fAn9X5aLqqU/maxresdefault.jpg
+img/chernobyl.jpg https://i.ytimg.com/vi/8vhiWr3KFUo/maxresdefault.jpg
+img/doctors.jpg https://i.ytimg.com/vi/TJUVDORG7WA/maxresdefault.jpg
+img/ulyukaev.jpg https://i.ytimg.com/vi/dwrFdS36tzk/maxresdefault.jpg
