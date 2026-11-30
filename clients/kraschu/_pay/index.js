@@ -2,7 +2,7 @@
 // Переменные окружения (задаются в настройках функции, НЕ в коде):
 //   YK_SHOP_ID     — shopId из ЮKassa
 //   YK_SECRET      — секретный ключ live_…
-//   TOKEN_SECRET   — любая длинная случайная строка (подпись ссылки доступа)
+//   TOKEN_SECRET   — необязательно: своя строка для подписи ссылки доступа (по умолчанию выводится из YK_SECRET)
 //   SITE           — адрес сайта, напр. https://ysdprojects.space/clients/kraschu
 //   SEND_RECEIPT   — "1", если в ЮKassa подключены чеки (54-ФЗ), иначе "0"
 const crypto = require('crypto');
@@ -13,7 +13,7 @@ const ITEMS = {
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Content-Type': 'application/json; charset=utf-8' };
 const reply = (code, obj) => ({ statusCode: code, headers: CORS, body: JSON.stringify(obj) });
 const auth = () => 'Basic ' + Buffer.from(process.env.YK_SHOP_ID + ':' + process.env.YK_SECRET).toString('base64');
-const sign = (s) => crypto.createHmac('sha256', process.env.TOKEN_SECRET).update(s).digest('base64url').slice(0, 32);
+const sign = (s) => crypto.createHmac('sha256', process.env.TOKEN_SECRET || ('kr:' + process.env.YK_SECRET)).update(s).digest('base64url').slice(0, 32);
 
 async function yk(path, opts = {}) {
   const r = await fetch('https://api.yookassa.ru/v3' + path, { ...opts, headers: { Authorization: auth(), 'Content-Type': 'application/json', ...(opts.headers || {}) } });

@@ -93,7 +93,7 @@ input{font:inherit;font-size:18px;padding:14px 16px;border:1px solid #d9d0c4;bor
 </style>
 </head>
 <body>
-<header class="top"><a class="logo" href="./">Крашу сама</a><span class="mock">Макет оплаты</span></header>
+<header class="top"><a class="logo" href="./">Крашу сама</a></header>
 <main class="pay">
   <section class="l">
     <div class="swatches rv" aria-hidden="true"><i style="background:var(--l5)"></i><i style="background:var(--l7)"></i><i style="background:var(--l8)"></i><i style="background:var(--l9)"></i><i style="background:#fff;border:1px solid #e6dccd"></i></div>
@@ -125,7 +125,7 @@ input{font:inherit;font-size:18px;padding:14px 16px;border:1px solid #d9d0c4;bor
 var ways=document.querySelectorAll('.ways button');
 [].forEach.call(ways,function(b){b.addEventListener('click',function(){[].forEach.call(ways,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});
 // PAY_API — адрес функции оплаты (_pay/README.md). Пусто — страница работает как макет без списания денег
-var PAY_API='';
+var PAY_API='https://functions.yandexcloud.net/d4erq1ttnl3ek86jbrrf';
 var consult=/[?&]item=consult/.test(location.search);
 if(PAY_API){var fn=document.querySelector('#f .fine');if(fn)fn.textContent='Оплата пройдёт на защищённой странице ЮKassa, чек придёт на почту.';}
 if(PAY_API&&/done=1/.test(location.search))document.querySelector('.pay .r').classList.add('sent');
