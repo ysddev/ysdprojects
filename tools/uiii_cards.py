@@ -39,7 +39,7 @@ def page(p):
     head = head.replace('Двусторонняя флисовая куртка — UIII', f'{p["name"]} — UIII')
     head = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(p["desc"])}">', head)
     head = head.replace('img/fleece/01-front.webp', f'img/{p["folder"]}/{p["slides"][0][0]}.webp')
-    head = head.replace('Каталог / Одежда</nav>', f'Каталог / {p["section"]}</nav>')
+    head = re.sub(r'(?:<a href="catalog.html">)?Каталог(?:</a>)? / Одежда</nav>', f'<a href="catalog.html">Каталог</a> / {p["section"]}</nav>', head)
     lt, bk = p['h1']
     slides = '\n'.join(slide(p['folder'], *s[:4], wide=(len(s) > 4 and s[4]), lazy=i > 0) for i, s in enumerate(p['slides']))
     n = len(p['slides'])
@@ -308,5 +308,97 @@ LONG['panels'] = [
           ['Стоимость изготовления пробного образца — <b>10 000 ₽</b>.', 'Разработка дизайна при заказе партии — <b>бесплатно</b>.', 'Стоимость разработки дизайна без последующего заказа партии — <b>10 000 ₽</b>.']),
 ]
 
-for p in (KOFTA, HAT, LONG):
+
+# ---------- 5. Спортивная футболка ----------
+def size_table(title, head, rows):
+    th = ''.join(f'<th>{h}</th>' for h in head)
+    tr = ''.join('              <tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>\n' for r in rows)
+    return (f'        <h3 style="grid-column:1/-1;margin:8px 0 0">{title}</h3>\n        <div class="tbl" style="grid-column:1/-1">\n          <table>\n'
+            f'            <thead><tr>{th}</tr></thead>\n            <tbody>\n{tr}            </tbody>\n          </table>\n        </div>\n')
+
+TS_HEAD = ['Размер', 'Обхват груди, см', 'Обхват талии, см', 'Рост, см', 'Ширина изделия, см', 'Длина по спинке, см']
+TSHIRT = dict(
+    file='tshirt.html', folder='tshirt', section='Одежда', name='Спортивная футболка', h1=('Спортивная', 'футболка'),
+    desc='Спортивная футболка UIII с индивидуальным дизайном: полноцветная сублимация, три материала на выбор, дизайн бесплатно при заказе партии от 30 изделий.',
+    slides=[
+        ('01-front', 'Две девушки в спортивных футболках UIII', 'light', [TITLE(5, 86, 70, 'Спортивная', 'футболка')]),
+        ('02-grid', 'Шестнадцать вариантов дизайна футболки', 'dark', [T(4, 64, 72, 'Дизайн без ограничений', 'Полноцветное окрашивание всей поверхности изделия. Фотографии, иллюстрации, топографические карты, маршруты экспедиций, географические координаты, градиенты, текстуры, логотипы и сложные графические композиции. Без ограничений по количеству и расположению элементов.', True)]),
+        ('03-materials', 'Три материала футболки крупным планом', 'dark', [
+            T(6, 3, 70, 'Три технологичных материала на выбор'),
+            T(6, 16, 64, 'Сетчатый материал', 'Лёгкая ткань с микросетчатой структурой, обеспечивающей интенсивный воздухообмен', True),
+            T(6, 40, 64, 'Материал с эффектом Soft Touch', 'Тонкая эластичная ткань с бархатистой микроворсистой поверхностью, тактильно напоминающей замшу или велюр. Исключительно мягкая и приятная к телу', True),
+            T(6, 76, 64, 'Бифлекс', 'Тонкий эластичный материал с гладкой однородной поверхностью, обеспечивающий свободу движения', True),
+        ]),
+        ('04-team', 'Беговой клуб в футболках Pushkin Running Club', 'dark', [
+            T(4, 30, 56, 'Защита от ультрафиолета', 'Дополнительная защита закрытых участков кожи при длительном пребывании на солнце.', True),
+            T(4, 54, 56, 'Антибактериальные свойства', 'Материал препятствует размножению бактерий.', True),
+            T(4, 76, 56, 'Интенсивный влагоотвод', 'Быстро отводит влагу от тела спортсмена и высыхает.', True),
+        ]),
+        ('05-rivers', 'Трое рыбаков в футболках Wild Rivers', 'dark', [T(4, 76, 62, 'Ваша идея. Наше исполнение.', 'От минималистичной символики до сложных фотографичных композиций.', True)]),
+        ('06-moto', 'Двое мотоциклистов в именных футболках', 'dark', [T(4, 80, 62, 'Без ограничений по спортивным дисциплинам', 'От горных восхождений и парусных регат до беговых соревнований.', True)]),
+    ],
+    tiers=[(30, '3 900'), (50, '3 400'), (100, '2 900'), (500, '2 600')],
+    price_notes=LONG['price_notes'],
+    tabs=LONG['tabs'],
+)
+TSHIRT['panels'] = [
+    LONG['panels'][0].replace('Функциональная спортивная футболка с длинным рукавом (лонгслив, рашгард) с индивидуальным дизайном.',
+                              'Функциональная спортивная футболка с коротким рукавом и индивидуальным дизайном.')
+                     .replace('защищает кожу от ультрафиолета', 'защищает закрытые участки кожи от ультрафиолета')
+                     .replace('парусного спорта, бега', 'парусного спорта, сёрфинга, бега'),
+    plain_ul(['Эргономичный спортивный крой.', 'Универсальные лекала унисекс.', 'Рукав реглан, обеспечивающий свободу движения в области плечевого пояса.', 'Эластичный материал, не сковывающий движения.', 'Универсальный первый слой спортивной экипировки.', 'Возможность выбора одного из трёх технологичных материалов.', 'Сублимационная технология окрашивания всей поверхности ткани.', 'Неограниченное количество графических элементов в рамках единого дизайна.', 'Возможность нанесения фотографий, иллюстраций, карт, маршрутов, градиентов, логотипов, надписей и сложных графических композиций.']),
+    '      <div class="size" style="grid-template-columns:1fr">\n'
+    '        <div class="size-head"><b>Размерная сетка</b><span>Изделие унисекс. Единая размерная линейка для мужчин и женщин.</span></div>\n'
+    + size_table('Женская футболка', TS_HEAD, [('XS-S (RUS 44)', '87-94', '63-70', '164-170', '47,3', '63'), ('M (RUS 48)', '94-100', '70-77', '168-175', '49', '63,5'),
+                                               ('L (RUS 50-52)', '100-106', '77-87', '170-176', '50,8', '64'), ('2XL (RUS 54)', '109-114', '90-95', '170-176', '54,3', '64,5')])
+    + size_table('Мужская футболка', TS_HEAD, [('S (RUS 48)', '94-98', '82-86', '170-176', '52,9', '69'), ('M (RUS 50)', '98-102', '86-89', '170-176', '54,6', '71'),
+                                               ('L (RUS 54)', '102-108', '89-96', '176-183', '56,3', '73'), ('XL (RUS 58)', '108-118', '96-105', '183-190', '58,1', '75'),
+                                               ('2XL (RUS 58-60)', '118-123', '106-113', '183-190', '60', '77'), ('3XL (RUS 62-64)', '123-130', '113-120', '183-190', '65', '79')])
+    + '      </div>',
+    LONG['panels'][3],
+    LONG['panels'][4],
+]
+
+CATALOG = [
+    ('Одежда', [('fleece.html', 'fleece/01-front', 'Двусторонняя флисовая куртка', '13 900'), ('hoodie.html', 'kofta/01-front', 'Флисовая кофта', '10 900'),
+                ('longsleeve.html', 'longsleeve/01-team', 'Спортивный лонгслив', '4 300'), ('tshirt.html', 'tshirt/01-front', 'Спортивная футболка', '3 900')]),
+    ('Аксессуары', [('beanie.html', 'hat/01-front', 'Флисовая шапка', '990')]),
+]
+
+CATALOG_CSS = """<style>
+.cat{padding-top:8px;padding-bottom:24px}
+.cat h2{font-size:clamp(22px,2.4vw,30px);font-weight:300;letter-spacing:-.02em;border-bottom:1.5px solid var(--espresso);padding-bottom:12px;margin:40px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 24px}
+.item{text-decoration:none;color:inherit;display:block}
+.item figure{margin:0;aspect-ratio:3/4;overflow:hidden;background:#eef0f1;border-radius:6px}
+.item img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s ease}
+.item:hover img{transform:scale(1.03)}
+.item b{display:block;font-weight:500;font-size:18px;margin-top:12px;color:var(--espresso)}
+.item span{font-size:14px;color:var(--ink-soft)}
+.item:focus-visible{outline:2px solid var(--espresso);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.item img{transition:none}}
+</style>
+</head>"""
+
+
+def catalog():
+    head = HEAD.replace('Двусторонняя флисовая куртка — UIII', 'Каталог — UIII')
+    head = re.sub(r'<meta name="description" content="[^"]*">',
+                  '<meta name="description" content="Каталог UIII: одежда и аксессуары для команд, экспедиций и компаний. Тиражи от 30 изделий, ваш логотип и индивидуальный дизайн.">', head)
+    head = re.sub(r'(?:<a href="catalog.html">)?Каталог(?:</a>)? / Одежда</nav>', 'Каталог</nav>', head).replace('</head>', CATALOG_CSS, 1)
+    tail = re.sub(r'<script>.*?</script>\n?', '', TAIL, flags=re.S)
+    sec = ''
+    for title, items in CATALOG:
+        tiles = ''.join(
+            f'      <a class="item" href="{h}"><figure><img src="img/{im}.webp" alt="{esc(n)}" loading="lazy"></figure>'
+            f'<b>{esc(n)}</b><span>от {pr} ₽/шт. при тираже от 30 изделий</span></a>\n' for h, im, n, pr in items)
+        sec += f'    <h2>{title}</h2>\n    <div class="grid">\n{tiles}    </div>\n'
+    main = ('<main>\n  <div class="wrap2"><h1 class="name"><span class="lt">Каталог</span><span class="bk">UIII</span></h1></div>\n'
+            f'  <section class="wrap2 cat" aria-label="Каталог изделий">\n{sec}  </section>\n{ORDER}')
+    (D / 'catalog.html').write_text(head + main + tail)
+    print('ok catalog.html')
+
+
+for p in (KOFTA, HAT, LONG, TSHIRT):
     page(p)
+catalog()
