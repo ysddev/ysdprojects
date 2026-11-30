@@ -100,7 +100,7 @@ input{font:inherit;font-size:18px;padding:14px 16px;border:1px solid #d9d0c4;bor
     <h1 class="rv" style="--d:1">Урок «Крашу сама»</h1>
     <p class="lead2 rv" style="--d:2">Как стать блондинкой с длинными, роскошными волосами и сохранить качество волос.</p>
     <p class="kk rv" style="--d:3">Видеоурок по шагам</p>
-    <ul class="rv" style="--d:3"><li>Осветление без обламывания, нанесение себе самой</li><li>Список средств под ваш исходный цвет</li><li>Рекомендации по уходу</li><li>Доступ сразу после оплаты, ссылка придёт на почту</li></ul>
+    <ul class="rv" style="--d:3"><li>Осветление без обламывания, нанесение себе самой</li><li>Список средств под ваш исходный цвет</li><li>Рекомендации по уходу</li><li>Доступ сразу после оплаты, без ожидания</li></ul>
     <p class="sum rv" style="--d:3">2 990 ₽</p><p class="fine rv" style="--d:3;margin-top:-10px">Стартовая цена до 15 декабря, потом 3 990 ₽</p>
   </section>
   <section class="r">
@@ -127,7 +127,7 @@ var ways=document.querySelectorAll('.ways button');
 // PAY_API — адрес функции оплаты (_pay/README.md). Пусто — страница работает как макет без списания денег
 var PAY_API='https://functions.yandexcloud.net/d4erq1ttnl3ek86jbrrf';
 var consult=/[?&]item=consult/.test(location.search);
-if(PAY_API){var fn=document.querySelector('#f .fine');if(fn)fn.textContent='Оплата пройдёт на защищённой странице ЮKassa, чек придёт на почту.';}
+if(PAY_API){var fn=document.querySelector('#f .fine');if(fn)fn.textContent='Оплата пройдёт на защищённой странице ЮKassa.';}
 if(PAY_API&&/done=1/.test(location.search))document.querySelector('.pay .r').classList.add('sent');
 if(consult){document.title='Оплата консультации · Крашу сама';
   document.querySelector('.pay h1').textContent='Личная консультация';
@@ -140,7 +140,7 @@ if(consult){document.title='Оплата консультации · Крашу 
 }
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
   var em=this.querySelector('[name=email]').value.trim(),err=document.getElementById('err');
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Проверьте почту: на неё придёт доступ к уроку';return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Проверьте адрес почты';return}
   if(!this.querySelector('[name=agree]').checked){err.textContent='Отметьте согласие с офертой, чтобы перейти к оплате';return}
   err.textContent='';var go=document.getElementById('go');go.disabled=true;go.classList.add('busy');
   try{sessionStorage.setItem('kr_email',em)}catch(_){}
