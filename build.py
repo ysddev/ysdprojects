@@ -239,7 +239,7 @@ SECTIONS['LS · Система 1–3'] = dict(
 .ls-sys{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
 .ls-sp{border:1px solid #24272b;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;background:#07080a}
 .ls-sp__pic{aspect-ratio:1/1;background:#0d0e10;position:relative;overflow:hidden}
-.ls-sp__pic img{width:100%;height:100%;object-fit:cover;display:block}
+.ls-sp__pic img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
 .ls-sp__pic--soon{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#16181c,#050506 70%)}
 .ls-sp__word{font-size:clamp(28px,3.4vw,44px);color:#3b3f46;letter-spacing:.08em;text-transform:uppercase}
 .ls-tag{position:absolute;top:14px;left:14px;font-size:13px;line-height:1.4;padding:5px 11px;border-radius:999px;background:#e8eaed;color:#000}
