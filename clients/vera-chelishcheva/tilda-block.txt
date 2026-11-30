@@ -1,0 +1,460 @@
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --slate:#3a4859;      /* фон портрета */
+  --slate-deep:#2c3744;
+  --paper:#eceeea;      /* фотобумага */
+  --paper-2:#e2e5e0;
+  --ink:#1f2630;
+  --muted:#59616c;
+  --on-slate:#e9ecef;
+  --on-slate-muted:#b4bdc8;
+  --ochre:#c39a5d;      /* выцветшая плёнка */
+  --ochre-ink:#85592a;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --sans:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper)}
+.vc{background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+.vc a{color:inherit}
+.vc .btn{color:var(--ink)}
+.vc .btn-outline{color:var(--on-slate)}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,6vw,44px);line-height:1.12}
+h3{font-size:21px;line-height:1.3}
+p{margin:0 0 1em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:500 16px/1 var(--sans);text-decoration:none;cursor:pointer;border:0;transition:background-color .2s,color .2s}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* ---------- Первый экран ---------- */
+.hero{background:var(--slate);color:var(--on-slate);overflow:hidden}
+.hero .wrap{display:grid;padding-bottom:56px}
+.hero-photo{margin:0 -22px;position:relative;aspect-ratio:5/4;max-height:60svh}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;
+  -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%)}
+.hero-text{position:relative;margin-top:-34px}
+.hero h1{font-size:clamp(42px,11vw,76px);line-height:1;font-weight:400;font-variation-settings:"opsz" 72;letter-spacing:-.02em}
+.roles{margin:16px 0 0;font:400 15px/1.5 var(--sans);color:var(--on-slate-muted)}
+.offer{margin:22px 0 0;font-size:18px;line-height:1.5;font-style:italic;max-width:30em;color:var(--on-slate)}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:30px}
+.btn-light{background:var(--paper);color:var(--ink)}
+.btn-light:hover{background:#fff}
+.link-quiet{font:500 16px/1.4 var(--sans);color:var(--on-slate);text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--ochre)}
+
+/* ---------- Работы ---------- */
+.works{padding:64px 0 72px}
+.works h2{margin-bottom:28px}
+.works--more{padding-top:0}
+.works--more h2{padding-top:56px;border-top:1px solid #c9cdc6}
+.film{margin:0}
+.player{position:relative;aspect-ratio:16/9;background:var(--slate-deep);border-radius:6px;overflow:hidden}
+.player button{all:unset;position:absolute;inset:0;cursor:pointer}
+.player img{width:100%;height:100%;object-fit:cover;filter:saturate(.6) contrast(.96);transition:filter .3s}
+.player button:hover img,.player button:focus-visible img{filter:none}
+.player .play{position:absolute;left:12px;top:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(236,238,234,.94);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.player .play svg{width:18px;height:18px;margin-left:3px;fill:var(--ink);stroke:none}
+.film--lead .player .play{width:56px;height:56px}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film figcaption{padding-top:16px}
+.film .credit{font:400 14px/1.4 var(--sans);color:var(--ochre-ink);margin-bottom:6px}
+.film h3+p{margin-top:8px;font-size:16px;color:var(--muted)}
+.film--lead{margin-bottom:48px}
+.film--lead h3{font-size:clamp(23px,4.6vw,30px);line-height:1.25}
+.film--lead h3+p{font-size:17px}
+.film-grid{display:grid;gap:44px}
+
+/* ---------- Обо мне ---------- */
+.about{background:var(--paper-2);padding:64px 0}
+.about .wrap{display:grid;gap:28px;align-items:center}
+.about img{width:100%;height:auto;border-radius:6px}
+.about p{font-size:22px;line-height:1.5}
+.about h2{margin-bottom:18px}
+
+/* ---------- Направления ---------- */
+.services{padding:72px 0 24px}
+.services>.wrap>h2{margin-bottom:12px;max-width:14em}
+.service{display:grid;gap:24px;padding:44px 0;border-top:1px solid #c9cdc6}
+.services>.wrap>h2+.service{border-top:0}
+.service img{width:100%;height:auto;border-radius:6px}
+.service h3{font-size:clamp(25px,5vw,32px);line-height:1.2;margin-bottom:16px}
+.service .lead{font-size:18px}
+details{margin-top:4px}
+summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:500 15px/1.4 var(--sans);color:var(--ochre-ink);list-style:none;padding:6px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+details[open] summary .more{display:none}
+details:not([open]) summary .less{display:none}
+details>div{padding-top:14px}
+
+/* ---------- Как мы работаем ---------- */
+.approach{padding:24px 0 80px}
+.approach .wrap>div{border-left:2px solid var(--ochre);padding:6px 0 6px 22px;max-width:40em}
+.approach h2{margin-bottom:18px}
+.approach p{font-size:19px;line-height:1.6}
+
+/* ---------- Контакты ---------- */
+.contact{background:var(--slate);color:var(--on-slate);padding:72px 0 40px}
+.contact h2{margin-bottom:28px}
+.contact-list{display:grid;gap:12px;max-width:420px}
+.contact-list .btn{justify-content:flex-start;padding:0 22px;width:100%}
+.btn-tg{background:var(--paper);color:var(--ink)}
+.btn-outline{background:transparent;color:var(--on-slate);box-shadow:inset 0 0 0 1px rgba(233,236,239,.38)}
+.btn-outline:hover{box-shadow:inset 0 0 0 1px var(--on-slate)}
+.contact small{display:block;margin-top:14px;font:400 14px/1.5 var(--sans);color:var(--on-slate-muted)}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid rgba(233,236,239,.16);font:400 13px/1.5 var(--sans);color:var(--on-slate-muted);display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ---------- Компьютер ---------- */
+@media (min-width:860px){
+  .vc{font-size:18px}
+  .wrap{padding:0 40px}
+  .hero .wrap{grid-template-columns:1.05fr 1fr;align-items:end;padding-bottom:0;min-height:min(88vh,760px)}
+  .hero-photo{order:2;margin:0 -40px 0 0;aspect-ratio:auto;height:100%;max-height:none}
+  .hero-photo img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 80%,transparent 100%),linear-gradient(to top,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 80%,transparent 100%),linear-gradient(to top,transparent 0,#000 14%);mask-composite:intersect}
+  .hero-text{margin:0;padding:0 0 88px;align-self:center}
+  .works{padding:104px 0 112px}
+  .works--more{padding-top:0}
+  .works--more h2{padding-top:96px}
+  .offer{font-size:21px}
+  .film--lead{display:grid;grid-template-columns:1.55fr 1fr;gap:36px;align-items:end;margin-bottom:72px}
+  .film--lead figcaption{padding:0 0 6px}
+  .film-grid{grid-template-columns:repeat(3,1fr);gap:56px 32px}
+  .about{padding:96px 0}
+  .about .wrap{grid-template-columns:5fr 7fr;gap:64px}
+  .about p{font-size:26px}
+  .services{padding:104px 0 32px}
+  .service{grid-template-columns:5fr 7fr;gap:56px;padding:64px 0;align-items:start}
+  .service--flip img{order:2}
+  .service--noimg{grid-template-columns:1fr;max-width:46em}
+  .approach{padding:32px 0 112px}
+  .approach .wrap>div{padding-left:36px}
+  .contact{padding:104px 0 40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="vc"><header class="hero">
+  <div class="wrap">
+    <div class="hero-photo">
+      <img src="https://static.tildacdn.com/tila6437-3039-4831-a237-666535643737/portrait.webp" alt="Вера Челищева" width="1024" height="1024" fetchpriority="high">
+    </div>
+    <div class="hero-text">
+      <h1>Вера Челищева</h1>
+      <p class="roles">Автор книг • Создатель документальных видеовыпусков • Режиссёр монтажа</p>
+      <p class="offer">Помогаю рассказать важную для вас историю — семейную, личную или связанную с вашим делом. Из наших разговоров, съёмок и архивных материалов собираю цельный документальный фильм. Бережно — от первой встречи до готового монтажа.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#works" data-goal="works">Смотреть работы</a>
+        <a class="link-quiet" href="#contact">Связаться со мной</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="works" id="works" aria-labelledby="works-h">
+  <div class="wrap">
+    <h2 id="works-h">Работы</h2>
+
+    <figure class="film film--lead">
+      <div class="player" data-yt="p564_KG4tEo">
+        <button type="button" aria-label="Смотреть: Бабий Яр: история человека, который потерял почти всю семью">
+          <img src="https://static.tildacdn.com/tila3434-3161-4234-a232-353434626463/babiy-yar.webp" alt="" loading="lazy">
+          <span class="play"><svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+        </button>
+      </div>
+      <figcaption>
+        <div class="credit">Проект «Наследники». Автор и монтаж</div>
+        <h3>Бабий Яр: история человека, который потерял почти всю семью</h3>
+        <p>Феликсу было десять месяцев, когда в сентябре 1941 года мама села с ним в поезд и успела уехать из Киева. В фильме его семейная история переплетается с рассказом о том, как десятилетиями замалчивали трагедию Бабьего Яра.</p>
+      </figcaption>
+    </figure>
+
+    <div class="film-grid">
+      <figure class="film">
+        <div class="player" data-yt="q0Tl8Dcj1OI">
+          <button type="button" aria-label="Смотреть: Самая долгая охота израильской разведки">
+            <img src="https://static.tildacdn.com/tila3336-3638-4930-b337-646161336437/arad.webp" alt="" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </button>
+        </div>
+        <figcaption>
+          <div class="credit">Israel Intelligence. Монтаж</div>
+          <h3>Самая долгая охота израильской разведки</h3>
+          <p>Документальный фильм о поисках израильского штурмана Рона Арада, пропавшего в Ливане в 1986 году.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="film">
+        <div class="player" data-yt="iMZ1l9twzRc">
+          <button type="button" aria-label="Смотреть: Меир Лански: гангстер, которому отказал Израиль">
+            <img src="https://static.tildacdn.com/tila6465-3139-4730-b561-343836383330/lansky.webp" alt="" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </button>
+        </div>
+        <figcaption>
+          <div class="credit">Israel Intelligence. Монтаж</div>
+          <h3>Меир Лански: гангстер, которому отказал Израиль</h3>
+          <p>Документальный фильм об одном из самых влиятельных гангстеров Америки и его попытке получить израильское гражданство.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="film">
+        <div class="player" data-yt="nTPyzUS9JMM">
+          <button type="button" aria-label="Смотреть: Дело «Ангела»">
+            <img src="https://static.tildacdn.com/tila6633-3061-4662-b230-636435333562/angel.webp" alt="" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </button>
+        </div>
+        <figcaption>
+          <div class="credit">Israel Intelligence. Монтаж</div>
+          <h3>Дело «Ангела»</h3>
+          <p>Документальный фильм об Ашрафе Марване, зяте президента Египта Гамаля Абдель Насера. Накануне войны Судного дня он предупредил Израиль о готовящемся нападении. На чьей стороне был сам «Ангел»?</p>
+        </figcaption>
+      </figure>
+
+      <figure class="film">
+        <div class="player" data-yt="SrDAVHiiurk">
+          <button type="button" aria-label="Смотреть: Израиль и курды: тайный союз, о котором молчали 15 лет">
+            <img src="https://static.tildacdn.com/tila6361-3637-4361-a164-666466326338/kurds.webp" alt="" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </button>
+        </div>
+        <figcaption>
+          <div class="credit">Israel Intelligence. Монтаж</div>
+          <h3>Израиль и курды: тайный союз, о котором молчали 15 лет</h3>
+          <p>Документальный фильм о том, как Израиль тайно поддерживал курдское движение в Ираке и почему этот союз распался.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="film">
+        <div class="player" data-drive="1oWXqODZq4cdtFxI6kGXcmZrXAqHPqVD7">
+          <button type="button" aria-label="Смотреть: разговор с Антоном Антоновым-Овсеенко">
+            <img src="https://static.tildacdn.com/tila3836-3835-4535-b435-366238393965/antonov.webp" alt="" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </button>
+        </div>
+        <figcaption>
+          <div class="credit">Проект «Наследники». Автор, ведущая и монтажёр</div>
+          <h3>Гость: Антон Антонов-Овсеенко</h3>
+          <p>Разговор с сыном основателя Музея истории ГУЛАГа о том, как его отец создавал музей и что сегодня происходит с памятью о советских репрессиях.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="film">
+        <div class="player" data-yt="2-kxO63_Uo8">
+          <button type="button" aria-label="Смотреть: Агент «Чек». Как советская разведка проникла в Моссад">
+            <img src="https://static.tildacdn.com/tila3332-6535-4538-b164-323861333635/check.webp" alt="" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </button>
+        </div>
+        <figcaption>
+          <div class="credit">Israel Intelligence. Монтаж</div>
+          <h3>Агент «Чек». Как советская разведка проникла в Моссад</h3>
+          <p>Фильм о Зеэве Авни — агенте КГБ, который работал на Моссад и передавал советской разведке сведения о его операциях и агентах.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="works works--more" id="interviews" aria-labelledby="int-h">
+  <div class="wrap">
+    <h2 id="int-h">Интервью и другие выпуски</h2>
+    <div class="film-grid">
+      <figure class="film">
+        <div class="player" data-yt="zwO25Sdul-4" data-start="2500">
+          <button type="button" aria-label="Смотреть: Сталин держал её на руках. Через год она стала дочерью „врага народа“">
+            <img src="https://static.tildacdn.com/tila6661-6663-4637-b034-643364343366/stalin.webp" alt="" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </button>
+        </div>
+        <figcaption>
+          <div class="credit">Автор сценария и интервьюер</div>
+          <h3>«Сталин держал её на руках. Через год она стала дочерью „врага народа“»</h3>
+          <p>Документальный фильм об Энгельсине (Геле) Маркизовой, чья фотография со Сталиным стала символом «счастливого советского детства». После ареста и расстрела отца жизнь её семьи изменилась навсегда.</p>
+        </figcaption>
+      </figure>
+      <figure class="film">
+        <div class="player" data-yt="fAn9X5aLqqU" data-start="363">
+          <button type="button" aria-label="Смотреть: История семьи Соломона Михоэлса — глазами его единственной внучки Виктории Бишопс">
+            <img src="https://static.tildacdn.com/tila3066-3864-4739-a335-383935636564/mikhoels.webp" alt="" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </button>
+        </div>
+        <figcaption>
+          <div class="credit">Автор сценария и интервьюер</div>
+          <h3>История семьи Соломона Михоэлса — глазами его единственной внучки Виктории Бишопс</h3>
+          <p>В этом выпуске — воспоминания о сталинском терроре, убийстве Михоэлса, аресте отца композитора Моисея Вайнберга, атмосфере страха начала 1950-х и о том, как семья жила под постоянным наблюдением.</p>
+        </figcaption>
+      </figure>
+      <figure class="film">
+        <div class="player" data-yt="8vhiWr3KFUo" data-start="15">
+          <button type="button" aria-label="Смотреть: Чернобыль 40 лет спустя. Ликвидаторы, мифы и правда о катастрофе">
+            <img src="https://static.tildacdn.com/tila3165-3139-4135-b139-303433346165/chernobyl.webp" alt="" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </button>
+        </div>
+        <figcaption>
+          <div class="credit">Автор сценария и интервьюер</div>
+          <h3>«Чернобыль 40 лет спустя. Ликвидаторы, мифы и правда о катастрофе»</h3>
+          <p>Выпуск о Чернобыле глазами людей, работавших на станции после аварии. Дозиметрист Александр Купный и видеооператор Сергей Кошелев вспоминают работу в зоне и на объекте «Укрытие», страхи и мифы о катастрофе. В фильме также звучат хроника советского телевидения и разные версии причин аварии.</p>
+        </figcaption>
+      </figure>
+      <figure class="film">
+        <div class="player" data-yt="TJUVDORG7WA" data-start="6390">
+          <button type="button" aria-label="Смотреть: Дело врачей: как в СССР готовили показательный процесс и что остановило репрессии">
+            <img src="https://static.tildacdn.com/tila3431-3761-4239-b131-396532643630/doctors.webp" alt="" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </button>
+        </div>
+        <figcaption>
+          <div class="credit">Автор сценария и интервьюер</div>
+          <h3>Дело врачей: как в СССР готовили показательный процесс и что остановило репрессии</h3>
+          <p>Воспоминания Натальи Рапопорт, дочери известного учёного Якова Рапопорта, фигуранта «дела врачей» 1953 года. Аресты, страх, пропаганда, травля и жизнь после — через личную историю семьи.</p>
+        </figcaption>
+      </figure>
+      <figure class="film">
+        <div class="player" data-yt="dwrFdS36tzk">
+          <button type="button" aria-label="Смотреть: Экс-министр Улюкаев о тюрьме, новой работе и потерянном времени">
+            <img src="https://static.tildacdn.com/tila3337-3331-4466-a136-303966303735/ulyukaev.webp" alt="" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </button>
+        </div>
+        <figcaption>
+          <div class="credit">Одна из ведущих — Вера Челищева</div>
+          <h3>Экс-министр Улюкаев о тюрьме, новой работе и потерянном времени</h3>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <img src="https://static.tildacdn.com/tila3361-3834-4533-a637-663361646430/camera.webp" alt="Вера с камерой на крыше" loading="lazy" width="1200" height="802">
+    <div>
+      <h2 id="about-h">Обо мне</h2>
+      <p>Я журналист, автор книг, собственных выпусков, немного снимаю, много монтирую, люблю учиться и развиваться. Моя страсть — документалистика.</p>
+    </div>
+  </div>
+</section>
+
+<section class="services" aria-labelledby="srv-h">
+  <div class="wrap">
+    <h2 id="srv-h">О чём и для кого я снимаю</h2>
+
+    <article class="service">
+      <img src="https://static.tildacdn.com/tila3032-3531-4637-b764-326162396337/books.webp" alt="Вера среди книжных полок" loading="lazy" width="944" height="853">
+      <div>
+        <h3>Документальные семейные фильмы</h3>
+        <p class="lead">Может быть, у вас дома до сих пор хранятся старые альбомы — знаете, такие, каких уже не делают. На обороте черно-белых фотографий, потертых и где-то согнутых — имена и даты. А еще рядом в том же альбоме или ящике стола лежат старые письма и документы. И каждый раз, когда вы их достаёте, думаете: «Об этом надо успеть расспросить маму» или «Хочу, чтобы мои дети знали, каким человеком был их дед».</p>
+        <details>
+          <summary><span class="more">Читать дальше</span><span class="less">Свернуть</span></summary>
+          <div>
+            <p>Из семейных архивов и воспоминаний я собираю документальные фильмы. В центре фильма может быть судьба одного человека или история нескольких поколений. Вместе с вами мы разберём фотографии и письма, запишем ваши воспоминания и рассказы близких. Иногда одна деталь, которую помнит только кто-то из родных, помогает понять целую жизнь.</p>
+            <p>Да, самое главное. Вы сами выбираете, какую часть семейной истории рассказать в фильме, а что оставить за кадром. Мне важно, чтобы вам было спокойно на душе и во время наших разговоров, и потом, когда вы увидите фильм.</p>
+            <p>Моя задача — сохранить память вашей семьи и помочь вам передать её по наследству. А когда фильм будет готов, вы сами решите, кому его показать — только близким или широкой аудитории.</p>
+            <p>Я собираю разрозненные фотографии, домашние видео и воспоминания в цельный фильм. Возможно, вы хотите рассказать непростую — или, наоборот, счастливую — судьбу вашей мамы, отца, бабушки или дедушки. Вы чувствуете, что это важно зафиксировать, сохранить историю для себя и детей. Она живёт в вашей памяти и не отпускает.</p>
+            <p>Я очень деликатно и щепетильно отношусь к семейной памяти. Для меня важно, чтобы память о семье жила, какой бы ни была её история. А трагические судьбы особенно важно сохранить — эти люди заслуживают того, чтобы о них помнили.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="service service--flip">
+      <img src="https://static.tildacdn.com/tila3239-6565-4765-b537-663365313531/studio.webp" alt="Вера в студии рядом со старым телевизором" loading="lazy" width="1177" height="960">
+      <div>
+        <h3>Видеовыпуски и интервью для бизнеса, экспертов и личных проектов</h3>
+        <p class="lead">Я делаю видеовыпуски, в которых вы сами рассказываете о своём деле. Может быть, вы руководите большой компанией, а может работаете на себя или только запускаете проект. Даже если вы впервые перед камерой и пока не знаете, с чего начать, — начнём с разговора. Не волнуйтесь. Это не прямой эфир: можно остановиться, повторить ответ, а лишнее я уберу при монтаже.</p>
+        <details>
+          <summary><span class="more">Читать дальше</span><span class="less">Свернуть</span></summary>
+          <div>
+            <p>Я умею разговорить человека, услышать то, что он сам может считать обычной подробностью. А за ней часто скрывается самое интересное: ваш подход, ваш характер, то, ради чего вы занимаетесь этим делом. То, из-за чего у вас горят глаза. Мне важно, чтобы, рассказывая, вы сами увлеклись — и зритель это почувствовал.</p>
+            <p>Из нашего разговора я соберу видеовыпуск, в котором сохранится ваша интонация и будет виден ваш живой интерес к делу. Зритель познакомится с вами, поймёт, что вы предлагаете, и, возможно, подумает: «Вот с этим человеком я хочу работать».</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="service service--noimg">
+      <div>
+        <h3>Фильмы-поздравления без пафоса</h3>
+        <p class="lead">Создаю теплые видеоподарки к важным датам ваших родных и друзей. Никаких дежурных фраз, «сахарности» и искусственной торжественности — только та живая интонация, которая по-настоящему важна вам и вашему близкому человеку. В фильме могут звучать любимая музыка и песни, а важные для вас детали помогут показать, что делает близкого человека особенным.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="approach" aria-labelledby="ap-h">
+  <div class="wrap">
+    <div>
+      <h2 id="ap-h">Как мы работаем</h2>
+      <p>Вы — главный консультант фильма. Вы решаете, что и в какой мере рассказать, а также с кем из родных и друзей семьи поговорить. Я помогаю выстроить историю и придаю фильму интонацию, документальность и кинематографичность. Для съёмки я подберу оператора в нужной вам точке мира. Длительность и формат фильма мы определим вместе, так, чтобы вам было комфортно.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="contact" id="contact" aria-labelledby="ct-h">
+  <div class="wrap">
+    <h2 id="ct-h">Связаться со мной</h2>
+    <div class="contact-list">
+      <a class="btn btn-tg" data-goal="telegram" href="https://t.me/Chelishcheva" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Написать в Telegram
+      </a>
+      <a class="btn btn-outline" data-goal="whatsapp" href="https://wa.me/972549484411?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%92%D0%B5%D1%80%D0%B0!%20%D0%AF%20%D1%85%D0%BE%D1%82%D0%B5%D0%BB(%D0%B0)%20%D0%B1%D1%8B%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B8%D0%B4%D0%B5%D1%8E%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Написать в WhatsApp
+      </a>
+      <a class="btn btn-outline" data-goal="instagram" href="https://instagram.com/vera_chelishcheva" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+        Instagram
+      </a>
+      <button class="btn btn-outline" type="button" id="vcard" data-goal="vcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg>
+        Сохранить контакт
+      </button>
+    </div>
+    <footer>
+      <span>© Вера Челищева</span>
+      <a href="https://ysddev.com/" target="_blank" rel="noopener" style="color:inherit">Разработан с душой студией YSD DEV</a>
+    </footer>
+  </div>
+</section>
+
+
+</div>
+<script>
+document.querySelectorAll('.vc .player').forEach(function(p){
+  p.querySelector('button').addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen=true;
+    f.title=this.getAttribute('aria-label');
+    f.src=p.dataset.yt?'https://www.youtube-nocookie.com/embed/'+p.dataset.yt+'?autoplay=1&rel=0'+(p.dataset.start?'&start='+p.dataset.start:''):'https://drive.google.com/file/d/'+p.dataset.drive+'/preview';
+    p.innerHTML='';p.appendChild(f);vcGoal('video');
+  });
+});
+document.querySelectorAll('.player img').forEach(function(i){
+  i.addEventListener('error',function(){ i.style.visibility='hidden'; });
+});
+function vcGoal(n){try{var c=(window.Ya&&Ya._metrika&&Ya._metrika.getCounters)?Ya._metrika.getCounters():[];c.forEach(function(x){window.ym&&ym(x.id,'reachGoal',n)})}catch(e){}}
+document.querySelectorAll('.vc [data-goal]').forEach(function(el){el.addEventListener('click',function(){vcGoal(el.dataset.goal)})});
+document.getElementById('vcard').addEventListener('click',function(){
+  var v=['BEGIN:VCARD','VERSION:3.0','N:Челищева;Вера;;;','FN:Вера Челищева','TITLE:Видеомонтаж и видеопроекты','TEL;TYPE=CELL:+972549484411','EMAIL:verachel8@gmail.com','URL:https://instagram.com/vera_chelishcheva','END:VCARD'].join('\r\n');
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard;charset=utf-8'}));
+  a.download='Вера Челищева.vcf';document.body.appendChild(a);a.click();a.remove();
+});
+</script>
