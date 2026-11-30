@@ -11,8 +11,6 @@
 <meta property="og:image" content="https://avatars.mds.yandex.net/get-yastore/19393785/rkcfg7gmhkbj9lvzlxqldq9g2474bq5j/x1280">
 <meta name="theme-color" content="#000000">
 <style>
-@font-face{font-family:Tenor;font-weight:400;font-display:swap;src:url(fonts/tenor-sans-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:Tenor;font-weight:400;font-display:swap;src:url(fonts/tenor-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2212,U+00B3}
 @font-face{font-family:Golos;font-weight:400;font-display:swap;src:url(fonts/golos-text-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Golos;font-weight:400;font-display:swap;src:url(fonts/golos-text-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2212,U+00B3}
 @font-face{font-family:Golos;font-weight:500;font-display:swap;src:url(fonts/golos-text-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -26,8 +24,8 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--lav);outline-offset:3px;border-radius:4px}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
-h1,h2,h3{font-family:Tenor,Golos,serif;font-weight:400;letter-spacing:.01em;line-height:1.12}
-h2{font-size:clamp(30px,4vw,48px);margin-bottom:20px}
+h1,h2,h3{font-family:Golos,sans-serif;font-weight:400;letter-spacing:.03em;line-height:1.12;text-transform:uppercase}
+h2{font-size:clamp(26px,3vw,40px);margin-bottom:20px}
 .lead{color:#c9ccd1;max-width:34em}
 /* демо-плашка */
 .demo{background:#15161a;color:#c9ccd1;font-size:14px;text-align:center;padding:9px 16px}
@@ -38,7 +36,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);backdrop-filt
 .hd nav{display:flex;gap:26px;font-size:15px;color:#c9ccd1}
 .hd nav a{text-decoration:none}
 .hd nav a:hover{color:#fff}
-.logo{font-family:Tenor,serif;font-size:21px;letter-spacing:.34em;text-decoration:none;padding-left:.34em}
+.logo{font-family:Golos,sans-serif;font-size:21px;letter-spacing:.34em;text-decoration:none;padding-left:.34em}
 .hd .ic{display:flex;justify-content:flex-end;gap:18px}
 .hd .ic a{display:inline-flex;position:relative}
 .cnt{position:absolute;top:-6px;right:-8px;background:var(--moon);color:#000;font-size:11px;font-weight:500;border-radius:999px;min-width:17px;height:17px;display:none;align-items:center;justify-content:center;padding:0 4px}
@@ -50,7 +48,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);backdrop-filt
 .hero .pic{position:relative;overflow:hidden}
 .hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 50%}
 .hero .pic:before{content:"";position:absolute;inset:0 auto 0 0;width:22%;z-index:1;background:linear-gradient(90deg,#000,rgba(0,0,0,0))}
-.hero h1{font-size:clamp(40px,4.6vw,72px);max-width:9em;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,3.7vw,58px);max-width:10em;margin-bottom:20px}
 .hero p{color:#d5d7db;max-width:30em;margin-bottom:28px}
 .row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--moon);color:#000;text-decoration:none;border:0;cursor:pointer;font:500 16px/1 Golos,sans-serif;padding:18px 28px;border-radius:999px;transition:background .2s}
@@ -75,18 +73,18 @@ section{padding:112px 0}
 /* этикетка состава — главный элемент */
 .inside{background:var(--deep);border-top:1px solid var(--mist);border-bottom:1px solid var(--mist)}
 .label{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px;align-items:start}
-.mark{font-family:Tenor,serif;font-size:clamp(120px,17vw,230px);line-height:.8;color:var(--moon);letter-spacing:-.02em;margin:8px 0 28px}
+.mark{font-family:Golos,sans-serif;font-size:clamp(120px,17vw,230px);line-height:.8;color:var(--moon);letter-spacing:-.02em;margin:8px 0 28px}
 .mark sup{font-size:.42em;vertical-align:top;position:relative;top:.06em;margin-left:.02em}
 .conc{list-style:none;border-top:1px solid #3a3e44}
 .conc li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--mist)}
-.conc .v{font-family:Tenor,serif;font-size:34px;line-height:1;color:#fff;white-space:nowrap}
+.conc .v{font-family:Golos,sans-serif;font-size:34px;line-height:1;color:#fff;white-space:nowrap}
 .conc .n{color:#fff;font-weight:500}
 .conc .d{color:#a7abb1;font-size:15px}
 .conc li.zero .v{color:var(--lav)}
 /* как применять */
 .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s;margin-top:44px}
 .steps li{counter-increment:s;border-top:1px solid #3a3e44;padding-top:22px}
-.steps li:before{content:counter(s);font-family:Tenor,serif;font-size:44px;line-height:1;display:block;margin-bottom:18px;color:var(--lake)}
+.steps li:before{content:counter(s);font-family:Golos,sans-serif;font-size:44px;line-height:1;display:block;margin-bottom:18px;color:var(--lake)}
 .steps b{display:block;font-weight:500;color:#fff;margin-bottom:6px}
 .steps span{color:#b9bcc1}
 /* покупка */
@@ -98,9 +96,9 @@ section{padding:112px 0}
 .thumbs button[aria-current=true]{border-color:var(--moon)}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .pinfo{position:sticky;top:96px}
-.pinfo h2{font-size:clamp(28px,3vw,38px);margin-bottom:14px}
+.pinfo h2{font-size:clamp(22px,2.2vw,30px);margin-bottom:14px;text-transform:none;letter-spacing:0;font-weight:500}
 .price{display:flex;align-items:baseline;gap:14px;margin:18px 0 6px}
-.price b{font-family:Tenor,serif;font-weight:400;font-size:40px;color:#fff}
+.price b{font-family:Golos,sans-serif;font-weight:400;font-size:40px;color:#fff}
 .price s{color:var(--lake)}
 .pinfo .btn{width:100%;margin:22px 0 12px;padding:20px}
 .added{min-height:22px;font-size:15px;color:var(--lav)}
@@ -119,7 +117,7 @@ details p{color:#b9bcc1;padding:0 0 18px;font-size:16px}
 .sp .pic{aspect-ratio:1/1;background:#0d0e10;position:relative;overflow:hidden}
 .sp .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .sp .pic.soon{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#16181c,#050506 70%)}
-.sp .pic.soon span:not(.tag){font-family:Tenor,serif;font-size:clamp(28px,3.4vw,44px);color:#3b3f46;letter-spacing:.08em}
+.sp .pic.soon span:not(.tag){font-family:Golos,sans-serif;font-size:clamp(28px,3.4vw,44px);color:#3b3f46;letter-spacing:.08em}
 .tag{position:absolute;top:14px;left:14px;font-size:13px;padding:5px 11px;border-radius:999px;background:var(--moon);color:#000}
 .tag.s{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
 .sp .b{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1}
