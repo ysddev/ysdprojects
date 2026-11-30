@@ -43,19 +43,19 @@ header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);backdrop-filt
 .cnt.on{display:flex}
 .burger{display:none;background:none;border:0;color:inherit;cursor:pointer}
 /* первый экран */
-.hero{display:grid;align-items:stretch;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:calc(100svh - 101px);max-height:860px;background:#000}
-.hero .tx{display:flex;flex-direction:column;justify-content:flex-end;padding:56px 48px 64px max(32px,calc((100vw - 1200px)/2 + 32px))}
-.hero .pic{position:relative;overflow:hidden}
-.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 50%}
-.hero .pic:before{content:"";position:absolute;inset:0 auto 0 0;width:22%;z-index:1;background:linear-gradient(90deg,#000,rgba(0,0,0,0))}
-.hero h1{font-size:clamp(34px,3.7vw,58px);max-width:10em;margin-bottom:20px}
-.hero p{color:#d5d7db;max-width:30em;margin-bottom:28px}
+.hero{position:relative;display:flex;align-items:flex-end;min-height:max(600px,calc(46.4vw + 250px));background:#000;overflow:hidden}
+.hero .pic{position:absolute;inset:0}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.hero .pic:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000 0,#000 90px,rgba(0,0,0,.82) 190px,rgba(0,0,0,0) 330px)}
+.hero .tx{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;padding-bottom:44px}
+.hero h1{font-size:clamp(32px,3.3vw,52px);max-width:11em}
+.hero p{color:#d5d7db;max-width:30em;margin-bottom:22px;font-size:16px}
 .row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--moon);color:#000;text-decoration:none;border:0;cursor:pointer;font:500 16px/1 Golos,sans-serif;padding:18px 28px;border-radius:999px;transition:background .2s}
 .btn:hover{background:#fff}
 .ghost{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:3px;font-size:16px}
 .small{font-size:14px;color:var(--lake)}
-.hero .small{margin-top:16px}
+.hero .small{margin-top:14px;margin-bottom:0}
 /* полоса фактов */
 .facts{border-bottom:1px solid var(--mist)}
 .facts ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
@@ -144,9 +144,9 @@ footer{border-top:1px solid var(--mist);padding:44px 0 36px;color:var(--lake);fo
 @media(max-width:900px){
  .wrap{padding:0 20px}
  .hd{grid-template-columns:auto 1fr auto;height:58px}.hd nav{display:none}.burger{display:inline-flex}.logo{font-size:16px;text-align:center}
- .hero{grid-template-columns:1fr;min-height:0;max-height:none}
- .hero .pic{order:-1;aspect-ratio:4/3}.hero .pic:before{inset:auto 0 0 0;width:auto;height:30%;background:linear-gradient(0deg,#000,rgba(0,0,0,0))}
- .hero .tx{padding:24px 20px 40px}
+ .hero{display:block;min-height:0}
+ .hero .pic{position:relative;inset:auto}.hero .pic img{height:auto;aspect-ratio:1920/1434}.hero .pic:after{background:linear-gradient(0deg,#000 0,rgba(0,0,0,0) 30%)}
+ .hero .tx{grid-template-columns:1fr;gap:16px;padding-top:8px;padding-bottom:40px}
  .facts ul{grid-template-columns:1fr 1fr}.facts li{padding:16px 0;font-size:14px}.facts li+li{padding-left:0;border-left:0}.facts li:nth-child(even){padding-left:16px;border-left:1px solid var(--mist)}.facts li:nth-child(n+3){border-top:1px solid var(--mist)}
  section{padding:72px 0}
  .why,.label,.buy{grid-template-columns:1fr;gap:36px}
@@ -186,8 +186,10 @@ footer{border-top:1px solid var(--mist);padding:44px 0 36px;color:var(--lake);fo
 
 <main id="top">
 <section class="hero" style="padding:0">
-  <div class="tx">
+  <div class="pic"><img src="https://avatars.mds.yandex.net/get-yastore/19393785/rkcfg7gmhkbj9lvzlxqldq9g2474bq5j/x1920" alt="Флаконы и коробки LADOGA SKY на ночной воде под звёздами" fetchpriority="high"></div>
+  <div class="wrap tx">
     <h1>Уход за кожей без лишних этапов</h1>
+    <div>
     <p>Сыворотка с липосомальным ретинолом 0,3% — первый шаг системы LADOGA SKY. Наносите вечером, крем и тоник после неё не нужны.</p>
     <div class="row"><a class="btn" href="#buy" id="heroBuy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
   <path d="M16 10a4 4 0 0 1-8 0" />
@@ -195,8 +197,8 @@ footer{border-top:1px solid var(--mist);padding:44px 0 36px;color:var(--lake);fo
   <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" />
 </svg>Купить за 3&nbsp;000&nbsp;₽</a><a class="ghost" href="#inside">Что внутри</a></div>
     <p class="small">Сплит: 4 платежа по 750&nbsp;₽ без переплаты. Доставка по России.</p>
+    </div>
   </div>
-  <div class="pic"><img src="https://avatars.mds.yandex.net/get-yastore/19393785/rkcfg7gmhkbj9lvzlxqldq9g2474bq5j/x1920" alt="Флаконы и коробки LADOGA SKY на ночной воде под звёздами" fetchpriority="high"></div>
 </section>
 
 <div class="facts"><div class="wrap"><ul>
