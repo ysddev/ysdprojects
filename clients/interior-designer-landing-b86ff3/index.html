@@ -70,8 +70,9 @@ h3{font-size:calc(clamp(18px,1.7vw,24px) * var(--hm))}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border:1px solid var(--ink);border-radius:0;background:var(--ink);color:var(--bg);font-family:var(--uf);font-weight:var(--uw);font-size:var(--us);letter-spacing:var(--uls);text-decoration:none;text-align:center;cursor:pointer;transition:background-color .3s var(--e),color .3s var(--e),border-color .3s var(--e),transform .2s var(--e)}
 .btn:active{transform:scale(.98)}
 .btn.lt{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.hero .btn.lt{min-height:46px;padding:0 28px;background:transparent;border-color:rgba(247,244,239,.8);color:var(--paper);font-size:12px;letter-spacing:.06em}
 .lk{display:inline-flex;align-items:center;min-height:52px;font-family:var(--uf);font-weight:var(--uw);font-size:var(--us);letter-spacing:var(--uls);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-@media (hover:hover) and (pointer:fine){.btn:hover{background:transparent;color:var(--ink)}.btn.lt:hover{background:transparent;color:var(--paper)}.lk:hover{text-decoration-thickness:2px}}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:transparent;color:var(--ink)}.btn.lt:hover{background:transparent;color:var(--paper)}.hero .btn.lt:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}.lk:hover{text-decoration-thickness:2px}}
 
 /* header */
 .hd{position:fixed;inset:0 0 auto;z-index:50;color:var(--paper);transition:color .4s var(--e)}
@@ -85,8 +86,7 @@ h3{font-size:calc(clamp(18px,1.7vw,24px) * var(--hm))}
 @media (hover:hover) and (pointer:fine){.nav a:hover{text-decoration:underline;text-underline-offset:6px}}
 .logo{display:flex;align-items:center;gap:14px;justify-self:start;text-decoration:none;order:0}
 .mk{height:36px;width:auto;flex:0 0 auto}
-.mk{display:none}
-html:not([data-z]) .mk.z1,html[data-z="1"] .mk.z1,html[data-z="2"] .mk.z2,html[data-z="3"] .mk.z3{display:block}
+
 .lw{display:flex;flex-direction:column;gap:3px;line-height:1.1}
 .lw b{font-family:var(--hf);font-weight:var(--hw);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 html[data-k="2"] .lw b{font-size:18px;letter-spacing:.06em}
@@ -286,7 +286,7 @@ body{padding-bottom:84px}
 .hvw{background-image:url(img/hero-tall.jpg)}
 .hc{padding-bottom:40px}
 .acts{width:100%;flex-direction:column;gap:4px}
-.acts .btn{width:100%}
+.acts .btn{width:auto}
 .fab{display:flex}
 .row{grid-template-columns:minmax(0,1fr)}
 .mas{columns:2}
@@ -316,7 +316,7 @@ body{padding-bottom:84px}
       <a href="#steps">Этапы</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="logo" href="#top" aria-label="Ателье пространства Кристины Крыжановской"><svg class="mk z1" aria-hidden="true" viewBox="115 40 920 540" style="aspect-ratio:920/540"><path d="M230 185 L230 75 L145 75 L145 345 L420 72 L545 72 L145 465 L145 545 L240 545 L240 495 L385 345 L545 545 L440 545 L360 440M690 185 L690 75 L605 75 L605 345 L880 72 L1005 72 L605 465 L605 545 L700 545 L700 495 L845 345 L1005 545 L900 545 L820 440" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="mk z2" aria-hidden="true" viewBox="115 40 900 540" style="aspect-ratio:900/540"><path d="M230 185 L230 75 L145 75 L145 345 L420 72 L545 72 L145 465 L145 545 L240 545 L240 495 L385 345 L545 545 L440 545 L360 440M900 185 L900 75 L985 75 L985 345 L710 72 L585 72 L985 465 L985 545 L890 545 L890 495 L745 345 L585 545 L690 545 L770 440" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="mk z3" aria-hidden="true" viewBox="115 40 860 540" style="aspect-ratio:860/540"><path d="M230 185 L230 75 L145 75 L145 345 L420 72 L545 72 L145 465 L145 545 L240 545 L240 495 L385 345 L545 545 L440 545 L360 440M860 185 L860 75 L945 75 L945 345 L670 72 L545 72 L945 465 L945 545 L850 545 L850 495 L705 345 L545 545 L650 545 L730 440" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lw"><b>Ателье пространства</b><small>Кристина Крыжановская</small></span></a>
+    <a class="logo" href="#top" aria-label="Ателье пространства Кристины Крыжановской"><svg class="mk" aria-hidden="true" viewBox="115 40 900 540" style="aspect-ratio:900/540"><path d="M230 185 L230 75 L145 75 L145 345 L420 72 L545 72 L145 465 L145 545 L240 545 L240 495 L385 345 L545 545 L440 545 L360 440M900 185 L900 75 L985 75 L985 345 L710 72 L585 72 L985 465 L985 545 L890 545 L890 495 L745 345 L585 545 L690 545 L770 440" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lw"><b>Ателье пространства</b><small>Кристина Крыжановская</small></span></a>
     <a class="btn" href="#form" data-go>Записаться</a>
     <button class="bur" id="bur" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </div>
@@ -343,7 +343,7 @@ body{padding-bottom:84px}
 
   <section class="sec ab" id="about">
     <div class="wrap abg">
-      <div class="abi"><img src="img/kristina.jpg" width="760" height="950" loading="lazy" alt="Кристина Крыжановская, дизайнер интерьера"></div>
+      <div class="abi"><img src="img/kristina.jpg" width="1200" height="1500" loading="lazy" alt="Кристина Крыжановская, дизайнер интерьера"></div>
       <div>
         <h2>Обо мне</h2>
         <p class="lead">Более 10 лет я работаю с пространством и материалами. Каждый интерьер начинается с конкретного: места, людей, их истории и жизни, которую этому пространству предстоит вместить.</p>
@@ -649,7 +649,7 @@ body{padding-bottom:84px}
 
   <section id="steps">
     <div class="band">
-      <img src="img/kg-2.jpg" width="1280" height="960" loading="lazy" alt="Кухня-гостиная с островом на фоне вечернего города">
+      <img src="img/band-kitchen.jpg" width="960" height="1280" loading="lazy" alt="Кухня с мраморным фартуком и столом из камня" style="object-position:50% 74%">
       <div class="wrap"><h2>Дом, который сначала продуман на бумаге</h2></div>
     </div>
     <div class="sec">
@@ -658,7 +658,6 @@ body{padding-bottom:84px}
           <h2>От замера до новоселья</h2>
           <p class="lead">Можно взять проект целиком или отдельную часть: планировочное решение, эскизный проект, полный дизайн-проект, авторский надзор.</p>
           <a class="btn" href="#form" data-go>Обсудить проект</a>
-          <div class="vid sv"><video src="video/real.mp4" poster="video/real.jpg" width="540" height="720" controls playsinline preload="none"></video><p class="vcap">Видео: от черновой отделки до готового интерьера</p></div>
         </div>
         <ol class="st">
           <li><h3>Знакомство и замер</h3><p>Разбираемся, как вы живёте, что раздражает в нынешней квартире и чего хочется. Делаю точный обмерный план.</p></li>
@@ -716,7 +715,7 @@ body{padding-bottom:84px}
 
 <footer class="ft" id="contacts">
   <div class="wrap">
-    <div class="fbm"><svg class="mk z1" aria-hidden="true" viewBox="115 40 920 540" style="aspect-ratio:920/540"><path d="M230 185 L230 75 L145 75 L145 345 L420 72 L545 72 L145 465 L145 545 L240 545 L240 495 L385 345 L545 545 L440 545 L360 440M690 185 L690 75 L605 75 L605 345 L880 72 L1005 72 L605 465 L605 545 L700 545 L700 495 L845 345 L1005 545 L900 545 L820 440" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="mk z2" aria-hidden="true" viewBox="115 40 900 540" style="aspect-ratio:900/540"><path d="M230 185 L230 75 L145 75 L145 345 L420 72 L545 72 L145 465 L145 545 L240 545 L240 495 L385 345 L545 545 L440 545 L360 440M900 185 L900 75 L985 75 L985 345 L710 72 L585 72 L985 465 L985 545 L890 545 L890 495 L745 345 L585 545 L690 545 L770 440" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="mk z3" aria-hidden="true" viewBox="115 40 860 540" style="aspect-ratio:860/540"><path d="M230 185 L230 75 L145 75 L145 345 L420 72 L545 72 L145 465 L145 545 L240 545 L240 495 L385 345 L545 545 L440 545 L360 440M860 185 L860 75 L945 75 L945 345 L670 72 L545 72 L945 465 L945 545 L850 545 L850 495 L705 345 L545 545 L650 545 L730 440" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="big d">Ателье пространства</div></div>
+    <div class="fbm"><svg class="mk" aria-hidden="true" viewBox="115 40 900 540" style="aspect-ratio:900/540"><path d="M230 185 L230 75 L145 75 L145 345 L420 72 L545 72 L145 465 L145 545 L240 545 L240 495 L385 345 L545 545 L440 545 L360 440M900 185 L900 75 L985 75 L985 345 L710 72 L585 72 L985 465 L985 545 L890 545 L890 495 L745 345 L585 545 L690 545 L770 440" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="big d">Ателье пространства</div></div>
     <p class="fsub">Кристина Крыжановская, дизайн интерьера</p>
     <div class="fc">
       <a href="https://t.me/arbat_interiors" target="_blank" rel="noopener">Telegram @arbat_interiors</a>
@@ -729,7 +728,6 @@ body{padding-bottom:84px}
   </div>
 </footer>
 
-<div class="ksw" id="ksw" role="group" aria-label="Варианты оформления"><b>Шрифт</b><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><b>Знак</b><button type="button" data-z="1">1</button><button type="button" data-z="2">2</button><button type="button" data-z="3">3</button></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр визуализации">
   <img id="lbi" src="img/avi-01.jpg" alt="">
   <button class="x" type="button" aria-label="Закрыть">×</button>
@@ -798,11 +796,7 @@ d.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;
 var tx=0;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1))});
 
-(function(){var p=new URLSearchParams(location.search),w=d.getElementById('ksw'),h=d.documentElement;if(!p.has('k')&&!p.has('z'))return;w.classList.add('on');
-var bs=[].slice.call(w.querySelectorAll('button'));
-function upd(){bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k?b.dataset.k===(h.dataset.k||'1'):b.dataset.z===(h.dataset.z||'1'))});
-  p.set('k',h.dataset.k||'1');p.set('z',h.dataset.z||'1');history.replaceState(null,'','?'+p.toString()+location.hash)}
-bs.forEach(function(b){b.addEventListener('click',function(){if(b.dataset.k){if(b.dataset.k==='1')delete h.dataset.k;else h.dataset.k=b.dataset.k}else{if(b.dataset.z==='1')delete h.dataset.z;else h.dataset.z=b.dataset.z}upd()})});upd()})();
+
 var f=d.getElementById('f'),er=d.getElementById('er');
 f.addEventListener('submit',function(e){e.preventDefault();
   if(!f.n.value.trim()){er.textContent='Как к вам обращаться?';f.n.focus();return}
