@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чайная — китайский чай с подбором по вкусу · эскиз 1</title>
+<meta name="description" content="Улуны, пуэры, зелёный, красный и белый чай из Китая. Фильтр по виду и крепости, подбор по вкусу за два вопроса.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="base.css">
+<style>
+@font-face{font-family:"Piazzolla";src:url(fonts/piazzolla-cyrillic-400-normal.woff2) format("woff2"),url(fonts/piazzolla-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Piazzolla";src:url(fonts/piazzolla-cyrillic-500-normal.woff2) format("woff2"),url(fonts/piazzolla-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Ysabeau Office";src:url(fonts/ysabeau-office-cyrillic-400-normal.woff2) format("woff2"),url(fonts/ysabeau-office-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Ysabeau Office";src:url(fonts/ysabeau-office-cyrillic-600-normal.woff2) format("woff2"),url(fonts/ysabeau-office-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#EEF0E6;--ink:#22382C;--acc:#A8662B;--acc-ink:#fff;--line:#D3D9C8;--line-strong:#B9C2AC;--paper:#F8F9F3;--fh:"Piazzolla",Georgia,serif;--fb:"Ysabeau Office",system-ui,sans-serif}
+body{font-size:18px}
+.top{display:flex;align-items:center;gap:32px;padding:18px 0;border-bottom:1px solid var(--line)}
+.logo{font-family:var(--fh);font-size:28px;font-weight:500;text-decoration:none;letter-spacing:-.01em}
+.nav{display:flex;gap:24px;font-size:16px}
+.nav a{text-decoration:none}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.top .cart-btn{margin-left:auto}
+@media(max-width:820px){.nav{display:none}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding:64px 0 72px}
+.hero h1{font-family:var(--fh);font-weight:400;font-size:clamp(40px,5.4vw,72px);line-height:1.04;letter-spacing:-.02em;margin:0 0 24px}
+.hero p{font-size:19px;max-width:30em;margin:0 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:15px 26px;border-radius:4px;font-weight:600;font-size:17px;border:0}
+.btn:hover{background:#8F5523}
+.link{font-weight:600;text-underline-offset:5px}
+.hero-img{position:relative}
+.hero-img img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.hero-img figcaption{position:absolute;left:-28px;bottom:32px;background:var(--paper);padding:14px 18px;font-size:15px;line-height:1.35;max-width:220px;box-shadow:0 10px 30px rgba(34,56,44,.12)}
+.hero-img figcaption b{display:block;font-family:var(--fh);font-weight:500;font-size:18px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding:40px 0 56px}.hero-img figcaption{left:12px;bottom:12px}}
+
+.sec{padding:72px 0}
+.sec h2{font-family:var(--fh);font-weight:400;font-size:clamp(32px,4vw,50px);line-height:1.1;letter-spacing:-.015em;margin:0 0 12px}
+.sec .lead{margin:0 0 36px;max-width:34em}
+.kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.kinds a{display:block;text-decoration:none}
+.kinds img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.kinds b{display:block;font-family:var(--fh);font-weight:500;font-size:22px;margin-top:10px}
+.kinds span{font-size:15px;opacity:.75}
+@media(max-width:900px){.kinds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.quiz-sec{background:var(--ink);color:#EEF0E6;--line:rgba(238,240,230,.25);--q-line:rgba(238,240,230,.28);--q-on:#EEF0E6;--q-on-ink:#22382C}
+.quiz-sec .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px}
+.quiz-sec h2{color:#EEF0E6}
+.quiz-sec .add-s{background:var(--acc);color:#fff;border:0}
+@media(max-width:860px){.quiz-sec .wrap{grid-template-columns:1fr;gap:12px}}
+
+.cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+.card-img{border-radius:2px}
+.add{background:transparent;border:1px solid var(--ink);padding:9px 14px;border-radius:4px;font-size:15px;font-weight:600}
+.add:hover{background:var(--ink);color:var(--bg)}
+
+.ware{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--paper)}
+.ware img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.ware div{padding:56px}
+.ware h2{margin-bottom:16px}
+.ware ul{margin:0 0 18px;padding-left:20px}
+@media(max-width:860px){.ware{grid-template-columns:1fr}.ware div{padding:32px 24px}}
+
+.foot{border-top:1px solid var(--line);padding:36px 0 44px;font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+.foot .logo{font-size:22px;margin-right:auto}
+.foot a{text-underline-offset:3px}
+.foot .credit{opacity:.7}
+</style>
+</head>
+<body data-variant="1">
+<header class="wrap top">
+  <a class="logo" href="#">Чайная</a>
+  <nav class="nav" aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#quiz">Подбор чая</a><a href="#ware">Посуда</a><a href="#foot">Контакты</a></nav>
+  <button class="cart-btn" type="button" data-cart-open aria-label="Корзина"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg><span data-cart-count hidden>0</span></button>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <h1>Китайский чай, который легко выбрать</h1>
+    <p>Улуны, пуэры, зелёный, красный и белый чай. Не знаете, с чего начать — ответьте на два вопроса, и мы предложим три чая под ваш вкус.</p>
+    <div class="btns"><a class="btn" href="#quiz">Подобрать чай</a><a class="link" href="#catalog">Смотреть каталог</a></div>
+  </div>
+  <figure class="hero-img" style="margin:0">
+    <img src="img/glass-1100.webp" srcset="img/glass-600.webp 600w, img/glass-1100.webp 1100w, img/glass-1500.webp 1500w" sizes="(max-width:860px) 100vw, 560px" alt="Заваренный улун и пуэр в стеклянных чайниках" width="1100" height="1375" fetchpriority="high">
+    <figcaption><b>Да Хун Пао</b>Прожаренный улун с нотой какао — от 690 ₽</figcaption>
+  </figure>
+</section>
+
+<section class="sec" style="padding-top:24px">
+  <div class="wrap">
+    <h2>Что заварим сегодня</h2>
+    <p class="lead">Пять видов чая — нажмите, и каталог покажет только его.</p>
+    <div class="kinds">
+      <a href="#catalog" data-go-kind="Улун"><img src="img/pots-500.webp" alt="" loading="lazy" width="500" height="625"><b>Улуны</b><span>от цветочных до прожаренных</span></a>
+      <a href="#catalog" data-go-kind="Пуэр"><img src="img/mug-500.webp" alt="" loading="lazy" width="500" height="625"><b>Пуэры</b><span>шу и шэн</span></a>
+      <a href="#catalog" data-go-kind="Зелёный"><img src="img/green-500.webp" alt="" loading="lazy" width="500" height="625"><b>Зелёный</b><span>весенний сбор</span></a>
+      <a href="#catalog" data-go-kind="Красный"><img src="img/dry-500.webp" alt="" loading="lazy" width="500" height="625"><b>Красный</b><span>медовый и мягкий</span></a>
+      <a href="#catalog" data-go-kind="Белый"><img src="img/jars-500.webp" alt="" loading="lazy" width="500" height="625"><b>Белый</b><span>самый деликатный</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec quiz-sec" id="quiz">
+  <div class="wrap">
+    <div>
+      <h2>Подбор по вкусу</h2>
+      <p class="lead">Выберите, насколько чай должен бодрить и какой вкус вам ближе. Три подходящих чая появятся сразу.</p>
+    </div>
+    <div data-quiz></div>
+  </div>
+</section>
+
+<section class="sec" id="catalog">
+  <div class="wrap">
+    <div class="cat-head"><h2>Каталог</h2><span data-count></span></div>
+    <div class="filters" data-filters></div>
+    <div class="grid" data-catalog></div>
+  </div>
+</section>
+
+<section class="sec" id="ware" style="padding-top:0">
+  <div class="wrap ware">
+    <img src="img/clay-1100.webp" alt="Глиняный чайник на деревянной чабани" loading="lazy" width="1100" height="1375">
+    <div>
+      <h2>Китайская посуда</h2>
+      <p>В декабре в магазине появится посуда для чайной церемонии: гайвани, чайники, пиалы и всё, что нужно, чтобы заварить чай правильно.</p>
+      <p>Её можно будет выбрать в том же каталоге, что и чай.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="foot">
+  <div class="wrap">
+    <a class="logo" href="#">Чайная</a>
+    <a href="#">Политика конфиденциальности</a>
+    <a class="credit" href="https://ysddev.com/" target="_blank" rel="noopener">Разработан с душой студией YSD DEV</a>
+  </div>
+</footer>
+
+<div id="cart" hidden><div class="panel" role="dialog" aria-modal="true" aria-label="Корзина">
+  <h2>Корзина</h2><button class="cart-close" type="button" aria-label="Закрыть корзину">×</button>
+  <ul data-cart-list></ul>
+  <div class="total"><span>Итого</span><span data-cart-sum>0 ₽</span></div>
+  <button class="btn" type="button" data-checkout>Оформить заказ</button>
+</div></div>
+<script src="app.js"></script>
+</body>
+</html>
