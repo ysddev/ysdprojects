@@ -166,7 +166,7 @@
     var cur = document.body.dataset.variant;
     var bar = document.createElement('nav');
     bar.className = 'vswitch'; bar.setAttribute('aria-label', 'Варианты эскиза');
-    bar.innerHTML = '<span>Эскиз главной страницы</span>' + [['1', 'index.html', 'Лавка'], ['2', 'v2.html', 'Церемония'], ['3', 'v3.html', 'Подбор']].map(function (v) {
+    bar.innerHTML = '<span>Эскиз главной страницы</span>' + [['1', 'index.html', 'Лавка'], ['2', 'v2.html', 'Церемония'], ['3', 'v3.html', 'Подбор'], ['4', 'v4.html', 'Тёмный']].map(function (v) {
       return '<a href="' + v[1] + '"' + (v[0] === cur ? ' aria-current="page"' : '') + '>Вариант ' + v[0] + ' · ' + v[2] + '</a>';
     }).join('');
     document.body.insertBefore(bar, document.body.firstChild);
