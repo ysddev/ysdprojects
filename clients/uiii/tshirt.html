@@ -342,12 +342,12 @@ tbody tr:hover{background:rgba(182,221,246,.35)}
         var tx=document.createElement('div');tx.className='tx'+(s.type==='title'?' title':'')+(s.panel?' panel':'');
         tx.style.left=s.x+'%';tx.style.top=s.y+'%';tx.style.width=s.w+'%';tx.style.transitionDelay=(d+.1)+'s';
         tx.innerHTML=s.type==='title'?'<b>'+s.t+'<i>'+s.t2+'</i></b>':'<b>'+s.t+'</b>'+(s.d?'<span>'+s.d+'</span>':'');
-        sp.appendChild(tx);sp._els.push(tx);return;
+        if(s.tc){tx.style.color=s.tc;tx.style.textShadow='none'}sp.appendChild(tx);sp._els.push(tx);return;
       }
       var pt=document.createElement('i');pt.className='pt';pt.style.left=s.x+'%';pt.style.top=s.y+'%';pt.style.transitionDelay=d+'s';if(s.c)pt.style.color=s.c;sp.appendChild(pt);
       var lb=document.createElement('span');lb.className='lb'+(s.side==='r'?' r':'');lb.style.transitionDelay=(d+.75)+'s';
       lb.innerHTML='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(IC[s.icon]||'')+'</svg><span>'+s.t+(s.d?'<small>'+s.d+'</small>':'')+'</span>';
-      sp.appendChild(lb);sp._els.push(lb);
+      if(s.tc){lb.style.color=s.tc;lb.style.textShadow='none'}sp.appendChild(lb);sp._els.push(lb);
     });
     var img=sp.querySelector('img');
     var go=function(){draw(sp)};if(img.complete)go();else img.addEventListener('load',go);
