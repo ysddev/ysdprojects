@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кантри Лаунж — спа-отель в английском особняке</title>
+<meta name="description" content="Камерный спа-отель в Вязьме: номера в особняке и домики в саду, бассейн, хамам, баня на дровах, массаж.">
+<meta property="og:title" content="Кантри Лаунж — спа-отель в английском особняке">
+<meta property="og:description" content="Один день в Кантри Лаунж: завтрак на воздухе, спа, баня и тишина.">
+<meta property="og:image" content="../assets/img/facade.webp">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../assets/fonts/jost-cyrillic-200-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --olive:#4b5d40; --olive-d:#34412c; --sage:#a3a175; --rust:#763d1d; --terra:#a66144;
+  --sand:#cbb59d; --cream:#e3dbc7; --paper:#f1ede4; --brown:#443029; --gold:#ae8a5b; --gold-l:#c9ab7c;
+  --light:#efe8da; --pad:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Jost,system-ui,sans-serif;font-weight:300;font-size:18px;line-height:1.6;color:var(--light);background:var(--olive-d);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-weight:200;line-height:1.05}
+h2{font-size:clamp(36px,5.4vw,72px);text-transform:uppercase;letter-spacing:.03em}
+h3{font-weight:300;font-size:clamp(22px,2.2vw,28px);line-height:1.2}
+p{max-width:58ch}
+.logo{display:block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;font:inherit;font-weight:400;font-size:16px;letter-spacing:.08em;text-decoration:none;cursor:pointer;border:1px solid currentColor;background:none;color:inherit;transition:background .25s,color .25s}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--terra);border-color:var(--terra)}
+.link{color:var(--gold-l);text-underline-offset:7px;letter-spacing:.05em;font-size:16px}
+:focus-visible{outline:2px solid var(--gold-l);outline-offset:3px}
+
+.top{position:fixed;inset:0 0 auto;z-index:20;height:76px;display:flex;align-items:center;transition:background .3s}
+.top.solid{background:rgba(52,65,44,.96);backdrop-filter:blur(6px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;width:100%;gap:24px}
+.top .logo{--m:url(../assets/logo-horizontal.svg);width:240px;height:21px;color:var(--light)}
+.top nav{display:flex;gap:32px;font-size:15px;letter-spacing:.06em}
+.top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1}
+.top .btn{min-height:42px;padding:0 22px;font-size:14px}
+.burger{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+.burger svg{width:26px;height:26px}
+
+/* первый экран: фасад во всю ширину, текст по нижнему краю */
+.hero{position:relative;display:flex;flex-direction:column;min-height:100svh}
+.hero .ph{position:relative;flex:1 1 auto;min-height:56svh}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero .ph::after{content:"";position:absolute;inset:0 0 auto;height:140px;background:linear-gradient(180deg,rgba(30,36,24,.55),rgba(30,36,24,0))}
+.hero .wrap{width:100%;padding-top:clamp(28px,4vh,48px);padding-bottom:clamp(28px,5vh,56px)}
+.hero h1{font-size:clamp(40px,6.4vw,96px);text-transform:uppercase;letter-spacing:.02em;line-height:.98}
+.hero h1 span{display:inline-block;margin-right:.28em}
+.hero-row{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-top:28px;flex-wrap:wrap}
+.hero-row p{font-size:19px;color:rgba(239,232,218,.9);max-width:40ch}
+.hero-row .acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+/* концепция */
+.about{padding:clamp(80px,11vw,160px) 0 clamp(60px,8vw,110px)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,100px);align-items:start}
+.about .swallow{--m:url(../assets/logo-main.svg);width:220px;aspect-ratio:191/95.6;color:var(--gold)}
+.about h2{color:var(--light)}
+.about p{margin-top:24px;color:rgba(239,232,218,.78);font-size:19px}
+.about .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(50px,6vw,80px)}
+.about .gal img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.about .gal img:nth-child(2){margin-top:48px}
+
+/* один день — настоящая последовательность */
+.day{background:var(--paper);color:var(--brown);padding:clamp(80px,10vw,140px) 0}
+.day h2{color:var(--olive);max-width:14ch}
+.day .sub{margin-top:18px;color:#6f6052}
+.timeline{list-style:none;padding:0;margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,30px);position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--gold)}
+.timeline li{position:relative;padding-top:48px}
+.timeline li::before{content:"";position:absolute;top:9px;left:0;width:13px;height:13px;border-radius:50%;background:var(--paper);border:1px solid var(--gold)}
+.timeline time{font-size:15px;letter-spacing:.08em;color:var(--gold)}
+.timeline img{width:100%;aspect-ratio:4/5;object-fit:cover;margin-top:14px}
+.timeline h3{margin-top:18px;color:var(--olive)}
+.timeline p{margin-top:8px;font-size:16px;color:#6f6052}
+
+/* номера — горизонтальная лента */
+.rooms{padding:clamp(80px,10vw,140px) 0}
+.rooms .head{display:flex;justify-content:space-between;align-items:end;gap:30px}
+.rooms .head p{color:rgba(239,232,218,.75);max-width:40ch}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,38%);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:50px;padding:0 var(--pad) 18px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+@media (min-width:1280px){.strip{padding-left:calc((100vw - 1280px)/2 + var(--pad))}}
+.card{scroll-snap-align:start}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card h3{margin-top:20px}
+.card p{margin-top:8px;font-size:16px;color:rgba(239,232,218,.75)}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(239,232,218,.2)}
+.card .price{color:var(--gold-l);font-weight:400}
+
+/* спа: терракота */
+.spa{background:var(--terra);color:#fbf3ea;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.spa .txt{padding:clamp(70px,9vw,130px) var(--pad);position:relative;overflow:hidden}
+.spa .branch{position:absolute;right:-40px;bottom:-30px;width:340px;aspect-ratio:172/137;--m:url(../assets/branch.svg);color:rgba(255,255,255,.1)}
+.spa h2{max-width:10ch;position:relative}
+.spa dl{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;position:relative}
+.spa dt{font-size:22px;font-weight:400}
+.spa dd{margin:6px 0 0;font-size:16px;color:rgba(251,243,234,.82)}
+.spa .btn{margin-top:44px;position:relative}
+.spa .ph{position:relative;min-height:620px}
+.spa .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* домики и события */
+.more{padding:clamp(80px,10vw,140px) 0}
+.more .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.more article img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.more h3{margin-top:22px;font-size:clamp(26px,2.6vw,34px);font-weight:200;text-transform:uppercase;letter-spacing:.03em}
+.more p{margin-top:12px;color:rgba(239,232,218,.78)}
+.more .extra{margin-top:clamp(50px,6vw,80px);padding-top:28px;border-top:1px solid rgba(239,232,218,.2);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:rgba(239,232,218,.8)}
+
+/* бронь */
+.book{background:var(--cream);color:var(--brown);padding:clamp(80px,10vw,130px) 0}
+.book .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,7vw,100px)}
+.book h2{color:var(--olive);font-size:clamp(34px,3.8vw,54px)}
+.book .lead{margin-top:20px;color:#6f6052}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{display:flex;flex-direction:column;gap:8px;font-size:14px;letter-spacing:.04em;color:#6f6052}
+input,select{font:inherit;font-size:17px;color:var(--brown);background:var(--paper);border:1px solid rgba(68,48,41,.2);padding:12px 14px;border-radius:0;min-height:50px}
+input:focus,select:focus{outline:none;border-color:var(--olive)}
+.full{grid-column:1/3}
+.agree{flex-direction:row;align-items:flex-start;gap:12px;font-size:14px;line-height:1.5;letter-spacing:0}
+.agree input{min-height:auto;width:18px;height:18px;margin-top:2px;padding:0;accent-color:var(--olive)}
+form .btn{justify-self:start;background:var(--olive);border-color:var(--olive);color:#fff}
+form .btn:hover{background:var(--rust);border-color:var(--rust)}
+.note{font-size:15px;color:var(--olive);display:none}.note.on{display:block}
+
+footer{background:var(--olive-d);padding:70px 0 34px;font-size:16px;color:rgba(239,232,218,.82)}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;align-items:start}
+footer .logo{--m:url(../assets/logo-emblem.svg);width:120px;aspect-ratio:1;color:var(--gold)}
+footer h4{font-weight:400;font-size:15px;letter-spacing:.08em;color:var(--gold-l);margin-bottom:12px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+footer .bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid rgba(239,232,218,.14);font-size:14px;color:rgba(239,232,218,.6)}
+
+.js .hero h1 span{opacity:0;transform:translateY(24px);animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.js .hero h1 span:nth-child(2){animation-delay:.15s}.js .hero h1 span:nth-child(3){animation-delay:.3s}
+@keyframes up{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .hero h1 span{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+
+@media (max-width:1000px){
+  .top nav,.top .btn{display:none}.burger{display:inline-flex;align-items:center;justify-content:center}
+  .top.open{background:var(--olive-d)}
+  .top.open nav{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:var(--olive-d);padding:16px var(--pad) 28px;gap:18px;font-size:18px}
+  .about .wrap,.spa,.book .wrap{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr 1fr;row-gap:44px}
+  .timeline::before{display:none}
+  .rooms .head{flex-direction:column;align-items:flex-start}
+  .strip{grid-auto-columns:minmax(280px,70%)}
+  .spa .ph{min-height:420px}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .top .logo{width:196px;height:17px}
+  .timeline,.more .grid,form,.spa dl{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .about .gal img:nth-child(2){margin-top:24px}
+  .strip{grid-auto-columns:84%}
+  footer .cols{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#" aria-label="Кантри Лаунж, на главную"><span class="logo" aria-hidden="true"></span></a>
+    <nav aria-label="Разделы"><a href="#about">Отель</a><a href="#day">Один день</a><a href="#rooms">Номера</a><a href="#spa">Спа</a><a href="#more">Домики</a><a href="#contacts">Контакты</a></nav>
+    <a class="btn" href="#book">Забронировать</a>
+    <button class="burger" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="ph"><img src="../assets/img/facade.webp" srcset="../assets/img/facade-m.webp 900w, ../assets/img/facade.webp 1920w" sizes="100vw" alt="Английский особняк Кантри Лаунж с куполом и садом" fetchpriority="high"></div>
+  <div class="wrap">
+    <h1><span>Английский</span><span>особняк</span><span>в Вязьме</span></h1>
+    <div class="hero-row">
+      <p>Камерный спа-отель для тех, кто хочет выспаться, согреться в бане и никуда не спешить.</p>
+      <div class="acts"><a class="btn btn-gold" href="#book">Забронировать</a><a class="link" href="#day">Как проходит день</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <span class="logo swallow" role="img" aria-label="Кантри Лаунж. Спа-отель"></span>
+    <div>
+      <h2>Архитектура и тишина</h2>
+      <p>Высокие потолки, лепнина и мягкий естественный свет создают ощущение воздуха и равновесия. Интерьер не спорит с вами, а помогает замедлиться.</p>
+      <p>Номеров немного, поэтому здесь нет коридорной суеты. Сервис деликатный: всё, что нужно, рядом, но вас никто не торопит.</p>
+    </div>
+  </div>
+  <div class="wrap gal">
+    <img src="../assets/img/lounge-m.webp" alt="Холл с креслами и стойкой ресепшен" loading="lazy">
+    <img src="../assets/img/door-m.webp" alt="Гость открывает дверь номера" loading="lazy">
+    <img src="../assets/img/reception-m.webp" alt="Мраморная лестница и стойка в холле" loading="lazy">
+  </div>
+</section>
+
+<section class="day" id="day">
+  <div class="wrap">
+    <h2>Один день в Кантри Лаунж</h2>
+    <p class="sub">Так проходит обычная суббота наших гостей. Всё по желанию, кроме хорошего сна.</p>
+    <ol class="timeline">
+      <li><time>09:00</time><img src="../assets/img/tea-m.webp" alt="Чай наливают в стеклянную чашку" loading="lazy"><h3>Завтрак на воздухе</h3><p>Неспешно, на свежем воздухе.</p></li>
+      <li><time>12:00</time><img src="../assets/img/pool-m.webp" alt="Гостья в бассейне" loading="lazy"><h3>Бассейн и хамам</h3><p>Тёплая вода, пар и травяной чай.</p></li>
+      <li><time>16:00</time><img src="../assets/img/massage-m.webp" alt="Кабинет массажа со свечами" loading="lazy"><h3>Массаж</h3><p>Час, после которого хочется только тишины.</p></li>
+      <li><time>19:00</time><img src="../assets/img/sauna-m.webp" alt="Баня с окном на туманное поле" loading="lazy"><h3>Баня на дровах</h3><p>Настоящий жар и прохладный вечер в саду.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rooms" id="rooms">
+  <div class="wrap head"><h2>Номера</h2><p>Номера в основном здании особняка: современная классика и спокойные цвета.</p></div>
+  <div class="strip" tabindex="0" aria-label="Номера, листайте вбок">
+    <article class="card"><img src="../assets/img/room-std2-m.webp" alt="Стандартный номер с мансардным окном" loading="lazy"><h3>Стандартный номер</h3><p>Под скатом крыши, с большой кроватью для двоих.</p><div class="row"><span class="price">от 8 000 ₽</span><a class="link" href="#book">Выбрать даты</a></div></article>
+    <article class="card"><img src="../assets/img/room-lux-m.webp" alt="Люкс с аркой и широкой кроватью" loading="lazy"><h3>Люкс для молодожёнов</h3><p>Просторный номер с аркой и зоной отдыха.</p><div class="row"><span class="price">от 10 000 ₽</span><a class="link" href="#book">Выбрать даты</a></div></article>
+    <article class="card"><img src="../assets/img/field-bed-m.webp" alt="Белое бельё на летнем лугу" loading="lazy"><h3>Домик в саду</h3><p>Отдельный дом для семьи или компании.</p><div class="row"><span class="price">цена по запросу</span><a class="link" href="#book">Выбрать даты</a></div></article>
+  </div>
+</section>
+
+<section class="spa" id="spa">
+  <div class="txt">
+    <span class="logo branch" aria-hidden="true"></span>
+    <h2>Спа-зона</h2>
+    <dl>
+      <div><dt>Бассейн</dt><dd>Плавание и отдых у воды.</dd></div>
+      <div><dt>Хамам и сауна</dt><dd>Мягкий пар и травяной чай.</dd></div>
+      <div><dt>Баня на дровах</dt><dd>Веники и отдых в саду.</dd></div>
+      <div><dt>Массаж и ванны</dt><dd>Расслабляющие ритуалы.</dd></div>
+    </dl>
+    <a class="btn" href="#book">Записаться в спа</a>
+  </div>
+  <div class="ph"><img src="../assets/img/water-hand-m.webp" srcset="../assets/img/water-hand-m.webp 900w, ../assets/img/water-hand.webp 1150w" sizes="(max-width:1000px) 100vw, 50vw" alt="Рука касается воды в бассейне" loading="lazy"></div>
+</section>
+
+<section class="more" id="more">
+  <div class="wrap">
+    <div class="grid">
+      <article><img src="../assets/img/meadow-m.webp" alt="Солнце сквозь деревья на поляне" loading="lazy"><h3>Домики в саду</h3><p>Отдельные домики немного в стороне от особняка: для семьи, компании друзей и тех, кто ценит приватность.</p></article>
+      <article><img src="../assets/img/lobby-m.webp" alt="Гостиная особняка с лепниной" loading="lazy"><h3>Свадьбы и праздники</h3><p>Церемония в особняке, фотосессия в саду и люкс для молодожёнов.</p></article>
+    </div>
+    <div class="extra"><span>Трансфер из Москвы и Смоленска</span><span>Экскурсии по Вязьме и окрестностям</span><span>Рыбалка</span></div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div><h2>Бронирование</h2><p class="lead">Оставьте даты и телефон, менеджер свяжется с вами и подтвердит номер.</p></div>
+    <form id="f" novalidate>
+      <label>Заезд<input type="date" name="in" required></label>
+      <label>Выезд<input type="date" name="out" required></label>
+      <label>Гостей<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 и больше</option></select></label>
+      <label>Где жить<select name="type"><option>Номер в особняке</option><option>Люкс для молодожёнов</option><option>Домик в саду</option><option>Пока не знаю</option></select></label>
+      <label>Имя<input name="name" autocomplete="name" required></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label class="agree full"><input type="checkbox" required> Согласен на обработку персональных данных</label>
+      <button class="btn full" type="submit">Отправить заявку</button>
+      <p class="note full" id="note" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="cols">
+      <span class="logo" role="img" aria-label="Эмблема Кантри Лаунж"></span>
+      <div><h4>Адрес</h4><p>Смоленская область, г. Вязьма</p></div>
+      <div><h4>Разделы</h4><p><a href="#rooms">Номера</a><br><a href="#spa">Спа</a><br><a href="#more">Домики в саду</a><br><a href="#book">Бронирование</a></p></div>
+    </div>
+    <div class="bottom"><span>© 2026 Кантри Лаунж. Спа-отель</span><a href="https://ysddev.com/" target="_blank" rel="noopener" style="color:inherit">Разработан с душой студией YSD DEV</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var top=document.getElementById('top'),b=top.querySelector('.burger');
+  function s(){top.classList.toggle('solid',scrollY>40)}s();addEventListener('scroll',s,{passive:true});
+  b.addEventListener('click',function(){var o=top.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  top.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){top.classList.remove('open');b.setAttribute('aria-expanded',false)})});
+  var f=document.getElementById('f'),n=document.getElementById('note');
+  f.addEventListener('submit',function(e){e.preventDefault();n.classList.add('on');
+    n.textContent=f.checkValidity()?'Это макет дизайна: заявки начнут приходить после запуска сайта.':'Заполните даты, имя, телефон и отметьте согласие.'});
+})();
+</script>
+</body>
+</html>
