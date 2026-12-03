@@ -78,7 +78,7 @@ svg.split{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
     <b>Коллекции <span>бренда</span></b>
     <i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i>
   </a>
-  <a class="dir dir-b" href="./#merch" id="db">
+  <a class="dir dir-b" href="merch.html" id="db">
     <small>Разработка и производство под заказ</small>
     <b>Спортивный <span>мерч</span></b>
     <i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i>
@@ -149,7 +149,7 @@ svg.split{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
   var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var was=cfg;build();fixSides();if(was!==cfg&&!shown){v.src=cfg.src;v.play()}},150)});
   // наведение: подсветка выбранной половины
   function hov(c){root.classList.remove('hov-a','hov-b');if(c)root.classList.add(c)}
-  [['za','hov-a','drop.html'],['zb','hov-b','./#merch'],['da','hov-a'],['db','hov-b']].forEach(function(x){
+  [['za','hov-a','drop.html'],['zb','hov-b','merch.html'],['da','hov-a'],['db','hov-b']].forEach(function(x){
     var el=document.getElementById(x[0]);
     el.addEventListener('mouseenter',function(){hov(x[1])});el.addEventListener('mouseleave',function(){hov()});
     if(x[2])el.addEventListener('click',function(){location.href=x[2]});
