@@ -1,12 +1,17 @@
 /* Общая логика эскизов: каталог, фильтр по виду и крепости, подбор по вкусу, корзина. */
 (function () {
   var W = { glass: [600, 1100, 1500], clay: [600, 1100, 1500], cups: [500, 900, 1300] };
+  /* 't/имя' — фото клиента из папки tea/ (400 и 800 px, 4:5), остальное — фото из images.txt */
+  function path(name, w) {
+    return name.indexOf('t/') === 0 ? 'tea/' + name.slice(2) + '-' + w + '.webp' : 'img/' + name + '-' + w + '.webp';
+  }
+  function widths(name) { return name.indexOf('t/') === 0 ? [400, 800] : (W[name] || [500, 900]); }
   function src(name, big) {
-    var ws = W[name] || [500, 900];
-    return 'img/' + name + '-' + (big ? ws[ws.length - 1] : ws[Math.min(1, ws.length - 1)]) + '.webp';
+    var ws = widths(name);
+    return path(name, big ? ws[ws.length - 1] : ws[Math.min(1, ws.length - 1)]);
   }
   function srcset(name) {
-    return (W[name] || [500, 900]).map(function (w) { return 'img/' + name + '-' + w + '.webp ' + w + 'w'; }).join(', ');
+    return widths(name).map(function (w) { return path(name, w) + ' ' + w + 'w'; }).join(', ');
   }
   window.TEA_IMG = { src: src, srcset: srcset };
 
@@ -16,15 +21,18 @@
     { id: 'mid', name: 'Средний', test: function (s) { return s === 3; } },
     { id: 'hard', name: 'Крепкий', test: function (s) { return s >= 4; } }
   ];
+  /* Ассортимент Павла (Telegram, 04.12). price: null — цену ещё не прислал. Крепость — наша оценка, на проверку клиенту. */
   var TEAS = [
-    { id: 1, name: 'Да Хун Пао', kind: 'Улун', str: 4, price: 690, img: 'pots', note: 'Прожаренный, с какао и сухофруктами', taste: ['deep', 'fruit'] },
-    { id: 2, name: 'Те Гуань Инь', kind: 'Улун', str: 2, price: 590, img: 'pots2', note: 'Цветочный, с орхидеей и сливками', taste: ['flower'] },
-    { id: 3, name: 'Шу пуэр «Гунтин»', kind: 'Пуэр', str: 5, price: 750, img: 'mug', note: 'Плотный и земляной, бодрит как кофе', taste: ['deep'] },
-    { id: 4, name: 'Шэн пуэр «Ваньгун»', kind: 'Пуэр', str: 3, price: 820, img: 'cups', note: 'Свежий, с лёгким дымком и курагой', taste: ['fruit', 'deep'] },
-    { id: 5, name: 'Лун Цзин', kind: 'Зелёный', str: 1, price: 650, img: 'green', note: 'Ореховый, с весенней свежестью', taste: ['nut'] },
-    { id: 6, name: 'Би Ло Чунь', kind: 'Зелёный', str: 1, price: 610, img: 'spoons', note: 'Тонкий, фруктовый, с цветочным послевкусием', taste: ['fruit', 'flower'] },
-    { id: 7, name: 'Дянь Хун', kind: 'Красный', str: 3, price: 540, img: 'dry', note: 'Медовый, с хлебной корочкой', taste: ['honey'] },
-    { id: 8, name: 'Бай Хао Инь Чжэнь', kind: 'Белый', str: 1, price: 890, img: 'jars', note: 'Мягкий, мёд и луговые травы', taste: ['honey', 'flower'] }
+    { id: 1, name: 'Шу пуэр «Девичье вино» 2013', kind: 'Пуэр', str: 5, price: null, img: 't/devichye-vino-1', note: 'Выдержанный: тёмный шоколад, какао и финики', taste: ['deep', 'fruit'] },
+    { id: 2, name: 'Я Бао', kind: 'Белый', str: 1, price: null, img: 'jars', note: 'Редкие почки: весенние цветы, абрикос и свежесть', taste: ['flower', 'fruit'] },
+    { id: 3, name: 'Шу пуэр «Чайные головы» 2023', kind: 'Пуэр', str: 5, price: null, img: 't/chaynye-golovy-1', note: 'Густой и маслянистый: орехи, шоколад, сливки', taste: ['deep', 'nut'] },
+    { id: 4, name: 'Те Гуаньинь', kind: 'Улун', str: 2, price: null, img: 't/te-guanyin-1', note: 'Сирень, орхидея и сливочно-медовые ноты', taste: ['flower', 'honey'] },
+    { id: 5, name: 'Бай Му Дань «Белый Пион»', kind: 'Белый', str: 1, price: null, img: 't/bai-mu-dan-1', note: 'Цветы, цитрус и ваниль, шелковистый вкус', taste: ['flower', 'fruit'] },
+    { id: 6, name: 'ГАБА-улун Алишань', kind: 'Улун', str: 3, price: null, img: 't/gaba-alishan-1', note: 'Тайвань: орехи, пропечённый хлеб и курага', taste: ['nut', 'fruit'] },
+    { id: 7, name: 'Да Хун Пао сильной прожарки', kind: 'Улун', str: 4, price: null, img: 't/da-hong-pao-2', note: 'Спелые ягоды, тёмный шоколад, хлебная корочка', taste: ['deep', 'fruit'] },
+    { id: 8, name: 'Лун Цзин Си Ху', kind: 'Зелёный', str: 1, price: null, img: 't/long-jing-1', note: 'Жареный каштан и весенняя зелень', taste: ['nut', 'flower'] },
+    { id: 9, name: 'Дянь Хун Цзинь Хао', kind: 'Красный', str: 3, price: null, img: 't/dian-hong-1', note: 'Золотые почки: мёд, карамель, сухофрукты', taste: ['honey', 'fruit'] },
+    { id: 10, name: 'Шэн пуэр Мэнку «Владыка чайного дерева»', kind: 'Пуэр', str: 4, price: null, img: 't/mengku-1', note: 'Цветочно-медовый, с янтарным настоем', taste: ['flower', 'honey'] }
   ];
   var TASTES = [
     { id: 'flower', name: 'Цветочный' }, { id: 'nut', name: 'Ореховый' }, { id: 'honey', name: 'Медовый' },
@@ -36,7 +44,7 @@
     { id: 5, name: 'Сильно', hint: 'утром, вместо кофе' }
   ];
 
-  function rub(n) { return n.toLocaleString('ru-RU') + ' ₽'; }
+  function rub(n) { return n == null ? 'цена уточняется' : n.toLocaleString('ru-RU') + ' ₽'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function strength(s) {
     var h = '<span class="str" title="Крепость ' + s + ' из 5" aria-label="Крепость ' + s + ' из 5">';
@@ -50,7 +58,7 @@
       '<p class="card-kind">' + t.kind + strength(t.str) + '</p>' +
       '<h3 class="card-name">' + esc(t.name) + '</h3>' +
       '<p class="card-note">' + esc(t.note) + '</p>' +
-      '<div class="card-buy"><span class="card-price">' + rub(t.price) + '<small> / 50 г</small></span>' +
+      '<div class="card-buy"><span class="card-price">' + (t.price == null ? '<small>Цена уточняется</small>' : rub(t.price) + '<small> / 50 г</small>') + '</span>' +
       '<button class="add" type="button" data-add="' + t.id + '">В корзину</button></div>' +
       '</div></article>';
   }
@@ -136,12 +144,12 @@
   function renderCart() {
     document.querySelectorAll('[data-cart-count]').forEach(function (el) { var n = cartCount(); el.textContent = n; el.hidden = !n; });
     var list = document.querySelector('[data-cart-list]'); if (!list) return;
-    var ids = Object.keys(cart), sum = 0;
+    var ids = Object.keys(cart), sum = 0, noPrice = false;
     list.innerHTML = ids.length ? ids.map(function (id) {
-      var t = TEAS.filter(function (x) { return x.id == id; })[0]; sum += t.price * cart[id];
-      return '<li><img src="' + src(t.img) + '" alt="" width="56" height="70"><div><b>' + esc(t.name) + '</b><span>' + cart[id] + ' × 50 г</span></div><strong>' + rub(t.price * cart[id]) + '</strong></li>';
+      var t = TEAS.filter(function (x) { return x.id == id; })[0]; sum += (t.price || 0) * cart[id]; if (t.price == null) noPrice = true;
+      return '<li><img src="' + src(t.img) + '" alt="" width="56" height="70"><div><b>' + esc(t.name) + '</b><span>' + cart[id] + ' шт.</span></div><strong>' + (t.price == null ? '—' : rub(t.price * cart[id])) + '</strong></li>';
     }).join('') : '<li class="empty">Корзина пуста. Добавьте чай из каталога или из подбора.</li>';
-    var s = document.querySelector('[data-cart-sum]'); if (s) s.textContent = rub(sum);
+    var s = document.querySelector('[data-cart-sum]'); if (s) s.textContent = noPrice ? 'уточняется' : rub(sum);
   }
   function openCart(open) {
     var d = document.getElementById('cart'); if (!d) return;
