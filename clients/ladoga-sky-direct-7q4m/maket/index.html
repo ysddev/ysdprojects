@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LADOGA SKY · макет главной и карточки</title>
+<meta name="description" content="Как освежить сайт LADOGA SKY внутри Яндекс KIT, не теряя концепцию.">
+<meta property="og:title" content="LADOGA SKY · макет главной и карточки">
+<meta property="og:description" content="Первый экран, карточка товара и «Скоро в линейке» — всё делается в Яндекс KIT.">
+<meta property="og:image" content="https://avatars.mds.yandex.net/get-yastore/19393785/rkcfg7gmhkbj9lvzlxqldq9g2474bq5j/x1280">
+<meta name="theme-color" content="#000">
+<style>
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(fonts/onest-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2212,U+00B3}
+@font-face{font-family:Onest;font-weight:500;font-display:swap;src:url(fonts/onest-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:500;font-display:swap;src:url(fonts/onest-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2212,U+00B3}
+@font-face{font-family:Onest;font-weight:700;font-display:swap;src:url(fonts/onest-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:700;font-display:swap;src:url(fonts/onest-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2212,U+00B3}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#050506;--ink:#ededed;--dim:#8e8e93;--line:rgba(255,255,255,.12);--card:#0e0e10;--lav:#b9aee0}
+html{background:#000;-webkit-text-size-adjust:100%}
+body{font-family:Onest,system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.55;background:#000}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit}
+/* обёртка-пояснение */
+.note{max-width:1120px;margin:0 auto;padding:28px 20px}
+.note .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mk{height:28px;width:auto;color:#fff}
+.pill{font-size:14px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:#cfcfd4;white-space:nowrap}
+.note h1{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:36px 0 12px}
+.note p{color:#cfcfd4;max-width:760px;margin-bottom:10px}
+.lbl{max-width:1120px;margin:56px auto 14px;padding:0 20px;display:flex;align-items:baseline;gap:12px}
+.lbl b{font-size:22px;font-weight:700}
+.lbl span{color:var(--dim);font-size:15px}
+.frame{max-width:1120px;margin:0 auto;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg)}
+.how{max-width:1120px;margin:14px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.how div{border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px;color:#cfcfd4}
+.how b{display:flex;align-items:center;gap:8px;color:#fff;margin-bottom:4px}
+.n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#000;font-size:13px;font-weight:700;flex:none}
+.pin{position:absolute;z-index:3}
+/* сайт */
+.site-h{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 28px;border-bottom:1px solid rgba(255,255,255,.06)}
+.site-h nav{display:flex;gap:22px;font-size:14px;color:#cfcfd4}
+.site-h .logo{font-size:20px;letter-spacing:.32em;font-weight:400;text-align:center}
+.site-h .ic{display:flex;gap:18px;justify-content:flex-end}
+.burger{display:none}
+.hero{position:relative;min-height:600px;display:flex;align-items:flex-end;background:#000 url(https://avatars.mds.yandex.net/get-yastore/19393785/rkcfg7gmhkbj9lvzlxqldq9g2474bq5j/x1920) center 35%/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.85))}
+.hero .in{position:relative;z-index:2;padding:0 48px 48px;max-width:640px}
+.hero h2{font-size:46px;line-height:1.08;font-weight:400;letter-spacing:.02em;text-transform:uppercase;margin-bottom:14px}
+.hero p{color:#d6d6da;margin-bottom:22px;max-width:520px}
+.btns{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#000;text-decoration:none;font-weight:500;padding:15px 26px;border-radius:999px;font-size:16px}
+.link{color:#fff;font-size:15px;border-bottom:1px solid rgba(255,255,255,.4);text-decoration:none;padding-bottom:2px}
+.split{margin-top:14px;font-size:14px;color:#b5b5ba}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.trust div{display:flex;gap:12px;align-items:center;padding:22px 24px;font-size:15px;color:#d6d6da}
+.trust div+div{border-left:1px solid rgba(255,255,255,.06)}
+.feat{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.feat .ph{min-height:520px;background:url(https://avatars.mds.yandex.net/get-yastore/19782553/8kfvfwwkczhhv8sdnzkq8ng5x5pnmvgq/x1080) center/cover}
+.feat .tx{padding:56px 48px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.feat h3,.sec h3{font-size:30px;line-height:1.15;font-weight:400;text-transform:uppercase;letter-spacing:.02em;margin-bottom:22px}
+.reasons{list-style:none;display:grid;gap:16px;margin-bottom:28px}
+.reasons li{display:flex;gap:14px;align-items:flex-start;color:#d6d6da}
+.reasons li b{display:block;color:#fff;font-weight:500}
+.sec{padding:64px 48px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:22px;background:var(--card)}
+.step em{font-style:normal;font-size:13px;letter-spacing:.2em;color:var(--dim)}
+.step p{margin-top:8px;color:#d6d6da}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rv{border:1px dashed rgba(255,255,255,.25);border-radius:18px;padding:22px;color:var(--dim);font-size:15px;min-height:150px}
+.rv .stars{display:flex;gap:4px;color:#5a5a60;margin-bottom:12px}
+.rv .stars svg{width:18px;height:18px}
+.soon{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pc{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column}
+.pc .im{aspect-ratio:4/5;background:#111 center/cover;position:relative}
+.pc .im.s{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#1b1b22,#08080a)}
+.pc .im.s span:not(.badge){font-size:clamp(30px,5vw,56px);font-weight:400;letter-spacing:.05em;color:#2c2c34}
+.badge{position:absolute;top:14px;left:14px;background:#fff;color:#000;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;font-weight:500}
+.badge.d{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.pc .b{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pc .t{font-weight:500}
+.pc .pr{color:var(--dim);font-size:15px}
+.ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:11px 16px;font-size:15px;color:#fff;margin-top:auto}
+.btn.sm{padding:11px 16px;font-size:15px;justify-content:center;margin-top:auto}
+/* карточка */
+.card{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;padding:36px 40px 48px}
+.gal{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-self:start}
+.thumbs{display:grid;gap:10px;align-content:start}
+.thumbs i{display:block;aspect-ratio:3/4;border-radius:10px;background:#111 center/cover;border:1px solid rgba(255,255,255,.08)}
+.thumbs i.on{border-color:#fff}
+.main{aspect-ratio:3/4;border-radius:18px;background:#111 url(https://avatars.mds.yandex.net/get-yastore/20900992/7tq54m4kbb42nw7npvjgp4vml2f2fgkd/x1080) center/cover}
+.crumbs{font-size:14px;color:var(--dim);margin-bottom:10px}
+.card h2{font-size:28px;line-height:1.2;font-weight:500;margin-bottom:10px}
+.rating{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:14px;margin-bottom:18px}
+.rating svg{width:16px;height:16px}
+.price{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.price b{font-size:32px;font-weight:500}
+.price s{color:var(--dim)}
+.buy{display:flex;gap:12px;margin:18px 0 10px}
+.buy .btn{flex:1;justify-content:center;padding:17px 20px}
+.adv{list-style:none;display:grid;gap:12px;margin:22px 0;padding:20px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:var(--card)}
+.adv li{display:flex;gap:12px;align-items:center;color:#d6d6da;font-size:15px}
+.acc{border-top:1px solid rgba(255,255,255,.1)}
+.acc div{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:16px}
+.acc div svg{width:18px;height:18px;color:var(--dim)}
+.short{color:#d6d6da;margin:16px 0 0;font-size:15px}
+.foot{max-width:1120px;margin:56px auto 0;padding:18px 20px 40px;border-top:1px solid var(--line);font-size:14px;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){
+ .site-h{grid-template-columns:auto 1fr auto;padding:14px 18px}.site-h nav{display:none}.burger{display:block}.site-h .logo{font-size:16px}
+ .hero{min-height:560px}.hero .in{padding:0 20px 28px}.hero h2{font-size:32px}
+ .trust{grid-template-columns:1fr 1fr}.trust div{padding:16px 18px;font-size:14px}.trust div:nth-child(3){border-left:0}.trust div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.06)}
+ .feat{grid-template-columns:1fr}.feat .ph{min-height:420px}.feat .tx{padding:36px 20px}
+ .feat h3,.sec h3{font-size:24px}
+ .sec{padding:44px 20px}.steps,.rev{grid-template-columns:1fr}
+ .soon{grid-template-columns:1fr}.pc .im{aspect-ratio:16/10}
+ .card{grid-template-columns:1fr;gap:24px;padding:20px 18px 36px}.gal{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(5,1fr);order:2}
+ .card h2{font-size:24px}
+ .note h1{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<div class="note">
+  <div class="top"><svg class="mk" viewBox="0 0 2346 852"><g transform="translate(0,852) scale(.1,-.1)" fill="currentColor"><path d="M0 8494 c0 -15 13 -38 33 -58 160 -160 1370 -1381 1867 -1884 344 -348 735 -745 870 -881 371 -375 1408 -1426 1549 -1570 68 -69 215 -218 326 -331 112 -113 208 -214 213 -226 8 -15 12 -543 13 -1725 1 -989 5 -1711 11 -1721 13 -27 56 -22 86 10 15 16 239 242 497 503 514 519 735 746 838 856 l67 72 0 988 c1 861 3 991 16 1008 8 11 124 130 257 265 133 135 302 308 376 385 108 112 614 631 981 1005 36 37 209 214 385 394 995 1020 1349 1378 1373 1387 35 14 9534 12 9742 -2 91 -6 208 -19 260 -30 52 -11 138 -28 190 -39 145 -29 312 -86 460 -156 71 -34 89 -43 167 -85 110 -58 311 -198 443 -308 81 -67 282 -271 332 -337 134 -175 244 -350 327 -519 48 -99 91 -193 95 -210 4 -16 18 -55 31 -85 41 -96 74 -213 95 -331 11 -63 27 -137 35 -164 42 -131 38 -779 -5 -940 -12 -44 -28 -111 -35 -150 -15 -86 -59 -239 -91 -322 -13 -34 -24 -67 -24 -74 0 -24 -174 -360 -234 -450 -15 -24 -40 -62 -54 -84 -81 -123 -285 -358 -377 -435 -41 -33 -91 -77 -113 -98 -85 -80 -333 -241 -482 -313 -58 -28 -126 -62 -151 -75 -26 -13 -53 -24 -60 -24 -8 0 -41 -14 -74 -30 -33 -16 -69 -30 -81 -30 -11 0 -45 -8 -75 -19 -30 -10 -106 -28 -169 -40 -63 -12 -135 -26 -160 -31 -25 -6 -135 -17 -245 -25 -286 -21 -1901 -22 -1931 -1 -19 14 -19 46 -24 1671 -5 1625 -5 1657 -24 1671 -17 12 -132 14 -726 14 -686 0 -707 -1 -724 -19 -17 -19 -18 -146 -17 -2423 1 -2307 2 -2404 20 -2421 17 -18 94 -18 1872 -17 1084 0 1902 5 1969 10 293 25 509 59 607 98 28 12 75 24 105 28 29 4 69 15 88 24 19 10 69 28 110 41 41 12 118 40 170 61 52 22 115 46 140 55 25 9 52 21 60 28 8 6 57 33 109 59 52 26 105 56 119 66 14 11 30 20 36 20 6 0 37 17 68 38 31 20 96 62 144 92 48 30 105 69 125 85 20 17 71 57 113 90 145 114 232 193 397 361 180 183 235 244 289 323 19 28 59 84 88 123 48 66 110 161 188 291 102 170 243 459 281 577 8 25 21 56 28 70 7 14 22 54 33 90 11 36 29 85 40 110 10 25 22 63 26 85 4 22 18 74 30 115 40 126 65 250 90 437 9 67 21 114 35 136 21 34 21 41 21 707 0 660 0 673 -20 706 -14 21 -26 70 -35 141 -21 159 -60 360 -83 428 -11 33 -30 94 -41 135 -25 94 -68 222 -93 276 -10 23 -18 47 -18 54 0 15 -113 267 -173 385 -22 44 -53 104 -67 133 -15 28 -36 62 -47 75 -12 12 -28 39 -37 61 -9 21 -34 64 -56 95 -23 31 -71 99 -108 152 -187 267 -483 571 -802 824 -145 115 -393 276 -487 316 -26 11 -57 28 -68 38 -11 10 -63 38 -115 61 -52 24 -100 47 -106 51 -12 9 -124 57 -234 100 -98 38 -296 95 -398 114 -45 9 -98 23 -118 31 -21 9 -94 22 -162 30 -68 8 -147 24 -175 34 -51 20 -109 20 -5504 20 -3030 0 -5453 -4 -5453 -9 0 -4 -53 -62 -118 -127 -130 -132 -343 -353 -587 -610 -88 -93 -243 -254 -345 -359 -102 -104 -210 -217 -240 -250 -29 -33 -146 -155 -259 -270 -113 -116 -336 -348 -496 -515 -230 -242 -544 -569 -575 -600 -3 -3 -52 -54 -109 -115 -58 -60 -170 -178 -250 -261 -81 -83 -202 -211 -270 -285 -120 -131 -163 -169 -189 -169 -6 0 -87 77 -180 172 -92 94 -262 267 -377 382 -116 116 -397 400 -625 632 -228 231 -847 855 -1374 1386 -528 532 -963 974 -968 982 -8 14 -114 16 -1053 16 l-1045 0 0 -26z M9655 4911 c-11 -5 -72 -62 -135 -126 -63 -65 -178 -182 -255 -260 -77 -78 -207 -211 -290 -296 -82 -85 -233 -241 -335 -345 -102 -105 -226 -233 -276 -285 -50 -52 -103 -104 -117 -116 -29 -23 -32 -30 -17 -53 8 -13 299 -16 2482 -20 l2473 -5 60 -28 c226 -105 328 -191 458 -384 102 -151 132 -270 132 -518 -1 -155 -4 -192 -24 -265 -28 -106 -68 -209 -91 -235 -9 -11 -33 -45 -53 -77 -51 -80 -159 -192 -221 -227 -85 -48 -207 -90 -302 -106 -76 -13 -440 -15 -2499 -15 -2275 0 -2411 -1 -2436 -18 -27 -18 -151 -142 -659 -658 -558 -567 -760 -778 -760 -795 0 -9 6 -22 14 -28 11 -10 753 -12 3222 -12 2835 1 3222 3 3338 17 146 17 297 52 384 88 31 13 71 26 87 30 49 12 313 145 405 205 227 148 569 487 675 671 17 29 40 65 53 80 12 15 22 32 22 38 0 5 15 32 33 58 72 107 190 396 217 529 6 33 20 88 30 121 18 60 37 181 59 370 35 298 -15 740 -121 1064 -27 85 -85 227 -108 265 -10 17 -21 41 -25 55 -4 14 -20 42 -36 62 -16 20 -33 48 -39 62 -9 25 -157 248 -209 315 -36 48 -211 222 -309 308 -125 110 -383 274 -542 344 -25 11 -76 35 -115 54 -38 19 -79 35 -90 35 -11 0 -51 11 -88 24 -37 14 -100 30 -140 36 -40 7 -108 19 -152 28 -72 15 -259 17 -1880 19 -990 1 -1809 -2 -1820 -6z"/></g></svg><span class="pill">Макет · 30 ноября 2026</span></div>
+  <h1>LADOGA SKY: как освежить сайт и не потерять концепцию</h1>
+  <p>Ваши фото, ваш чёрный стиль и идея системы «1–3» остаются. Меняем то, что мешает купить: на первом экране появляется кнопка с ценой, кнопка в карточке становится заметной, длинный текст превращается в короткие причины, а будущие продукты получают свою витрину «Скоро в линейке» вместо цены 1&nbsp;₽.</p>
+  <p>Всё, что ниже, делается внутри Яндекс KIT — интеграция с фулфилментом Маркета и оплата через Сплит остаются как есть. Под каждым экраном написано, каким инструментом KIT это делается.</p>
+</div>
+
+<div class="lbl"><b>Главная</b><span>первый экран и ниже</span></div>
+<div class="frame">
+  <header class="site-h">
+    <nav><span>Сыворотка</span><span>Состав</span><span>Отзывы</span><span>О бренде</span></nav>
+    <span class="burger"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg></span>
+    <div class="logo">LADOGA SKY</div>
+    <div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" />
+</svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M16 10a4 4 0 0 1-8 0" />
+  <path d="M3.103 6.034h17.794" />
+  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" />
+</svg></div>
+  </header>
+  <section class="hero">
+    <div class="in">
+      <h2>Уход за кожей без лишних этапов</h2>
+      <p>Сыворотка с липосомальным ретинолом 0,3% — первый шаг системы LADOGA SKY. Наносите на ночь, крем и тоник после неё не нужны.</p>
+      <div class="btns"><a class="btn" href="#card"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M16 10a4 4 0 0 1-8 0" />
+  <path d="M3.103 6.034h17.794" />
+  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" />
+</svg>Купить — 3&nbsp;000&nbsp;₽</a><a class="link" href="#card">Что внутри</a></div>
+      <div class="split">Сплит: 4 платежа по 750&nbsp;₽ · доставка по России</div>
+    </div>
+  </section>
+  <div class="trust">
+    <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" />
+  <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" />
+</svg>0,3% ретинола в липосомах</div>
+    <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>10 активов, без отдушек</div>
+    <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg>Airless-флакон защищает от света</div>
+    <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <rect width="20" height="14" x="2" y="5" rx="2" />
+  <line x1="2" x2="22" y1="10" y2="10" />
+  <path d="M6 14h2" />
+</svg>Оплата частями в Сплит</div>
+  </div>
+  <section class="feat">
+    <div class="ph" role="img" aria-label="Флакон LADOGA SKY на камнях"></div>
+    <div class="tx">
+      <div class="eyebrow">Шаг 1 · сыворотка</div>
+      <h3>Один флакон вместо трёх баночек</h3>
+      <ul class="reasons">
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" />
+  <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" />
+</svg><div><b>Ретинол в липосомах</b>Микрокапсулы отдают ретинол постепенно, поэтому формула мягче к коже.</div></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg><div><b>Ниацинамид 5% и пантенол 2%</b>Поддерживают защитный барьер, пока работает ретинол.</div></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg><div><b>Просто вечером</b>На очищенную кожу лица и шеи, днём — солнцезащитный крем.</div></li>
+      </ul>
+      <div class="btns"><a class="btn" href="#card">Купить — 3&nbsp;000&nbsp;₽</a></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="eyebrow">Отзывы</div>
+    <h3>Что говорят покупательницы</h3>
+    <div class="rev">
+      <div class="rv"><div class="stars"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></div>Здесь будут ваши настоящие отзывы — секция «Отзывы» KIT подтягивает их сама.</div>
+      <div class="rv"><div class="stars"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></div>Место для отзыва с фото: текстура, флакон, кожа через месяц.</div>
+      <div class="rv"><div class="stars"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></div>Место для третьего отзыва — короткого, в одну-две строки.</div>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="eyebrow">Система «1–3»</div>
+    <h3>Скоро в линейке</h3>
+    <div class="soon">
+      <div class="pc"><div class="im" style="background-image:url(https://avatars.mds.yandex.net/get-yastore/20900992/7tq54m4kbb42nw7npvjgp4vml2f2fgkd/x640)"><span class="badge">В продаже</span></div><div class="b"><div class="t">Сыворотка с липосомальным ретинолом 0,3%</div><div class="pr">3&nbsp;000&nbsp;₽ · 30 мл</div><a class="btn sm" href="#card">Купить</a></div></div>
+      <div class="pc"><div class="im s"><span>SPF</span><span class="badge d">Скоро</span></div><div class="b"><div class="t">SPF</div><div class="pr">Цена — при запуске</div><span class="ghost"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+</svg>Узнать о запуске</span></div></div>
+      <div class="pc"><div class="im s"><span>ПОЛИШЕР</span><span class="badge d">Скоро</span></div><div class="b"><div class="t">Мягкий полишер</div><div class="pr">Цена — при запуске</div><span class="ghost"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+</svg>Узнать о запуске</span></div></div>
+    </div>
+  </section>
+</div>
+<div class="how">
+  <div><b><span class="n">1</span>Кнопка «Купить» на первом экране</b>Секция «Слайдшоу» или своя секция на HTML/CSS поверх вашего фото с озером.</div>
+  <div><b><span class="n">2</span>Строка из 4 преимуществ</b>Своя секция KIT, иконки одной линией, без лишнего текста.</div>
+  <div><b><span class="n">3</span>Отзывы</b>Стандартная секция «Отзывы» — после того как в кабинете KIT включена синхронизация отзывов.</div>
+  <div><b><span class="n">4</span>«Скоро в линейке» вместо 1&nbsp;₽</b>Своя секция с карточками-анонсами и секция «Подписка на рассылку». Товары за 1&nbsp;₽ исключаем из рекламы, а на сайте их место занимают анонсы.</div>
+</div>
+
+<div class="lbl" id="card"><b>Карточка товара</b><span>то, что видит человек после клика по рекламе</span></div>
+<div class="frame">
+  <header class="site-h">
+    <nav><span>Сыворотка</span><span>Состав</span><span>Отзывы</span><span>О бренде</span></nav>
+    <span class="burger"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg></span>
+    <div class="logo">LADOGA SKY</div>
+    <div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" />
+</svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M16 10a4 4 0 0 1-8 0" />
+  <path d="M3.103 6.034h17.794" />
+  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" />
+</svg></div>
+  </header>
+  <div class="card">
+    <div class="gal">
+      <div class="thumbs">
+        <i class="on" style="background-image:url(https://avatars.mds.yandex.net/get-yastore/20900992/7tq54m4kbb42nw7npvjgp4vml2f2fgkd/x320)"></i>
+        <i style="background-image:url(https://avatars.mds.yandex.net/get-yastore/19782553/8kfvfwwkczhhv8sdnzkq8ng5x5pnmvgq/x320)"></i>
+        <i style="background-image:url(https://avatars.mds.yandex.net/get-yastore/20412565/xbltbtk4s28q94k4jbvzqsslvdr96c92/x320)"></i>
+        <i style="background-image:url(https://avatars.mds.yandex.net/get-yastore/21136051/vfmbjlfk2mx6dvwjdfg7h8hq9sdrkzvm/x320)"></i>
+        <i style="background-image:url(https://avatars.mds.yandex.net/get-yastore/21136051/b5t7ch4cz7z6f7bjvkb4j296l2ldzxm9/x320)"></i>
+      </div>
+      <div class="main" role="img" aria-label="Сыворотка LADOGA SKY с коробкой"></div>
+    </div>
+    <div>
+      <div class="crumbs">Главная · Сыворотка</div>
+      <h2>Сыворотка с липосомальным ретинолом 0,3%, 30&nbsp;мл</h2>
+      <div class="rating"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg> Отзывы появятся здесь · рейтинг из KIT</div>
+      <div class="price"><b>3&nbsp;000&nbsp;₽</b><s>3&nbsp;500&nbsp;₽</s></div>
+      <div class="split" style="margin:0">Сплит: 4 × 750&nbsp;₽ без переплаты · 30 баллов Плюса</div>
+      <div class="buy"><a class="btn" href="#card"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M16 10a4 4 0 0 1-8 0" />
+  <path d="M3.103 6.034h17.794" />
+  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" />
+</svg>Добавить в корзину</a></div>
+      <ul class="adv">
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" />
+  <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" />
+</svg>Ретинол 0,3% в липосомах — мягче для кожи</li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg>Ниацинамид 5%, пантенол 2%, центелла — в одном флаконе</li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>На ночь вместо крема и тоника</li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg>Чёрный airless-флакон: ретинол не окисляется</li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+  <path d="M15 18H9" />
+  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+  <circle cx="17" cy="18" r="2" />
+  <circle cx="7" cy="18" r="2" />
+</svg>Доставка до двери или в пункт выдачи, удобный возврат</li>
+      </ul>
+      <div class="acc">
+        <div>Состав и концентрации <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="m6 9 6 6 6-6" />
+</svg></div>
+        <div>Как применять <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="m6 9 6 6 6-6" />
+</svg></div>
+        <div>Доставка и оплата <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="m6 9 6 6 6-6" />
+</svg></div>
+      </div>
+      <p class="short">Длинный разбор состава остаётся — но внутри «Состав и концентрации», а не стеной текста под ценой.</p>
+    </div>
+  </div>
+</div>
+<div class="how">
+  <div><b><span class="n">5</span>Заметная кнопка</b>Тема KIT → «Цвета»: цвет бренда для кнопок. Белая кнопка на чёрном — в вашем стиле и видна сразу.</div>
+  <div><b><span class="n">6</span>Причины купить</b>Блок «Преимущества» карточки (до 6 пунктов) или готовый шаблон своей карточки от Яндекса.</div>
+  <div><b><span class="n">7</span>Отзывы и рейтинг в карточке</b>Переключатель «Отзывы» в секции карточки товара.</div>
+  <div><b><span class="n">8</span>Без лечебных обещаний</b>Убираем «убирает акне» и «разглаживает морщины» из текста и с картинок — на этом режет модерация рекламы.</div>
+</div>
+
+<div class="note" style="padding-top:48px">
+  <p><b style="color:#fff">Стоимость обновления главной и карточки — 25&nbsp;000&nbsp;₽.</b> Делаем в вашем KIT по этому макету за 3–5 рабочих дней, проверяем на телефоне и компьютере, ничего не трогаем в интеграциях. Если что-то в макете хочется по-другому — поправим до начала работы.</p>
+</div>
+
+<div class="foot"><span>Макет для LADOGA SKY · фото с сайта ladoga-sky.ru</span><a href="https://ysddev.com/" target="_blank" rel="noopener" style="color:inherit">Разработан с душой студией YSD DEV</a></div>
+</body>
+</html>
