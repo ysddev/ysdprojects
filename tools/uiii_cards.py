@@ -866,7 +866,27 @@ DRYBAG['panels'] = [
 BALA = dict(
     file='balaclava.html', folder='balaclava', section='Аксессуары', name='Балаклава демисезонная', h1=('Балаклава', 'демисезонная'),
     desc='Демисезонная балаклава UIII с полноцветной сублимационной печатью: три материала на выбор — Natural Touch, Peach Skin, Air Mesh. Универсальный размер, тиражи от 30 изделий.',
-    slides=[],  # заполняется, когда придут фото
+    slides=[
+        ('01-group', 'Альпинистки в демисезонных балаклавах UIII', 'light', [TITLE(4, 84, 80, 'Балаклава', 'демисезонная')]),
+        ('02-face', 'Балаклава с полноцветной печатью по всей поверхности', 'dark', [
+            dict(x=68.5, y=37, lx=3, ly=2, w=40, below=1, side='l', icon='layers', t='Без швов по краям', d='Верхний и нижний края изделия не требуют дополнительной обработки благодаря структуре материала, устойчивой к распусканию.'),
+            dict(x=62, y=56, lx=3, ly=38, w=40, below=1, side='l', icon='text', t='Полноцветная сублимационная печать', d='Высокая детализация изображений, фотографическое качество и насыщенность цветов.'),
+        ], True),
+        ('03-designs', 'Четыре варианта дизайна балаклав', 'dark', [T(4, 76, 90, 'Вся поверхность — для вашей идеи', 'Фотографии, иллюстрации, градиенты, топографические карты, маршруты экспедиций и фирменная символика.')]),
+        ('04-bikers', 'Велосипедисты в балаклавах с индивидуальным дизайном', 'light', [T(4, 80, 92, 'Для ваших приключений', 'Альпинизм, трекинг, бег, велоспорт, мотоспорт, яхтинг, рыбалка, горнолыжный спорт и путешествия.', True)]),
+        ('05-tag', 'Двусторонняя бирка-флажок UIII на балаклаве', 'dark', [T(54, 30, 42, 'Двусторонняя бирка-флажок', 'Индивидуальная брендированная бирка размером 1,5 × 1,5 см с возможностью нанесения графики на обе стороны. Включена в стоимость изделия.', True)]),
+        ('06-materials', 'Три материала балаклавы: Natural Touch, Peach Skin и Air Mesh', 'dark', [T(5, 4, 88, 'Три материала на выбор', 'Natural Touch, Peach Skin и Air Mesh. Выберите материал в соответствии с направлением вашей спортивной активности и индивидуальными предпочтениями. Стоимость изделия не зависит от выбранного материала.')]),
+        ('07-snow', 'Мужчина в балаклаве на фоне заснеженных гор', 'light', [T(4, 58, 92, 'Температурный режим', 'Многофункциональное изделие для защиты от ультрафиолета, обветривания, пыли и насекомых как при положительных, так и при отрицательных температурах.<br><br>Температурный режим индивидуален и зависит от погодных условий, интенсивности физической активности и особенностей терморегуляции организма.', True)]),
+        ('08-flatlay', 'Балаклавы с разными дизайнами на камнях', 'light', [T(4, 4, 46, 'Гипоаллергенные материалы', 'Защита от ультрафиолета<br>Защита от пыли и насекомых<br>Влагоотведение<br>Быстрое высыхание<br>Эластичность материала', True)]),
+        ('09-team', 'Двое спортсменов в балаклавах в едином стиле с экипировкой', 'dark', [T(4, 84, 92, '', 'Разработаем дизайн балаклавы в едином фирменном стиле с вашей командной экипировкой.', True)]),
+    ],
+    css='<style>.dims{display:inline-block;position:relative;margin:8px 84px 56px 0}.dims img{display:block;height:min(380px,80vw);width:auto}'
+        '.dims .dh{position:absolute;left:calc(100% + 18px);top:0;bottom:0;border-left:1.5px solid var(--espresso)}'
+        '.dims .dw{position:absolute;top:calc(100% + 16px);left:0;right:0;border-top:1.5px solid var(--espresso)}'
+        '.dims .dh::before,.dims .dh::after{content:"";position:absolute;left:-7px;width:13px;border-top:1.5px solid var(--espresso)}.dims .dh::before{top:0}.dims .dh::after{bottom:0}'
+        '.dims .dw::before,.dims .dw::after{content:"";position:absolute;top:-7px;height:13px;border-left:1.5px solid var(--espresso)}.dims .dw::before{left:0}.dims .dw::after{right:0}'
+        '.dims b{position:absolute;white-space:nowrap;font-weight:600}.dims .dh b{top:50%;left:10px;transform:translateY(-50%)}.dims .dw b{top:8px;left:50%;transform:translateX(-50%)}'
+        '.spec .tx span strong{font-weight:700}</style>',
     tiers=[(30, '800'), (50, '750'), (100, '650'), (500, '500')],
     price_lead='Стоимость одного изделия зависит от объёма партии и не зависит от выбранного материала.',
     tabs=['Описание изделия', 'Технологичность', 'Размерная линейка', 'Ваша идея', 'Порядок работы'],
@@ -917,7 +937,7 @@ BALA['panels'] = [
     '        <div class="size-head"><b>Размерная линейка</b><span>Единый универсальный размер — UNISEX</span></div>\n'
     '        <div class="temps">\n          <div><small>Высота изделия</small><b>55 см</b></div>\n          <div><small>Ширина в разложенном виде</small><b>23 см</b></div>\n          <div><small>Окружность в нерастянутом состоянии</small><b>46 см</b></div>\n        </div>\n'
     '      </div>\n'
-    '      <!--BALA_SIZE_IMG-->\n'
+    '      <figure class="dims"><img src="img/balaclava/size.webp" alt="Балаклава в разложенном виде: высота 55 см, ширина 23 см" width="334" height="659" loading="lazy"><span class="dh"><b>55 см</b></span><span class="dw"><b>23 см</b></span></figure>\n'
     '      <p>Эластичность материала обеспечивает адаптивную посадку.</p>',
     idea('', ['Разработаем индивидуальный дизайн по всей площади изделия в соответствии с вашим брендбуком, логотипом и пожеланиями.',
               'Реализуем любые графические композиции — от минималистичной типографики до сложных полноцветных фотографий, топографических карт и иллюстраций.',
@@ -941,7 +961,7 @@ BALA['panels'] = [
 CATALOG = [
     ('Одежда', [('fleece.html', 'fleece/01-front', 'Двусторонняя флисовая куртка', '13 900'), ('hoodie.html', 'kofta/01-front', 'Флисовая кофта', '10 900'), ('vest.html', 'vest/01-couple', 'Двусторонний флисовый жилет', '10 900'),
                 ('longsleeve.html', 'longsleeve/01-team', 'Спортивный лонгслив', '4 300'), ('tshirt.html', 'tshirt/01-front', 'Спортивная футболка', '3 900')]),
-    ('Аксессуары', [('beanie.html', 'hat/01-front', 'Флисовая шапка', '990'), ('shopper.html', 'shopper/01-rock', 'Шоппер', '650'), ('raincover.html', 'raincover/01-mountain', 'Защитный чехол для рюкзака', '890'), ('gloves.html', 'gloves/01-pile', 'Флисовые перчатки', '1 090'), ('towel.html', 'towel/01-yacht', 'Спортивное полотенце из микрофибры', '3 000'), ('drybag.html', 'drybag/01-hero', 'Гермопакет', '1 040')]),
+    ('Аксессуары', [('beanie.html', 'hat/01-front', 'Флисовая шапка', '990'), ('shopper.html', 'shopper/01-rock', 'Шоппер', '650'), ('raincover.html', 'raincover/01-mountain', 'Защитный чехол для рюкзака', '890'), ('gloves.html', 'gloves/01-pile', 'Флисовые перчатки', '1 090'), ('towel.html', 'towel/01-yacht', 'Спортивное полотенце из микрофибры', '3 000'), ('drybag.html', 'drybag/01-hero', 'Гермопакет', '1 040'), ('balaclava.html', 'balaclava/01-group', 'Балаклава демисезонная', '800')]),
 ]
 
 CATALOG_CSS = """<style>
@@ -978,6 +998,6 @@ def catalog():
     print('ok catalog.html')
 
 
-for p in (KOFTA, HAT, LONG, TSHIRT, VEST, SHOPPER, RAIN, GLOVES, TOWEL, DRYBAG):
+for p in (KOFTA, HAT, LONG, TSHIRT, VEST, SHOPPER, RAIN, GLOVES, TOWEL, DRYBAG, BALA):
     page(p)
 catalog()
