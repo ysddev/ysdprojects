@@ -151,6 +151,7 @@ foreach (['category' => [400, 500], 'thumb' => [800, 1000], 'popup' => [1200, 15
 setting('theme_default', 'theme_default_product_limit', 24);
 setting('config', 'config_review_status', 0);
 setting('config', 'config_review_guest', 0);
+setting('config', 'config_cart_weight', 0);
 setting('theme_default', 'theme_default_product_description_length', 120);
 
 // 8. Данные для витрины (подбор, крепость на карточках, фильтры-чипы)
