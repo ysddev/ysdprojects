@@ -1,0 +1,42 @@
+{{ header }}
+<div class="ck-main">
+<div id="product-category" class="ck-wrap ck-page">
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  <div id="content">{{ content_top }}
+    <div class="ck-sec-head"><h1 class="ck-h1">{{ heading_title }}</h1>{% if products %}<span class="ck-count">{{ results }}</span>{% endif %}</div>
+    {% if description %}<div class="ck-cat-desc">{{ description }}</div>{% endif %}
+    <div class="ck-filters" data-ck-filters></div>
+    {% if products %}
+    <div class="ck-grid">
+      {% for product in products %}
+      <article class="ck-card" data-id="{{ product.product_id }}">
+        <a class="ck-card-img" href="{{ product.href }}"><img src="{{ product.thumb }}" alt="{{ product.name }}" loading="lazy" width="400" height="500"></a>
+        <div class="ck-card-body">
+          <p class="ck-card-kind" data-ck-kind></p>
+          <h3 class="ck-card-name"><a href="{{ product.href }}">{{ product.name }}</a></h3>
+          <p class="ck-card-note" data-ck-note>{{ product.description }}</p>
+          <div class="ck-card-buy">
+            {% if product.price and not (product.price matches '/^0\\D/') %}
+            <span class="ck-card-price">{% if product.special %}{{ product.special }} <s>{{ product.price }}</s>{% else %}{{ product.price }}{% endif %}</span>
+            {% else %}
+            <span class="ck-card-price ck-muted">Цена уточняется</span>
+            {% endif %}
+            <button type="button" class="ck-add" data-ck-add="{{ product.product_id }}">В корзину</button>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="ck-pages">{{ pagination }}</div>
+    {% endif %}
+    {% if not categories and not products %}
+    <p class="ck-empty">В этом разделе пока нет товаров. Загляните в <a href="chay">каталог чая</a>.</p>
+    {% endif %}
+    {{ content_bottom }}</div>
+</div>
+</div>
+{{ footer }}
