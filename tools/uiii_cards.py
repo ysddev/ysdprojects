@@ -1053,7 +1053,7 @@ BALA2['panels'] = [
            ('Запуск производства', 'Приступаем к производству партии только после согласования пробного образца.')],
           ['Стоимость изготовления пробного образца — <b>3 500 ₽</b>.']),
 ]
-BALA2['panels'][2] = BALA2['panels'][2].replace('SVGFIG', '<svg class="dims-svg" viewBox="0 0 230 550" width="190" height="454" role="img" aria-label="Схема балаклавы: высота 55 см, ширина 23 см"><rect x="0" y="0" width="230" height="550" rx="10" fill="#151515"/><path d="M0 10a10 10 0 0 1 10-10h210a10 10 0 0 1 10 10v175H0z" fill="#b9cde6"/><rect x="98" y="0" width="34" height="26" fill="#151515"/><text x="115" y="250" fill="#fff" font-size="16" text-anchor="middle" font-family="Commissioner, sans-serif" opacity=".85">YOUR TEAM</text></svg>')
+BALA2['panels'][2] = BALA2['panels'][2].replace('SVGFIG', '<svg class="dims-svg" viewBox="0 0 230 550" width="190" height="454" role="img" aria-label="Схема балаклавы: высота 55 см, ширина 23 см"><rect x="0" y="0" width="230" height="550" rx="10" fill="#151515"/><path d="M0 10a10 10 0 0 1 10-10h210a10 10 0 0 1 10 10v175H0z" fill="#b9cde6"/><rect x="98" y="0" width="34" height="26" fill="#151515"/></svg>')
 
 CATALOG = [
     ('Одежда', [('fleece.html', 'fleece/01-front', 'Двусторонняя флисовая куртка', '13 900'), ('hoodie.html', 'kofta/01-front', 'Флисовая кофта', '10 900'), ('vest.html', 'vest/01-couple', 'Двусторонний флисовый жилет', '10 900'),
