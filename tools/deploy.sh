@@ -1,7 +1,7 @@
 #!/bin/bash
 # Выкладка темы и ассортимента ЧАЙКИНО на хостинг Beget. Запуск: bash deploy.sh
 set -e
-D=~/pavelz72.beget.tech/public_html
+D=~/chaikino-tea.ru/public_html
 PHP=/usr/local/php-cgi/8.3/bin/php
 SRC=https://ysdprojects.space/clients/chaynaya-zaycev/img
 W=$(mktemp -d)
