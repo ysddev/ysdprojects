@@ -1,0 +1,36 @@
+<style>
+.uc{background:#422C21;color:#B6DDF6;font-family:'Commissioner',sans-serif;padding:88px 0}
+.uc *{box-sizing:border-box}
+.uc-in{max-width:480px;margin:0 auto}
+.uc-pad{padding:0 20px}
+.uc-lab{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin-bottom:16px}
+.uc-h2{font-size:34px;line-height:1.02;letter-spacing:-.015em;margin:0;font-weight:400}
+.uc-h2 .t{font-weight:200} .uc-h2 .k{font-weight:900}
+.uc-car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 4px;margin-top:32px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.uc-car::-webkit-scrollbar{display:none}
+.uc-card{flex:0 0 76%;scroll-snap-align:start;scroll-margin-left:20px;text-decoration:none;color:inherit}
+.uc-im{aspect-ratio:4/5;background:#fff;position:relative;overflow:hidden}
+.uc-im img{display:block;width:100%;height:100%;object-fit:contain;padding:14px 14px 0;object-position:center bottom;transition:transform .6s}
+.uc-card:active .uc-im img{transform:scale(1.03)}
+.uc-nm{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;font-size:17px;font-weight:700;color:#fff}
+.uc-ct{font-size:13px;font-weight:300;margin-top:3px;color:#B6DDF6}
+.uc-last .uc-im{background:#B6DDF6;display:flex;flex-direction:column;justify-content:space-between;padding:22px}
+.uc-last .uc-im img{width:auto;height:120px;padding:0;object-position:left top;align-self:flex-start}
+.uc-go{display:flex;justify-content:space-between;align-items:center;height:54px;padding:0 18px;background:#422C21;color:#B6DDF6;font:500 15px 'Commissioner',sans-serif}
+.uc-prog{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:12px;letter-spacing:.12em}
+.uc-bar{flex:1;height:2px;background:rgba(182,221,246,.25);position:relative}
+.uc-bar i{position:absolute;left:0;top:0;bottom:0;background:#B6DDF6;width:14.3%;transition:left .2s}
+.uc .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.uc .rv.in{opacity:1;transform:none}
+@media (min-width:960px){.uc-card{flex-basis:340px}.uc-car{padding-left:calc(50vw - 220px);scroll-padding-left:calc(50vw - 220px)}}
+@media (prefers-reduced-motion:reduce){.uc .rv{opacity:1;transform:none;transition:none}}
+</style>
+<section class="uc" id="catalog"><div class="uc-in uc-pad"><div class="uc-lab rv">Каталог</div><h2 class="uc-h2 rv"><span class="t">Выбери экипировку</span><br><span class="k">для своей команды</span></h2></div>
+<div class="uc-car rv" id="ucCar"><a class="uc-card" href="#"><div class="uc-im"><img src="https://raw.githubusercontent.com/ysddev/ysdprojects/a29b8013c8af764dd413054688ecbb93be8cac28/clients/uiii/k/img/c1-sitpad.jpg" alt="Аутдор-сиденье" loading="lazy"></div><div class="uc-nm"><span>Аутдор-сиденье</span><span>→</span></div><div class="uc-ct">Аксессуары</div></a><a class="uc-card" href="#"><div class="uc-im"><img src="https://raw.githubusercontent.com/ysddev/ysdprojects/a29b8013c8af764dd413054688ecbb93be8cac28/clients/uiii/k/img/c2-softshell.jpg" alt="Флисовая кофта" loading="lazy"></div><div class="uc-nm"><span>Флисовая кофта</span><span>→</span></div><div class="uc-ct">Одежда</div></a><a class="uc-card" href="#"><div class="uc-im"><img src="https://raw.githubusercontent.com/ysddev/ysdprojects/a29b8013c8af764dd413054688ecbb93be8cac28/clients/uiii/k/img/c3-cap.jpg" alt="Кепка-трансформер" loading="lazy"></div><div class="uc-nm"><span>Кепка-трансформер</span><span>→</span></div><div class="uc-ct">Аксессуары</div></a><a class="uc-card" href="#"><div class="uc-im"><img src="https://raw.githubusercontent.com/ysddev/ysdprojects/a29b8013c8af764dd413054688ecbb93be8cac28/clients/uiii/k/img/c4-fleece.jpg" alt="Двусторонняя флисовая куртка" loading="lazy"></div><div class="uc-nm"><span>Двусторонняя флисовая куртка</span><span>→</span></div><div class="uc-ct">Одежда</div></a><a class="uc-card" href="#"><div class="uc-im"><img src="https://raw.githubusercontent.com/ysddev/ysdprojects/a29b8013c8af764dd413054688ecbb93be8cac28/clients/uiii/k/img/c5-towel.jpg" alt="Спортивное полотенце" loading="lazy"></div><div class="uc-nm"><span>Спортивное полотенце</span><span>→</span></div><div class="uc-ct">Аксессуары</div></a><a class="uc-card" href="#"><div class="uc-im"><img src="https://raw.githubusercontent.com/ysddev/ysdprojects/a29b8013c8af764dd413054688ecbb93be8cac28/clients/uiii/k/img/c6-baikal.jpg" alt="Спортивный лонгслив" loading="lazy"></div><div class="uc-nm"><span>Спортивный лонгслив</span><span>→</span></div><div class="uc-ct">Одежда</div></a><a class="uc-card uc-last" href="#"><div class="uc-im"><img src="https://raw.githubusercontent.com/ysddev/ysdprojects/a29b8013c8af764dd413054688ecbb93be8cac28/clients/uiii/k/logo-brown.png" alt="UIII"><div class="uc-go">Смотреть весь каталог <span>→</span></div></div><div class="uc-nm"><span>Весь каталог</span><span>→</span></div><div class="uc-ct">&nbsp;</div></a></div>
+<div class="uc-in uc-pad"><div class="uc-prog"><span id="ucCn">01 / 15</span><div class="uc-bar"><i id="ucCb"></i></div><span>Листай →</span></div></div></section>
+<script>
+(function(){var car=document.getElementById('ucCar'),cb=document.getElementById('ucCb'),cn=document.getElementById('ucCn');if(!car)return;var N=car.children.length;
+car.addEventListener('scroll',function(){var step=car.children[0].offsetWidth+12;var i=Math.min(Math.round(car.scrollLeft/step),N-1);cb.style.left=(i/(N-1)*(100-100/N))+'%';cn.textContent=i===N-1?'Весь каталог':String(i+1).padStart(2,'0')+' / 15'},{passive:true});
+var els=document.querySelectorAll('.uc .rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18});els.forEach(function(e){io.observe(e)});})();
+</script>
