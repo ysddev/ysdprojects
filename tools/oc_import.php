@@ -147,7 +147,7 @@ foreach ($teas as $t) {
 // 6. Информационные страницы
 $info = [
 	['О нас', 'o-nas', '<p>ЧАЙКИНО — чайная в Москве: китайский чай и посуда для чайной церемонии. Улуны, пуэры, зелёный, красный и белый чай, а с декабря — гайвани, чайники и пиалы.</p>'],
-	['Доставка и оплата', 'dostavka-i-oplata', '<p>Условия доставки и способы оплаты появятся здесь перед запуском магазина.</p>'],
+	['Доставка и оплата', 'dostavka-i-oplata', '<h3>Самовывоз</h3><p>Москва, метро Марьино, улица Люблинская, 171. Забрать заказ можно с 10:00 до 20:00. Когда заказ будет готов, мы напишем вам. Самовывоз бесплатный.</p><h3>Доставка и оплата</h3><p>Условия доставки и способы оплаты появятся здесь перед запуском магазина.</p>'],
 	['Политика конфиденциальности', 'politika-konfidencialnosti', '<p>Текст политики обработки персональных данных будет опубликован перед запуском магазина.</p>'],
 	['Пользовательское соглашение', 'polzovatelskoe-soglashenie', '<p>Текст пользовательского соглашения будет опубликован перед запуском магазина.</p>'],
 ];
@@ -173,6 +173,15 @@ setting('theme_default', 'theme_default_product_limit', 24);
 setting('config', 'config_review_status', 0);
 setting('config', 'config_review_guest', 0);
 setting('config', 'config_cart_weight', 0);
+// Самовывоз с точки; фиксированная доставка выключена, пока нет условий доставки
+q("DELETE FROM {$p}extension WHERE type='shipping' AND code='pickup'");
+ins('extension', ['type' => 'shipping', 'code' => 'pickup']);
+setting('shipping_pickup', 'shipping_pickup_status', 1);
+setting('shipping_pickup', 'shipping_pickup_geo_zone_id', 0);
+setting('shipping_pickup', 'shipping_pickup_sort_order', 1);
+setting('shipping_flat', 'shipping_flat_status', 0);
+setting('config', 'config_address', 'Москва, м. Марьино, ул. Люблинская, 171');
+setting('config', 'config_open', 'С 10:00 до 20:00');
 setting('theme_default', 'theme_default_product_description_length', 120);
 
 // 8. Данные для витрины (подбор, крепость на карточках, фильтры-чипы)
