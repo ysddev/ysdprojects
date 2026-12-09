@@ -182,6 +182,9 @@ setting('shipping_pickup', 'shipping_pickup_sort_order', 1);
 setting('shipping_flat', 'shipping_flat_status', 0);
 setting('config', 'config_address', 'Москва, м. Марьино, ул. Люблинская, 171');
 setting('config', 'config_open', 'С 10:00 до 20:00');
+// ошибки PHP пишем в лог, но не показываем покупателям
+setting('config', 'config_error_display', 0);
+setting('config', 'config_error_log', 1);
 setting('theme_default', 'theme_default_product_description_length', 120);
 
 // 8. Данные для витрины (подбор, крепость на карточках, фильтры-чипы)
