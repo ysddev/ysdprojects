@@ -124,7 +124,7 @@
           <ul class="list-unstyled ck-price">
             {% if not special %}
             <li>
-              <h2>{{ price }}</h2>
+              <h2 data-ck-price>{{ price }}</h2>
             </li>
             {% else %}
             <li><span style="text-decoration: line-through;">{{ price }}</span></li>
@@ -151,8 +151,6 @@
           <p class="ck-price ck-muted">Цена уточняется</p>
           {% endif %}
           <div id="product"> {% if options %}
-            <hr>
-            <h3>{{ text_option }}</h3>
             {% for option in options %}
             {% if option.type == 'select' %}
             <div class="form-group{% if option.required %} required {% endif %}">
@@ -169,18 +167,10 @@
             </div>
             {% endif %}
             {% if option.type == 'radio' %}
-            <div class="form-group{% if option.required %} required {% endif %}">
+            <div class="form-group ck-weights{% if option.required %} required {% endif %}">
               <label class="control-label">{{ option.name }}</label>
-              <div id="input-option{{ option.product_option_id }}"> {% for option_value in option.product_option_value %}
-                <div class="radio">
-                  <label>
-                    <input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}" />
-                    {% if option_value.image %} <img src="{{ option_value.image }}" alt="{{ option_value.name }} {% if option_value.price %} {{ option_value.price_prefix }} {{ option_value.price }} {% endif %}" class="img-thumbnail" /> {% endif %}                  
-                    {{ option_value.name }}
-                    {% if option_value.price %}
-                    ({{ option_value.price_prefix }}{{ option_value.price }})
-                    {% endif %} </label>
-                </div>
+              <div id="input-option{{ option.product_option_id }}" class="ck-wlist"> {% for option_value in option.product_option_value %}
+                <label class="ck-w"><input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}"{% if loop.first %} checked{% endif %} /><span><b>{{ option_value.name }}</b><i data-ck-wprice="{{ option_value.product_option_value_id }}"></i></span></label>
                 {% endfor %} </div>
             </div>
             {% endif %}

@@ -14,7 +14,8 @@ cp -a $B/image/. $D/image/
 I=$D/catalog/view/theme/chaikino/image
 mkdir -p $I
 for f in clay-600 clay-1100 clay-1500 clay2-500 jars-500; do [ -s $I/$f.webp ] || wget -q $SRC/$f.webp -O $I/$f.webp; done
-[ -s $D/image/catalog/chaikino/ya-bao-temp.jpg ] || { wget -q $SRC/jars-900.webp -O jars.webp; $PHP -r '$i=imagecreatefromwebp("jars.webp");imagejpeg($i,$argv[1],88);' $D/image/catalog/chaikino/ya-bao-temp.jpg; }
+cp -a $B/tools/favicon.ico $D/favicon.ico
+rm -f $D/image/catalog/chaikino/ya-bao-temp.jpg
 if [ "$1" = "import" ]; then $PHP $B/tools/oc_import.php $D $B/tools/teas.json; fi
 rm -rf $D/system/storage/cache/* $D/image/cache/catalog/chaikino 2>/dev/null || true
 cd ~ && rm -rf $W

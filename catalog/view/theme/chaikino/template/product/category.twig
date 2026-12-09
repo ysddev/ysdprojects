@@ -21,7 +21,7 @@
           <p class="ck-card-note" data-ck-note>{{ product.description }}</p>
           <div class="ck-card-buy">
             {% if product.price and not (product.price matches '/^0\\D/') %}
-            <span class="ck-card-price">{% if product.special %}{{ product.special }} <s>{{ product.price }}</s>{% else %}{{ product.price }}{% endif %}</span>
+            <span class="ck-card-price">{% if product.special %}{{ product.special }} <s>{{ product.price }}</s>{% else %}от {{ product.price }}{% endif %}</span>
             {% else %}
             <span class="ck-card-price ck-muted">Цена уточняется</span>
             {% endif %}

@@ -24,7 +24,7 @@
       '<div class="ck-card-body"><p class="ck-card-kind">' + esc(t.type) + dots(t.str) + '</p>' +
       '<h3 class="ck-card-name"><a href="' + t.href + '">' + esc(t.name) + '</a></h3>' +
       '<p class="ck-card-note">' + esc(t.note) + '</p>' +
-      '<div class="ck-card-buy"><span class="ck-card-price">' + price(t.price) + '</span>' +
+      '<div class="ck-card-buy"><span class="ck-card-price">' + price(t.price, t) + '</span>' +
       '<button type="button" class="ck-add" data-ck-add="' + t.id + '">В корзину</button></div></div></article>';
   }
 
@@ -38,17 +38,19 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-ck-add]'); if (!b || !window.jQuery) return;
     e.preventDefault();
-    var $ = window.jQuery;
+    var $ = window.jQuery, id = b.getAttribute('data-ck-add'), t = BY[id], first = t && t.po && t.opts && t.opts[0];
+    var data = { product_id: id, quantity: 1 };
+    if (first) data['option[' + t.po + ']'] = first.v;
     b.disabled = true;
     $.ajax({
       url: 'index.php?route=checkout/cart/add', type: 'post', dataType: 'json',
-      data: { product_id: b.getAttribute('data-ck-add'), quantity: 1 },
+      data: data,
       success: function (json) {
         if (json.redirect) { location = json.redirect; return; }
         if (json.success) {
           $('#cart > button').html('<span id="cart-total"><i class="fa fa-shopping-cart"></i> ' + json.total + '</span>');
           $('#cart > ul').load('index.php?route=common/cart/info ul li');
-          toast('Добавили в корзину. <a href="index.php?route=checkout/cart">Перейти к оформлению</a>');
+          toast('Добавили' + (first ? ' ' + first.w : '') + ' в корзину. <a href="index.php?route=checkout/cart">Перейти к оформлению</a>');
         }
       },
       complete: function () { b.disabled = false; }
@@ -68,7 +70,7 @@
         .sort(function (a, b) { return b.s - a.s; }).slice(0, 3);
       box.querySelector('.ck-q-result').innerHTML = '<p class="ck-q-title">Вам подойдут</p>' + top.map(function (x) {
         var t = x.t;
-        return '<div class="ck-pick"><a href="' + t.href + '"><img src="' + t.img + '" alt="" width="64" height="80" loading="lazy"></a><div><a href="' + t.href + '"><b>' + esc(t.name) + '</b></a><span>' + esc(t.type) + ' · ' + price(t.price) + '</span></div>' +
+        return '<div class="ck-pick"><a href="' + t.href + '"><img src="' + t.img + '" alt="" width="64" height="80" loading="lazy"></a><div><a href="' + t.href + '"><b>' + esc(t.name) + '</b></a><span>' + esc(t.type) + ' · ' + price(t.price, t) + '</span></div>' +
           '<button type="button" class="ck-add ck-add-s" data-ck-add="' + t.id + '" aria-label="Добавить ' + esc(t.name) + ' в корзину">+</button></div>';
       }).join('');
     }
@@ -96,12 +98,12 @@
 
   function init(data) {
     var teas = data.teas, meta = data.meta, byId = {};
-    teas.forEach(function (t) { byId[t.id] = t; });
+    teas.forEach(function (t) { byId[t.id] = t; BY[t.id] = t; });
     var hits = document.querySelector('[data-ck-hits]');
     if (hits) hits.innerHTML = HITS.map(function (slug) {
       var t = teas.filter(function (x) { return x.href.slice(-slug.length) === slug; })[0]; if (!t) return '';
       return '<article class="ck-hit"><a class="ck-hit-img" href="' + t.href + '"><img src="' + t.img + '" alt="' + esc(t.name) + '" loading="lazy" width="640" height="576"><span class="ck-tag">хит</span></a>' +
-        '<div class="ck-hit-meta"><span>' + esc(t.type) + '</span>' + dots(t.str) + '<span>' + price(t.price) + '</span></div>' +
+        '<div class="ck-hit-meta"><span>' + esc(t.type) + '</span>' + dots(t.str) + '<span>' + price(t.price, t) + '</span></div>' +
         '<h3><a href="' + t.href + '">' + esc(t.name) + '</a></h3><button class="ck-pill ck-pill-cream" type="button" data-ck-add="' + t.id + '">В корзину</button></article>';
     }).join('');
     var quiz = document.querySelector('[data-ck-quiz]'); if (quiz) renderQuiz(quiz, teas);
@@ -114,6 +116,16 @@
     var pm = document.querySelector('[data-ck-pmeta]');
     if (pm && byId[pm.getAttribute('data-id')]) { var t = byId[pm.getAttribute('data-id')]; pm.innerHTML = esc(t.type) + ' · крепость ' + dots(t.str) + '<br><span class="ck-muted">' + esc(t.note) + '</span>'; }
     var f = document.querySelector('[data-ck-filters]'); if (f) renderFilters(f, meta);
+    /* Карточка товара: цена за каждую фасовку и пересчёт крупной цены */
+    var pid = pm && pm.getAttribute('data-id'), pt = pid && byId[pid];
+    if (pt && pt.opts) {
+      var pr = {}; pt.opts.forEach(function (o) { pr[o.v] = o.p; });
+      document.querySelectorAll('[data-ck-wprice]').forEach(function (i) { var v = pr[i.getAttribute('data-ck-wprice')]; if (v != null) i.textContent = rub(v); });
+      var big = document.querySelector('[data-ck-price]');
+      var upd = function () { var c = document.querySelector('.ck-wlist input:checked'); if (big && c && pr[c.value] != null) big.textContent = rub(pr[c.value]); };
+      document.addEventListener('change', function (e) { if (e.target.closest('.ck-wlist')) upd(); });
+      upd();
+    }
   }
 
   fetch('catalog/view/javascript/chaikino/teas.json?v=' + Date.now().toString(36).slice(0, 6), { credentials: 'same-origin' })

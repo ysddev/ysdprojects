@@ -45,7 +45,7 @@ foreach (['product', 'product_description', 'product_image', 'product_to_categor
 	'product_attribute', 'product_filter', 'product_related', 'product_reward', 'product_special', 'product_discount', 'product_option',
 	'product_option_value', 'product_recurring', 'review', 'category', 'category_description', 'category_path', 'category_to_store',
 	'category_to_layout', 'category_filter', 'manufacturer', 'manufacturer_to_store', 'attribute', 'attribute_description', 'attribute_group',
-	'attribute_group_description', 'filter', 'filter_description', 'filter_group', 'filter_group_description', 'coupon_product', 'coupon_category'] as $t) {
+	'attribute_group_description', 'filter', 'filter_description', 'filter_group', 'filter_group_description', 'coupon_product', 'coupon_category', 'option', 'option_description', 'option_value', 'option_value_description'] as $t) {
 	if (tbl_exists($t)) q("DELETE FROM `{$p}{$t}`");
 }
 q("DELETE FROM {$p}seo_url WHERE `query` LIKE 'product_id=%' OR `query` LIKE 'category_id=%' OR `query` LIKE 'manufacturer_id=%'");
@@ -95,6 +95,15 @@ foreach (['type' => 'Вид', 'region' => 'Регион', 'form' => 'Форма'
 	$attr[$k] = $a;
 }
 
+// 4б. Опция «Фасовка»: цена товара = цена за 25 г, остальное надбавкой
+$opt = ins('option', ['type' => 'radio', 'sort_order' => 1]);
+ins('option_description', ['option_id' => $opt, 'language_id' => $L, 'name' => 'Фасовка']);
+$ov = []; $i = 0;
+foreach (['25' => '25 г', '50' => '50 г', '100' => '100 г', '500' => 'Блин 500 г'] as $g => $label) {
+	$ov[$g] = ins('option_value', ['option_id' => $opt, 'image' => '', 'sort_order' => $i++]);
+	ins('option_value_description', ['option_value_id' => $ov[$g], 'language_id' => $L, 'option_id' => $opt, 'name' => $label]);
+}
+
 // 5. Товары
 $base = defined('HTTP_SERVER') ? HTTP_SERVER : '/';
 $front = [];
@@ -103,7 +112,7 @@ foreach ($teas as $t) {
 	if ($t['n'] == 7) $imgs = array_values(array_merge(array_filter($imgs, function ($i) { return strpos($i, '-2.') !== false; }), array_filter($imgs, function ($i) { return strpos($i, '-2.') === false; })));
 	$main = $imgs[0] ?? '';
 	$pid = ins('product', ['model' => $t['seo'], 'sku' => '', 'location' => '', 'quantity' => 100, 'stock_status_id' => 7, 'image' => $main, 'manufacturer_id' => 0,
-		'shipping' => 1, 'price' => 0, 'points' => 0, 'tax_class_id' => 0, 'date_available' => date('Y-m-d'), 'weight' => 0, 'weight_class_id' => 2,
+		'shipping' => 1, 'price' => $t['prices']['25'] ?? 0, 'points' => 0, 'tax_class_id' => 0, 'date_available' => date('Y-m-d'), 'weight' => 25, 'weight_class_id' => 2,
 		'length' => 0, 'width' => 0, 'height' => 0, 'length_class_id' => 1, 'subtract' => 0, 'minimum' => 1, 'sort_order' => $t['n'], 'status' => 1,
 		'viewed' => 0, 'date_added' => 'NOW()', 'date_modified' => 'NOW()']);
 	$html = '<p>' . htmlspecialchars($t['desc']) . '</p><p><b>Чайное состояние:</b> ' . htmlspecialchars($t['state']) . '</p>';
@@ -120,8 +129,19 @@ foreach ($teas as $t) {
 	foreach (['type' => $t['type'], 'region' => $t['region'], 'form' => $t['form'], 'strength' => $s . ' из 5', 'taste' => $t['taste_text'], 'state' => $t['state']] as $k => $v)
 		ins('product_attribute', ['product_id' => $pid, 'attribute_id' => $attr[$k], 'language_id' => $L, 'text' => $v]);
 	seo('product_id=' . $pid, $t['seo']);
+	$po = null; $opts = [];
+	if (!empty($t['prices'])) {
+		$po = ins('product_option', ['product_id' => $pid, 'option_id' => $opt, 'value' => '', 'required' => 1]);
+		$p25 = $t['prices']['25'];
+		foreach ($t['prices'] as $g => $pr) {
+			$pov = ins('product_option_value', ['product_option_id' => $po, 'product_id' => $pid, 'option_id' => $opt, 'option_value_id' => $ov[$g],
+				'quantity' => 100, 'subtract' => 0, 'price' => $pr - $p25, 'price_prefix' => '+', 'points' => 0, 'points_prefix' => '+',
+				'weight' => $g - 25, 'weight_prefix' => '+']);
+			$opts[] = ['v' => $pov, 'w' => $g == '500' ? 'блин 500 г' : $g . ' г', 'p' => $pr];
+		}
+	}
 	$front[] = ['id' => $pid, 'name' => $t['name'], 'kind' => $cats[$t['cat']][1], 'type' => $t['type'], 'str' => $s, 'taste' => $t['taste'],
-		'note' => $t['note'], 'price' => null, 'img' => 'image/' . $main, 'href' => $base . $t['seo']];
+		'note' => $t['note'], 'price' => $t['prices']['25'] ?? null, 'po' => $po, 'opts' => $opts, 'img' => 'image/' . $main, 'href' => $base . $t['seo']];
 }
 
 // 6. Информационные страницы
@@ -143,6 +163,7 @@ foreach ($info as $i => $row) {
 // 7. Тема, логотип, размеры картинок
 setting('theme_default', 'theme_default_directory', 'chaikino');
 setting('config', 'config_logo', 'catalog/chaikino/logo-light.png');
+setting('config', 'config_icon', 'catalog/chaikino/icon-192.png');
 foreach (['category' => [400, 500], 'thumb' => [800, 1000], 'popup' => [1200, 1500], 'product' => [480, 600], 'additional' => [120, 150],
 	'related' => [480, 600], 'compare' => [120, 150], 'wishlist' => [120, 150], 'cart' => [80, 100], 'location' => [268, 50]] as $k => $wh) {
 	setting('theme_default', "theme_default_image_{$k}_width", $wh[0]);

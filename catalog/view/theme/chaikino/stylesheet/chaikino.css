@@ -235,3 +235,14 @@ body.ck{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:17
 #product-product .ck-pinfo{padding-left:32px}
 @media(max-width:767px){#product-product .ck-pinfo{padding-left:15px}}
 .ck-pinfo #button-cart{max-width:360px}
+/* Фасовка на карточке товара */
+.ck .ck-weights .control-label{display:block;color:var(--muted,#b8b0a2);font-size:14px;margin-bottom:8px}
+.ck .ck-wlist{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.ck .ck-w{position:relative;margin:0;cursor:pointer;font-weight:400}
+.ck .ck-w input{position:absolute;opacity:0;pointer-events:none}
+.ck .ck-w span{display:flex;flex-direction:column;align-items:center;min-width:92px;padding:10px 14px;border:1px solid var(--line,rgba(246,239,227,.18));border-radius:12px;color:var(--ink);line-height:1.25;transition:border-color .15s,background .15s}
+.ck .ck-w span b{font-weight:700;font-size:15px}
+.ck .ck-w span i{font-style:normal;font-size:14px;opacity:.75}
+.ck .ck-w:hover span{border-color:rgba(246,239,227,.45)}
+.ck .ck-w input:checked+span{border-color:var(--acc);background:rgba(237,50,55,.12)}
+.ck .ck-w input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
