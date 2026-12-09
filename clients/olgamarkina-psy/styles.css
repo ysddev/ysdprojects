@@ -16,7 +16,7 @@
 
 :root{
   --bg:#FDF7F5; --paper:#FFFCFB; --blush-50:#F7ECEC; --blush-100:#F0DEE1; --blush-200:#E2C2C8;
-  --rose:#C48A96; --rose-deep:#9A5867; --rose-ink:#7E4553; --beige:#EDE3DA; --pink:#F4E7E5; --stone:#ECE7E3; --dusty:#D4B5B3;
+  --rose:#C48A96; --rose-deep:#9A5867; --rose-ink:#7E4553; --beige:#F1E1E0; --pink:#F4E7E5; --stone:#ECE7E3; --dusty:#D4B5B3;
   --ink:#2B2727; --muted:#564C4F; --line:#EADBDD; --grey:#EAE8E8;
   --serif:"Cormorant Garamond","Times New Roman",serif;
   --sans:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;
