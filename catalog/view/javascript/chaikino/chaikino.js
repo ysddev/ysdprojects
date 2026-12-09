@@ -12,7 +12,9 @@
   var HITS = ['da-hong-pao', 'shu-puer-devichye-vino-2013', 'lun-czin-si-hu'];
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function price(p) { return p == null ? '<span class="ck-muted">Цена уточняется</span>' : Number(p).toLocaleString('ru-RU') + ' ₽'; }
+  var BY = {};
+  function rub(p) { return Number(p).toLocaleString('ru-RU') + ' ₽'; }
+  function price(p, t) { return p == null ? '<span class="ck-muted">Цена уточняется</span>' : (t && t.opts && t.opts.length > 1 ? 'от ' : '') + rub(p); }
   function dots(s) {
     var h = '<span class="ck-str" title="Крепость ' + s + ' из 5" aria-label="Крепость ' + s + ' из 5">';
     for (var i = 1; i <= 5; i++) h += '<i class="' + (i <= s ? 'on' : '') + '"></i>';
