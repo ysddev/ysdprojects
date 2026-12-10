@@ -306,7 +306,7 @@ form.f.done .ok{display:block}form.f.done .fields{display:none}
   .req li:nth-child(3n+2),.req li:nth-child(3n){padding-left:0;border-left:0}
   .req li:nth-child(2n){padding-left:22px;border-left:1px solid var(--line)}
   .about{grid-template-columns:1fr;gap:40px}
-  .about .ph{position:static;max-width:420px}
+  .about .ph{position:relative;top:auto;max-width:420px}
   .consult,.book{grid-template-columns:1fr;gap:40px}
   .grid3,.reviews,.art-list{grid-template-columns:1fr 1fr}
   .aside-note{grid-template-columns:1fr}
@@ -398,3 +398,19 @@ form.f.done .ok{display:block}form.f.done .fields{display:none}
 .webs li span{color:#4F4548}
 @media (max-width:920px){.reqlist{columns:2}.vals{grid-template-columns:1fr}.module{grid-template-columns:1fr}}
 @media (max-width:640px){.reqlist{columns:1}.mhead,.mbody{padding:28px 22px}.mhead h3{font-size:38px}.val summary{font-size:23px}}
+
+/* 11.12: мобильные исправления */
+.tgbox h3,.tgbox p,.tgbox .btns{position:relative;z-index:1}
+.tgbox .la{color:var(--blush-100)}
+@media (max-width:920px){
+  .cab picture{height:auto}
+  .cab img{height:auto;aspect-ratio:3/2;min-height:0}
+  .cab picture img{min-height:0}
+}
+@media (max-width:640px){
+  .phero .deco,.pros .deco{display:none}
+  .tgbox .la{width:120px;right:-30px;top:-30px}
+  .tgbox{padding:30px 24px}
+  .cab .txt{padding:28px 24px}
+  .cab .la{width:150px;right:-40px;bottom:-50px}
+}
