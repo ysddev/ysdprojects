@@ -54,3 +54,18 @@
 
   var y=d.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
 })();
+// возврат «назад» — на то же место страницы
+(function(){
+  var key='scroll:'+location.pathname;
+  try{
+    if('scrollRestoration' in history) history.scrollRestoration='manual';
+    var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+    var saved=sessionStorage.getItem(key);
+    if(nav&&nav.type==='back_forward'&&saved!==null&&!location.hash){
+      var y=parseInt(saved,10);
+      document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+      window.scrollTo(0,y); window.addEventListener('load',function(){window.scrollTo(0,y)});
+    }
+    window.addEventListener('pagehide',function(){sessionStorage.setItem(key,String(window.scrollY))});
+  }catch(e){}
+})();
