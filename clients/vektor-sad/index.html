@@ -100,12 +100,12 @@ ul,ol{padding:0;list-style:none}
 .pk-res{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
 .pk-res strong{font:800 34px/1 var(--fc);display:block}
 .pk-res small{display:block;font-size:14px;color:var(--muted)}
-.shelf{display:flex;align-items:flex-end;justify-content:space-between;margin-top:36px;border-bottom:8px solid var(--soil);--k:1}
-.shelf button{flex:none;margin-bottom:-2px;border-radius:12px;transition:transform .2s}
-.shelf button:hover{transform:translateY(-6px)}
-.shelf svg{height:calc(var(--h)*var(--k)*1px);width:auto;aspect-ratio:200/230}
-.shelf.grow .pl{transform-box:view-box;transform-origin:100px 178px;animation:grow .95s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--i)*80ms + 150ms)}
-@keyframes grow{from{transform:scale(.35,0);opacity:0}}
+.shelf{display:flex;align-items:flex-end;gap:16px;margin-top:40px;border-bottom:8px solid var(--soil);overflow:hidden;--k:1}
+.shelf button{flex:1 1 0;min-width:0;height:calc(var(--h)*var(--k)*1px);position:relative;overflow:hidden;border-radius:999px 999px 0 0;background:var(--conifer)}
+.shelf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.shelf button:hover img{transform:scale(1.06)}
+.shelf.grow button{animation:grow .9s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--i)*70ms + 150ms)}
+@keyframes grow{from{transform:translateY(100%)}}
 
 /* факты */
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--line)}
@@ -129,9 +129,9 @@ h2.t{font:800 clamp(40px,5.2vw,72px)/.95 var(--fc);letter-spacing:-.005em}
 .chip-x[hidden]{display:none}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
 .card{display:flex;flex-direction:column;min-width:0}
-.card-pic{position:relative;display:block;width:100%;border-radius:20px;background:var(--tint,#e6efdf);aspect-ratio:1/1.02;overflow:hidden}
-.card-pic svg{position:absolute;left:50%;bottom:6%;height:86%;width:auto;aspect-ratio:200/230;transform:translateX(-50%);transition:transform .25s}
-.card-pic:hover svg{transform:translateX(-50%) scale(1.04)}
+.card-pic{position:relative;display:block;width:100%;border-radius:20px;background:var(--tint,#e6efdf);aspect-ratio:1/1;overflow:hidden}
+.card-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.card-pic:hover img{transform:scale(1.04)}
 .tag{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:999px;background:var(--white);font-size:13px;font-weight:600}
 .card h3{margin-top:14px;font:700 23px/1.1 var(--fc)}
 .card h3 button{text-align:left;font:inherit}
@@ -177,8 +177,10 @@ h2.t{font:800 clamp(40px,5.2vw,72px)/.95 var(--fc);letter-spacing:-.005em}
 .about ul{margin-top:22px;display:grid;gap:10px}
 .about li{display:flex;gap:12px;font-size:17px}
 .about li::before{content:"";flex:none;width:9px;height:9px;margin-top:9px;border-radius:50%;background:var(--conifer)}
-.shots{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:14px;aspect-ratio:1/.6}
-.shot{display:grid;place-items:center;text-align:center;padding:16px;border-radius:20px;border:2px dashed rgba(36,32,28,.45);font-size:15px;color:#4a443d;background:rgba(255,255,255,.35)}
+.shots{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:14px;aspect-ratio:1/.72}
+.shot{position:relative;border-radius:20px;overflow:hidden;background:#d9cfb6}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot span{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.92);font-size:13px;font-weight:600}
 .shot:first-child{grid-row:1/3}
 
 /* подвал */
@@ -207,8 +209,8 @@ h2.t{font:800 clamp(40px,5.2vw,72px)/.95 var(--fc);letter-spacing:-.005em}
 .sum{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;font-size:17px}
 .sum b{font:800 32px/1 var(--fc)}
 .line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.line-pic{width:64px;height:70px;border-radius:12px;background:var(--tint);display:grid;place-items:end center;overflow:hidden}
-.line-pic svg{height:62px;width:auto;aspect-ratio:200/230}
+.line-pic{width:64px;height:64px;border-radius:12px;background:var(--tint);overflow:hidden}
+.line-pic img{width:100%;height:100%;object-fit:cover}
 .line b{display:block;font:700 19px/1.15 var(--fc)}
 .line small{color:var(--muted);font-size:14px}
 .line .qty{background:#f1f1ea;color:var(--soil);min-height:36px}
@@ -236,8 +238,8 @@ h2.t{font:800 clamp(40px,5.2vw,72px)/.95 var(--fc);letter-spacing:-.005em}
 .modal.on .sheet{pointer-events:auto}
 .sheet{position:relative;width:min(980px,100%);max-height:calc(100dvh - 48px);overflow:auto;background:var(--white);border-radius:28px;display:grid;grid-template-columns:.9fr 1.1fr}
 .sheet .x{position:absolute;right:16px;top:16px;z-index:2}
-.sheet-pic{background:var(--tint);display:grid;place-items:end center;padding:32px 24px 28px;min-height:440px;border-radius:28px 0 0 28px}
-.sheet-pic svg{height:min(430px,52vh);width:auto;aspect-ratio:200/230}
+.sheet-pic{position:relative;background:var(--tint);min-height:480px;border-radius:28px 0 0 28px;overflow:hidden}
+.sheet-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sheet-tx{padding:40px 40px 32px}
 .sheet-tx h2{font:800 44px/1 var(--fc);padding-right:44px}
 .sheet-tx .lat{font-size:18px;color:var(--muted);margin-top:6px}
@@ -259,7 +261,7 @@ h2.t{font:800 clamp(40px,5.2vw,72px)/.95 var(--fc);letter-spacing:-.005em}
 @media (max-width:1180px){
   .nav{gap:20px}.nav a{font-size:15px}
   .hero-in{grid-template-columns:minmax(0,1fr) 380px;gap:36px}
-  .shelf{--k:.8}
+  .shelf{--k:.85;gap:12px}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:940px){
@@ -270,7 +272,7 @@ h2.t{font:800 clamp(40px,5.2vw,72px)/.95 var(--fc);letter-spacing:-.005em}
   .burger{display:grid}
   .head-in{gap:10px}
   .hero-in{grid-template-columns:1fr;gap:32px}
-  .shelf{--k:.66}
+  .shelf{--k:.75}
   .shelf button:nth-child(n+7){display:none}
   .facts{grid-template-columns:1fr 1fr}
   .facts li{padding:20px 16px 20px 0}
@@ -282,8 +284,7 @@ h2.t{font:800 clamp(40px,5.2vw,72px)/.95 var(--fc);letter-spacing:-.005em}
   .foot-in{grid-template-columns:1fr 1fr}
   .foot-in>div:first-child{grid-column:1/-1}
   .sheet{grid-template-columns:1fr}
-  .sheet-pic{min-height:0;padding:28px 24px 20px;border-radius:28px 28px 0 0}
-  .sheet-pic svg{height:240px}
+  .sheet-pic{min-height:0;height:300px;border-radius:28px 28px 0 0}
   .sheet-tx{padding:24px 22px 26px}
   .sheet-tx h2{font-size:36px;padding-right:0}
 }
@@ -297,7 +298,7 @@ h2.t{font:800 clamp(40px,5.2vw,72px)/.95 var(--fc);letter-spacing:-.005em}
   .hero-sub{font-size:17.5px;margin-top:18px}
   .hero-cta .btn{flex:1 1 auto}
   .picker{padding:22px 18px;border-radius:24px}
-  .shelf{--k:.5;margin-top:28px;border-bottom-width:6px}
+  .shelf{--k:.56;gap:8px;margin-top:28px;border-bottom-width:6px}
   .shelf button:nth-child(n+5){display:none}
   .facts{grid-template-columns:1fr}
   .facts li,.facts li+li{padding:16px 0;border-left:0}
@@ -325,7 +326,7 @@ h2.t{font:800 clamp(40px,5.2vw,72px)/.95 var(--fc);letter-spacing:-.005em}
   .foot{padding-bottom:140px}
   .modal{padding:0;place-items:end center}
   .sheet{max-height:92dvh;border-radius:24px 24px 0 0}
-  .sheet-pic{border-radius:24px 24px 0 0}
+  .sheet-pic{height:250px;border-radius:24px 24px 0 0}
   .sheet-buy .price{font-size:34px}
   .demo{bottom:10px;width:calc(100% - 20px);padding:9px 9px 9px 14px;border-radius:16px;font-size:13px}
 }
@@ -452,15 +453,15 @@ h2.t{font:800 clamp(40px,5.2vw,72px)/.95 var(--fc);letter-spacing:-.005em}
         <h2 class="t">О питомнике</h2>
         <p>Здесь расскажем вашу историю: сколько лет питомнику, что вы выращиваете сами и как к вам приехать.</p>
         <ul>
-          <li>Фото теплиц, полей и команды вместо картинок из фотобанка</li>
+          <li>Ваши фото теплиц, полей и команды вместо снимков из фотобанка</li>
           <li>Карта проезда и часы работы</li>
           <li>Отзывы покупателей с настоящими фото посадок</li>
         </ul>
       </div>
-      <div class="shots" aria-hidden="true">
-        <div class="shot">Фото питомника</div>
-        <div class="shot">Фото теплицы</div>
-        <div class="shot">Фото команды</div>
+      <div class="shots">
+        <div class="shot"><img src="img/nurs1-900.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Теплица с растениями"><span>Фото для примера</span></div>
+        <div class="shot"><img src="img/nurs2-700.webp" width="700" height="467" loading="lazy" decoding="async" alt="Ряды растений в питомнике"></div>
+        <div class="shot"><img src="img/nurs3-700.webp" width="700" height="467" loading="lazy" decoding="async" alt="Растения в контейнерах"></div>
       </div>
     </div>
   </section>
@@ -503,7 +504,7 @@ h2.t{font:800 clamp(40px,5.2vw,72px)/.95 var(--fc);letter-spacing:-.005em}
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mdT" aria-hidden="true"><div class="sheet" id="sheet"></div></div>
 
-<div class="demo" id="demo"><div><b>Демо для «Вектор-Сад».</b> Цены, остатки и тексты условные, вместо рисунков будут ваши фото.</div><button type="button" aria-label="Скрыть">×</button></div>
+<div class="demo" id="demo"><div><b>Демо для «Вектор-Сад».</b> Цены, остатки и тексты условные, фото из фотобанка заменим вашими.</div><button type="button" aria-label="Скрыть">×</button></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -513,122 +514,26 @@ var $=function(s,r){return (r||document).querySelector(s)};
 var fmt=function(n){return n.toLocaleString('ru-RU').replace(/\s/g,' ')+' ₽'};
 function plural(n,a,b,c){var m=n%100,k=n%10;if(m>10&&m<20)return c;if(k===1)return a;if(k>1&&k<5)return b;return c}
 
-/* ---------- рисуем растения ---------- */
-function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function pick(r,arr){return arr[Math.floor(r()*arr.length)]}
-function f1(n){return n.toFixed(1)}
-function leaf(x,y,l,w,a,c){return '<path d="M0 0Q'+f1(w)+' '+f1(-l*.5)+' 0 '+f1(-l)+'Q'+f1(-w)+' '+f1(-l*.5)+' 0 0Z" fill="'+c+'" transform="translate('+f1(x)+' '+f1(y)+') rotate('+a.toFixed(0)+')"/>'}
-function strokes(map,w){var s='';for(var c in map)s+='<path d="'+map[c]+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';return s}
-function add(map,c,d){map[c]=(map[c]||'')+d}
-var POT='<ellipse cx="100" cy="224" rx="46" ry="5" fill="rgba(36,32,28,.14)"/><path d="M68 186h64l-7 38H75z" fill="#2b2622"/><path d="M73 186h9l4 38h-7z" fill="#423a34"/><rect x="62" y="175" width="76" height="12" rx="3" fill="#39322d"/><ellipse cx="100" cy="176.5" rx="33" ry="3" fill="#56402e"/>';
-
-var DRAW={
-  cone:function(r){
-    var s='<path d="M100 14C120 58 146 128 137 170Q100 186 63 170C54 128 80 58 100 14Z" fill="#2f7a4a"/>';
-    for(var i=0;i<130;i++){var t=Math.pow(r(),.7),y=26+t*146,h=3+41*Math.pow((y-14)/158,.9),u=r()*2-1,x=100+u*h;
-      var c=u<-.25?pick(r,['#7dbb6c','#5aa35f','#93cc78']):u>.35?pick(r,['#1f5b3a','#256b42']):pick(r,['#2f7a4a','#3f8d52','#4c9a5b']);
-      s+=leaf(x,y+7,10+r()*8,4.2,u*30+(r()-.5)*18,c)}
-    return s},
-  globe:function(r){
-    var s='<circle cx="100" cy="132" r="47" fill="#3a8750"/>';
-    for(var i=0;i<120;i++){var a=r()*6.283,d=Math.sqrt(r())*46,x=100+Math.cos(a)*d,y=132+Math.sin(a)*d,li=(-(x-100)-(y-132))/60;
-      var c=li>.35?pick(r,['#a9d77e','#8cc873']):li<-.3?pick(r,['#256b42','#2f7a4a']):pick(r,['#4c9a5b','#5fae62','#3f8d52']);
-      s+=leaf(x,y+5,10+r()*6,4.4,Math.atan2(x-100,-(y-150))*40,c)}
-    return s},
-  spruce:function(r){
-    var s='<ellipse cx="100" cy="140" rx="62" ry="42" fill="#4f8588"/>',m={};
-    for(var i=0;i<230;i++){var a=r()*6.283,d=Math.sqrt(r()),x=100+Math.cos(a)*d*60,y=140+Math.sin(a)*d*40,ang=Math.atan2(y-182,x-100)+(r()-.5)*.5,li=(-(x-100)*.6-(y-140))/50;
-      var c=li>.3?pick(r,['#bcd6cf','#9fc3be']):li<-.25?pick(r,['#35666e','#3f7078']):pick(r,['#6fa0a2','#5e8f92','#83b0ae']);
-      add(m,c,'M'+f1(x)+' '+f1(y)+'l'+f1(Math.cos(ang)*9)+' '+f1(Math.sin(ang)*9))}
-    return s+strokes(m,2)},
-  hydr:function(r,pal){
-    var st='',lv='',fl='',n=6;
-    for(var i=0;i<n;i++){var tx=34+i*(132/(n-1))+(r()-.5)*10,ty=52+Math.abs(i-(n-1)/2)*13+r()*12,bx=100+(i-(n-1)/2)*5,cx=(bx+tx)/2+(tx-100)*.12,cy=130;
-      st+='<path d="M'+f1(bx)+' 178Q'+f1(cx)+' '+cy+' '+f1(tx)+' '+f1(ty+20)+'" fill="none" stroke="#6b7a3c" stroke-width="2.6" stroke-linecap="round"/>';
-      for(var k=0;k<3;k++){var u=.35+k*.2,px=bx+(tx-bx)*u+(cx-(bx+tx)/2)*u,py=178+(ty+20-178)*u,sd=k%2?1:-1;
-        lv+=leaf(px,py,24+r()*8,10,sd*(55+r()*20),pick(r,['#3f8d52','#2f7a4a','#5aa35f']));
-        lv+=leaf(px,py,22+r()*8,9,-sd*(40+r()*25),pick(r,['#4c9a5b','#256b42']))}
-      var tilt=(tx-100)*.28;
-      for(var j=0;j<46;j++){var v=Math.pow(r(),.8),ly=v*38,lx=(r()*2-1)*(4+v*13),X=tx+lx+(ly-19)*Math.sin(tilt*Math.PI/180)*.5,Y=ty+ly,ix=Math.max(0,Math.min(pal.length-1,Math.floor(v*pal.length+(r()-.5)*.9)));
-        fl+='<circle cx="'+f1(X)+'" cy="'+f1(Y)+'" r="'+f1(3.4+r()*1.6)+'" fill="'+pal[ix]+'"/>'}}
-    return st+lv+fl},
-  spirea:function(r){
-    var s='<ellipse cx="100" cy="146" rx="58" ry="34" fill="#a8a23a"/>';
-    for(var i=0;i<170;i++){var a=r()*6.283,d=Math.sqrt(r()),x=100+Math.cos(a)*d*60,y=146+Math.sin(a)*d*36;
-      var c=y<132?pick(r,['#e9c23f','#e0933a','#d0612f','#f0d25a']):pick(r,['#b9c84b','#9bb544','#d7c744','#7fa23f']);
-      s+=leaf(x,y+5,9+r()*5,3.6,(x-100)*.9+(r()-.5)*40,c)}
-    for(var k=0;k<8;k++){var fx=52+k*13.5+(r()-.5)*8,fy=112+Math.abs(k-3.5)*5+r()*10;for(var q=0;q<9;q++)s+='<circle cx="'+f1(fx+(r()-.5)*15)+'" cy="'+f1(fy+(r()-.5)*7)+'" r="'+f1(2.4+r()*1.2)+'" fill="'+pick(r,['#e06c9a','#ee8fb3','#cf4f86'])+'"/>'}
-    return s},
-  lavender:function(r){
-    var s='',m={};
-    for(var i=0;i<70;i++){var x=100+(r()*2-1)*34;s+=leaf(x,178,20+r()*18,2.6,(x-100)*1.9+(r()-.5)*26,pick(r,['#8fa387','#7a917a','#a7b89c','#6d8570']))}
-    for(var k=0;k<26;k++){var u=(k/25)*2-1+(r()-.5)*.08,bx=100+u*24,tx=100+u*66+(r()-.5)*8,ty=52+Math.abs(u)*34+r()*22;
-      add(m,'#7f946f','M'+f1(bx)+' 172Q'+f1((bx+tx)/2-u*6)+' 120 '+f1(tx)+' '+f1(ty+22));
-      var dx=(tx-bx)*.05;
-      for(var q=0;q<7;q++)s+='<ellipse cx="'+f1(tx-dx*q*.5)+'" cy="'+f1(ty+q*3.6)+'" rx="'+f1(1.8+q*.28)+'" ry="2.6" fill="'+pick(r,['#6c4fb3','#8263c7','#54399a','#9478d6'])+'"/>'}
-    return strokes(m,1.3)+s},
-  hosta:function(r){
-    var s='',order=[-82,82,-66,66,-50,50,-34,34,-18,18,0];
-    for(var i=0;i<order.length;i++){var a=order[i]+(r()-.5)*8,l=62+r()*18-Math.abs(a)*.12,w=27+r()*5,x=100+a*.12,g=pick(r,['#2f7a4a','#3a8750','#256b42']);
-      s+=leaf(x,178,l,w,a,'#f4f3df')+leaf(x,177,l*.9,w*.68,a,g);
-      s+='<path d="M0 -4L0 '+f1(-l*.8)+'" stroke="#1f5b3a" stroke-width="1.2" stroke-linecap="round" transform="translate('+f1(x)+' 177) rotate('+a.toFixed(0)+')"/>'}
-    for(var k=0;k<2;k++){var tx=84+k*34+(r()-.5)*6;s+='<path d="M100 170Q'+f1(tx+4)+' 100 '+f1(tx)+' 30" fill="none" stroke="#7f946f" stroke-width="1.8" stroke-linecap="round"/>';
-      for(var q=0;q<6;q++)s+='<ellipse cx="'+f1(tx+(q%2?5:-5))+'" cy="'+f1(34+q*8)+'" rx="3.2" ry="5" fill="'+pick(r,['#cfc3ea','#b7a6e0','#e2daf4'])+'" transform="rotate('+(q%2?28:-28)+' '+f1(tx)+' '+f1(34+q*8)+')"/>'}
-    return s},
-  astilbe:function(r){
-    var s='';
-    for(var i=0;i<120;i++){var a=r()*6.283,d=Math.sqrt(r()),x=100+Math.cos(a)*d*56,y=150+Math.sin(a)*d*28;s+=leaf(x,y+8,12+r()*7,3.6,(x-100)*1.1+(r()-.5)*50,pick(r,['#1f5b3a','#256b42','#2f7a4a','#3f8d52']))}
-    for(var k=0;k<7;k++){var u=(k/6)*2-1,tx=100+u*54+(r()-.5)*8,ty=22+Math.abs(u)*30+r()*14,bx=100+u*16;
-      s+='<path d="M'+f1(bx)+' 172Q'+f1((bx+tx)/2)+' 120 '+f1(tx)+' '+f1(ty)+'" fill="none" stroke="#7a2a2f" stroke-width="1.8" stroke-linecap="round"/>';
-      for(var q=0;q<60;q++){var v=Math.pow(r(),.75),ly=v*62,lx=(r()*2-1)*(1.5+v*11),sl=(bx-tx)/(172-ty);
-        s+='<circle cx="'+f1(tx+ly*sl*.5+lx)+'" cy="'+f1(ty+ly)+'" r="'+f1(1.8+r()*1.2)+'" fill="'+pick(r,['#b3122e','#d2284a','#8e0f25','#e4506b'])+'"/>'}}
-    return s},
-  grass:function(r){
-    var m={},s='';
-    for(var i=0;i<95;i++){var sd=r()<.5?-1:1,sp=Math.pow(r(),.8),bx=100+(r()-.5)*18,tx=100+sd*(10+sp*82),ty=40+sp*95+r()*20,cx=100+sd*sp*34,cy=8+r()*50;
-      add(m,pick(r,['#5aa35f','#3f8d52','#7dbb6c','#2f7a4a','#9bc77a']),'M'+f1(bx)+' 178Q'+f1(cx)+' '+f1(cy)+' '+f1(tx)+' '+f1(ty))}
-    for(var k=0;k<7;k++){var tx2=100+((k/6)*2-1)*46+(r()-.5)*10,ty2=12+r()*22;
-      add(m,'#8a9a5c','M100 176Q'+f1((100+tx2)/2)+' 90 '+f1(tx2)+' '+f1(ty2+24));
-      for(var q=0;q<5;q++)s+=leaf(tx2+(r()-.5)*4,ty2+26-q*2,22+r()*8,3.4,(tx2-100)*.5+(q-2)*12,pick(r,['#e3d4ae','#cdb98c','#d9bfa3']))}
-    return strokes(m,2)+s},
-  apple:function(r){
-    var s='<path d="M100 178C98 150 103 124 100 96" fill="none" stroke="#6b4a35" stroke-width="5.5" stroke-linecap="round"/><path d="M100 132Q84 116 66 100M100 118Q118 104 136 92M100 102Q92 78 82 60M100 98Q110 76 120 56" fill="none" stroke="#6b4a35" stroke-width="3" stroke-linecap="round"/>';
-    s+='<ellipse cx="100" cy="74" rx="54" ry="46" fill="#2f7a4a" opacity=".5"/>';
-    for(var i=0;i<140;i++){var a=r()*6.283,d=Math.sqrt(r()),x=100+Math.cos(a)*d*58,y=72+Math.sin(a)*d*50,li=(-(x-100)-(y-72))/70;
-      s+=leaf(x,y+6,13+r()*5,5.6,(r()-.5)*150,li>.3?pick(r,['#8cc873','#77b86a']):li<-.3?pick(r,['#256b42','#1f5b3a']):pick(r,['#3f8d52','#4c9a5b','#2f7a4a']))}
-    var ap=[[70,92],[128,86],[96,112],[112,62],[82,58]];
-    for(var k=0;k<ap.length;k++){var ax=ap[k][0]+(r()-.5)*8,ay=ap[k][1]+(r()-.5)*8;s+='<circle cx="'+f1(ax)+'" cy="'+f1(ay)+'" r="7.5" fill="#d6dc52"/><circle cx="'+f1(ax-2.5)+'" cy="'+f1(ay-2.5)+'" r="2.4" fill="#f2f3a6"/>'}
-    return s},
-  berry:function(r){
-    var s='',n=8;
-    for(var i=0;i<n;i++){var u=(i/(n-1))*2-1,tx=100+u*60+(r()-.5)*8,ty=58+Math.abs(u)*38+r()*16,bx=100+u*10,cx=(bx+tx)/2+u*8,cy=120;
-      s+='<path d="M'+f1(bx)+' 178Q'+f1(cx)+' '+cy+' '+f1(tx)+' '+f1(ty)+'" fill="none" stroke="#7a4b3a" stroke-width="2.2" stroke-linecap="round"/>';
-      for(var k=0;k<7;k++){var v=.3+k*.115,px=(1-v)*(1-v)*bx+2*(1-v)*v*cx+v*v*tx,py=(1-v)*(1-v)*178+2*(1-v)*v*cy+v*v*ty;
-        s+=leaf(px,py,13+r()*5,5.4,(k%2?1:-1)*(50+r()*30)+u*20,pick(r,['#3f8d52','#4c9a5b','#2f7a4a','#77b86a','#b5563f']))}
-      if(i%2===0||r()<.4){var qx=(bx+tx)/2+u*14,qy=(178+ty)/2-12;for(var q=0;q<5;q++){var ex=qx+(r()-.5)*15,ey=qy+(r()-.5)*13;s+='<circle cx="'+f1(ex)+'" cy="'+f1(ey)+'" r="4.6" fill="'+pick(r,['#3f4e9e','#5567bd','#34418a'])+'"/><circle cx="'+f1(ex-1.4)+'" cy="'+f1(ey-1.5)+'" r="1.3" fill="#aab4e6"/>'}}}
-    return s}
-};
-var PAL={lime:['#f4f6dc','#e8efb9','#d7e69a','#c9dd84'],vanilla:['#fbf4e4','#f6dcd6','#eeb4c2','#e083a2','#d2608a']};
-var cache={};
-function art(p){if(!cache[p.id]){var r=rng(p.seed);cache[p.id]='<svg viewBox="0 0 200 230" role="img" aria-label="'+p.name+'"><g class="pl">'+DRAW[p.kind](r,PAL[p.pal])+'</g>'+POT+'</svg>'}return cache[p.id]}
+/* ---------- фото ---------- */
+function pic(p,sizes,eager){return '<img src="img/'+p.id+'-480.webp" srcset="img/'+p.id+'-480.webp 480w, img/'+p.id+'-900.webp 900w" sizes="'+sizes+'" width="480" height="480" alt="'+p.name+'"'+(eager?'':' loading="lazy"')+' decoding="async">'}
 
 /* ---------- каталог ---------- */
 var CATS=[['all','Все растения'],['con','Хвойные'],['shrub','Гортензии и кустарники'],['per','Многолетники'],['fruit','Плодовые и ягодные']];
 var TINT={con:'#e3eedc',shrub:'#f5e8ee',per:'#ebe7f6',fruit:'#f6ecd4'};
 var LIGHT={sun:'солнце',part:'полутень',shade:'тень'};
 var P=[
- {id:'smaragd',name:'Туя западная «Смарагд»',latin:"Thuja occidentalis 'Smaragd'",cat:'con',kind:'cone',seed:11,price:1490,stock:46,h:'80–100 см',pot:'C5',light:['sun','part'],frost:35,goals:['hedge','easy'],plant:'апрель–май, август–октябрь',tag:'Для изгороди',d:'Стройная туя, которая держит цвет хвои зимой. Сажают в ряд через 60–70 см, и через три-четыре года получается плотная зелёная стена.'},
- {id:'limelight',name:'Гортензия «Лаймлайт»',latin:"Hydrangea paniculata 'Limelight'",cat:'shrub',kind:'hydr',pal:'lime',seed:23,price:1350,stock:18,h:'40–60 см',pot:'C3',light:['sun','part'],frost:35,goals:['bloom','easy'],plant:'апрель–июнь, сентябрь',tag:'Хит сезона',d:'Крупные лимонно-белые соцветия с июля до заморозков. Побеги крепкие, куст не разваливается после дождя.'},
- {id:'glauca',name:'Ель колючая «Глаука Глобоза»',latin:"Picea pungens 'Glauca Globosa'",cat:'con',kind:'spruce',seed:31,price:3900,stock:7,h:'40–50 см',pot:'C7,5',light:['sun'],frost:35,goals:['easy'],plant:'апрель–май, август–сентябрь',d:'Голубая карликовая ель в форме плотной подушки. Растёт медленно и почти не требует стрижки.'},
- {id:'vanilla',name:'Гортензия «Ванилла Фрайз»',latin:"Hydrangea paniculata 'Vanille Fraise'",cat:'shrub',kind:'hydr',pal:'vanilla',seed:42,price:1450,stock:12,h:'40–60 см',pot:'C3',light:['sun','part'],frost:35,goals:['bloom'],plant:'апрель–июнь, сентябрь',d:'Соцветия распускаются кремовыми и к осени становятся клубнично-розовыми снизу вверх.'},
- {id:'lavender',name:'Лаванда «Хидкот»',latin:"Lavandula angustifolia 'Hidcote'",cat:'per',kind:'lavender',seed:53,price:390,stock:64,h:'15–20 см',pot:'P9',light:['sun'],frost:25,goals:['bloom','easy'],plant:'май–июнь, август',d:'Компактный сорт с тёмно-фиолетовыми колосками. Любит солнце и сухое место, хороша вдоль дорожек.'},
- {id:'hosta',name:'Хоста «Патриот»',latin:"Hosta 'Patriot'",cat:'per',kind:'hosta',seed:64,price:450,stock:33,h:'20–30 см',pot:'C2',light:['part','shade'],frost:35,goals:['easy'],plant:'май–июнь, август–сентябрь',tag:'Для тени',d:'Тёмно-зелёные листья с широкой белой каймой. Закрывает тенистые места под деревьями, где другое не растёт.'},
- {id:'danica',name:'Туя западная «Даника»',latin:"Thuja occidentalis 'Danica'",cat:'con',kind:'globe',seed:75,price:990,stock:28,h:'30–40 см',pot:'C3',light:['sun','part'],frost:35,goals:['easy','hedge'],plant:'апрель–май, август–октябрь',d:'Карликовая шаровидная туя. Форму держит сама, без стрижки, подходит для бордюров и контейнеров.'},
- {id:'astilbe',name:'Астильба «Фанал»',latin:"Astilbe × arendsii 'Fanal'",cat:'per',kind:'astilbe',seed:86,price:420,stock:4,h:'20–30 см',pot:'C2',light:['part','shade'],frost:35,goals:['bloom'],plant:'май–июнь, август–сентябрь',d:'Гранатово-красные метёлки в июле над резной тёмной листвой. Цветёт даже в тени, любит влажную почву.'},
- {id:'spirea',name:'Спирея «Голдфлейм»',latin:"Spiraea japonica 'Goldflame'",cat:'shrub',kind:'spirea',seed:97,price:520,stock:39,h:'25–30 см',pot:'C2',light:['sun','part'],frost:30,goals:['bloom','easy','hedge'],plant:'апрель–июнь, сентябрь–октябрь',d:'Листва меняет цвет от бронзового весной до золотого летом. Неприхотлива, подходит для низкой живой изгороди.'},
- {id:'apple',name:'Яблоня «Антоновка»',latin:'Malus domestica',cat:'fruit',kind:'apple',seed:108,price:1100,stock:15,h:'120–150 см',pot:'C7,5',light:['sun'],frost:35,goals:['crop'],plant:'апрель–май, сентябрь–октябрь',d:'Зимостойкий сорт с ароматными кисло-сладкими яблоками. Двухлетний саженец, первые плоды на четвёртый-пятый год.'},
- {id:'miscanthus',name:'Мискантус «Грациллимус»',latin:"Miscanthus sinensis 'Gracillimus'",cat:'per',kind:'grass',seed:119,price:690,stock:21,h:'40–50 см',pot:'C3',light:['sun'],frost:25,goals:['easy'],plant:'май–июнь',d:'Высокий злак с узкими листьями, которые красиво шелестят на ветру. К осени вырастает до полутора метров.'},
- {id:'bluecrop',name:'Голубика «Блюкроп»',latin:"Vaccinium corymbosum 'Bluecrop'",cat:'fruit',kind:'berry',seed:130,price:950,stock:9,h:'40–50 см',pot:'C3',light:['sun','part'],frost:30,goals:['crop'],plant:'апрель–май, сентябрь',d:'Надёжный урожайный сорт с крупной ягодой. Нужна кислая почва: посадочную смесь подберём вместе с саженцем.'}
+ {id:'smaragd',name:'Туя западная «Смарагд»',latin:"Thuja occidentalis 'Smaragd'",cat:'con',price:1490,stock:46,h:'80–100 см',pot:'C5',light:['sun','part'],frost:35,goals:['hedge','easy'],plant:'апрель–май, август–октябрь',tag:'Для изгороди',d:'Стройная туя, которая держит цвет хвои зимой. Сажают в ряд через 60–70 см, и через три-четыре года получается плотная зелёная стена.'},
+ {id:'limelight',name:'Гортензия «Лаймлайт»',latin:"Hydrangea paniculata 'Limelight'",cat:'shrub',price:1350,stock:18,h:'40–60 см',pot:'C3',light:['sun','part'],frost:35,goals:['bloom','easy'],plant:'апрель–июнь, сентябрь',tag:'Хит сезона',d:'Крупные лимонно-белые соцветия с июля до заморозков. Побеги крепкие, куст не разваливается после дождя.'},
+ {id:'glauca',name:'Ель колючая «Глаука Глобоза»',latin:"Picea pungens 'Glauca Globosa'",cat:'con',price:3900,stock:7,h:'40–50 см',pot:'C7,5',light:['sun'],frost:35,goals:['easy'],plant:'апрель–май, август–сентябрь',d:'Голубая карликовая ель в форме плотной подушки. Растёт медленно и почти не требует стрижки.'},
+ {id:'vanilla',name:'Гортензия «Ванилла Фрайз»',latin:"Hydrangea paniculata 'Vanille Fraise'",cat:'shrub',price:1450,stock:12,h:'40–60 см',pot:'C3',light:['sun','part'],frost:35,goals:['bloom'],plant:'апрель–июнь, сентябрь',d:'Соцветия распускаются кремовыми и к осени становятся клубнично-розовыми снизу вверх.'},
+ {id:'lavender',name:'Лаванда «Хидкот»',latin:"Lavandula angustifolia 'Hidcote'",cat:'per',price:390,stock:64,h:'15–20 см',pot:'P9',light:['sun'],frost:25,goals:['bloom','easy'],plant:'май–июнь, август',d:'Компактный сорт с тёмно-фиолетовыми колосками. Любит солнце и сухое место, хороша вдоль дорожек.'},
+ {id:'hosta',name:'Хоста «Медиовариегата»',latin:"Hosta undulata 'Mediovariegata'",cat:'per',price:450,stock:33,h:'20–30 см',pot:'C2',light:['part','shade'],frost:35,goals:['easy'],plant:'май–июнь, август–сентябрь',tag:'Для тени',d:'Волнистые листья с белой серединой и зелёным краем. Закрывает тенистые места под деревьями, где другое не растёт.'},
+ {id:'danica',name:'Туя западная «Даника»',latin:"Thuja occidentalis 'Danica'",cat:'con',price:990,stock:28,h:'30–40 см',pot:'C3',light:['sun','part'],frost:35,goals:['easy','hedge'],plant:'апрель–май, август–октябрь',d:'Карликовая шаровидная туя. Форму держит сама, без стрижки, подходит для бордюров и контейнеров.'},
+ {id:'astilbe',name:'Астильба «Фанал»',latin:"Astilbe × arendsii 'Fanal'",cat:'per',price:420,stock:4,h:'20–30 см',pot:'C2',light:['part','shade'],frost:35,goals:['bloom'],plant:'май–июнь, август–сентябрь',d:'Гранатово-красные метёлки в июле над резной тёмной листвой. Цветёт даже в тени, любит влажную почву.'},
+ {id:'spirea',name:'Спирея «Литл Принцесс»',latin:"Spiraea japonica 'Little Princess'",cat:'shrub',price:520,stock:39,h:'25–30 см',pot:'C2',light:['sun','part'],frost:30,goals:['bloom','easy','hedge'],plant:'апрель–июнь, сентябрь–октябрь',d:'Низкий округлый куст, в июне и июле сплошь покрыт розовыми соцветиями. Неприхотлива, подходит для бордюров и низкой изгороди.'},
+ {id:'apple',name:'Яблоня «Мельба»',latin:"Malus domestica 'Melba'",cat:'fruit',price:1100,stock:15,h:'120–150 см',pot:'C7,5',light:['sun'],frost:30,goals:['crop'],plant:'апрель–май, сентябрь–октябрь',d:'Летний сорт с ароматными сладкими яблоками, урожай в августе. Двухлетний саженец, первые плоды на четвёртый год.'},
+ {id:'miscanthus',name:'Мискантус китайский',latin:'Miscanthus sinensis',cat:'per',price:690,stock:21,h:'40–50 см',pot:'C3',light:['sun'],frost:25,goals:['easy'],plant:'май–июнь',d:'Высокий злак с серебристыми метёлками, которые красиво шелестят на ветру. К осени вырастает до полутора метров.'},
+ {id:'bluecrop',name:'Голубика «Блюкроп»',latin:"Vaccinium corymbosum 'Bluecrop'",cat:'fruit',price:950,stock:9,h:'40–50 см',pot:'C3',light:['sun','part'],frost:30,goals:['crop'],plant:'апрель–май, сентябрь',d:'Надёжный урожайный сорт с крупной ягодой. Нужна кислая почва: посадочную смесь подберём вместе с саженцем.'}
 ];
 var byId={};P.forEach(function(p){byId[p.id]=p});
 var state={cat:'all',pk:null,cart:{},step:'cart'};
@@ -649,7 +554,7 @@ function renderTools(){
 function renderGrid(){
   var list=visible();
   $('#grid').innerHTML=list.length?list.map(function(p){
-    return '<article class="card"><button class="card-pic" type="button" data-open="'+p.id+'" style="--tint:'+TINT[p.cat]+'" aria-label="Открыть: '+p.name+'">'+art(p)+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'</button>'+
+    return '<article class="card"><button class="card-pic" type="button" data-open="'+p.id+'" style="--tint:'+TINT[p.cat]+'" aria-label="Открыть: '+p.name+'">'+pic(p,'(max-width:640px) 50vw, (max-width:1180px) 33vw, 320px')+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'</button>'+
       '<h3><button type="button" data-open="'+p.id+'">'+p.name+'</button></h3><p class="lat" lang="la">'+p.latin+'</p>'+
       '<p class="meta">'+p.h+', контейнер '+p.pot+'<br>'+stockHTML(p)+'</p>'+
       '<div class="buy"><span class="price">'+fmt(p.price)+'</span><span data-buy="'+p.id+'">'+buyHTML(p)+'</span></div></article>'}).join('')
@@ -679,7 +584,7 @@ function renderCart(){
     f.innerHTML='<div class="sum"><span>К оплате</span><b>'+fmt(total())+'</b></div><button class="btn btn-green btn-block" type="button" id="pay">Перейти к оплате</button><button class="btn btn-sm btn-block" type="button" id="back" style="margin-top:8px">Назад в корзину</button>';return}
   $('#drT').textContent='Корзина';
   b.innerHTML=ids.map(function(id){var p=byId[id],q=state.cart[id];
-    return '<div class="line"><div class="line-pic" style="--tint:'+TINT[p.cat]+'">'+art(p)+'</div><div><b>'+p.name+'</b><small>'+p.h+', '+p.pot+'</small></div><div class="line-r"><b>'+fmt(p.price*q)+'</b><div class="qty"><button type="button" data-dec="'+id+'" aria-label="Убрать одну штуку">−</button><span>'+q+'</span><button type="button" data-inc="'+id+'" aria-label="Добавить ещё">+</button></div></div></div>'}).join('');
+    return '<div class="line"><div class="line-pic" style="--tint:'+TINT[p.cat]+'">'+pic(p,'64px')+'</div><div><b>'+p.name+'</b><small>'+p.h+', '+p.pot+'</small></div><div class="line-r"><b>'+fmt(p.price*q)+'</b><div class="qty"><button type="button" data-dec="'+id+'" aria-label="Убрать одну штуку">−</button><span>'+q+'</span><button type="button" data-inc="'+id+'" aria-label="Добавить ещё">+</button></div></div></div>'}).join('');
   f.innerHTML='<div class="sum"><span>'+count()+' '+plural(count(),'растение','растения','растений')+'</span><b>'+fmt(total())+'</b></div><button class="btn btn-green btn-block" type="button" id="toCo">Оформить заказ</button>'}
 
 /* ---------- окна ---------- */
@@ -688,7 +593,7 @@ function openLayer(el){lastFocus=document.activeElement;el.classList.add('on');e
 function closeAll(){['#drawer','#modal'].forEach(function(s){var el=$(s);el.classList.remove('on');el.setAttribute('aria-hidden','true')});$('#veil').classList.remove('on');document.body.classList.remove('lock');if(state.step==='done'){state.step='cart'}if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function openCart(){$('#toast').classList.remove('on');if(state.step!=='done')state.step='cart';renderCart();$('#modal').classList.remove('on');openLayer($('#drawer'))}
 function openProduct(id){var p=byId[id];
-  $('#sheet').innerHTML='<button class="x" type="button" data-close aria-label="Закрыть">×</button><div class="sheet-pic" style="--tint:'+TINT[p.cat]+'">'+art(p)+'</div><div class="sheet-tx"><h2 id="mdT">'+p.name+'</h2><p class="lat" lang="la">'+p.latin+'</p><p class="d">'+p.d+'</p>'+
+  $('#sheet').innerHTML='<button class="x" type="button" data-close aria-label="Закрыть">×</button><div class="sheet-pic" style="--tint:'+TINT[p.cat]+'">'+pic(p,'(max-width:940px) 100vw, 440px',1)+'</div><div class="sheet-tx"><h2 id="mdT">'+p.name+'</h2><p class="lat" lang="la">'+p.latin+'</p><p class="d">'+p.d+'</p>'+
     '<dl class="specs"><dt>Высота саженца</dt><dd>'+p.h+'</dd><dt>Контейнер</dt><dd>'+p.pot+'</dd><dt>Освещение</dt><dd>'+p.light.map(function(l){return LIGHT[l]}).join(', ')+'</dd><dt>Зимует без укрытия</dt><dd>до −'+p.frost+' °C</dd><dt>Когда сажать</dt><dd>'+p.plant+'</dd></dl>'+
     '<div class="sheet-buy"><span class="price">'+fmt(p.price)+'</span><span data-buy="'+p.id+'">'+buyHTML(p)+'</span></div>'+
     '<p class="live"><i></i><span>'+(p.stock<6?'Осталось ':'На складе ')+p.stock+' шт. Остаток из 1С, обновлён '+$('#syncT').textContent+'.</span></p></div>';
@@ -706,8 +611,8 @@ function renderCal(){
 
 /* ---------- запуск ---------- */
 var d=new Date();$('#syncT').textContent='в '+('0'+d.getHours()).slice(-2)+':'+('0'+(d.getMinutes()-d.getMinutes()%15)).slice(-2);
-var SH=[['miscanthus',196],['limelight',184],['smaragd',246],['hosta',150],['lavender',156],['apple',226],['astilbe',172],['glauca',150]];
-$('#shelf').innerHTML=SH.map(function(s,i){return '<button type="button" data-open="'+s[0]+'" style="--h:'+s[1]+';--i:'+i+'" aria-label="'+byId[s[0]].name+'">'+art(byId[s[0]])+'</button>'}).join('');
+var SH=[['limelight',210],['smaragd',280],['lavender',180],['vanilla',310],['hosta',230],['apple',190],['astilbe',270],['bluecrop',200]];
+$('#shelf').innerHTML=SH.map(function(s,i){return '<button type="button" data-open="'+s[0]+'" style="--h:'+s[1]+';--i:'+i+'" aria-label="'+byId[s[0]].name+'">'+pic(byId[s[0]],'(max-width:640px) 25vw, 160px',1)+'</button>'}).join('');
 renderTools();renderGrid();renderCal();updPicker();renderCart();
 setTimeout(function(){$('#shelf').classList.remove('grow')},2200);
 
