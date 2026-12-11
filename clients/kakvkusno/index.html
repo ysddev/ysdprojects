@@ -29,10 +29,11 @@ a{color:inherit}img{max-width:100%;display:block}
 .top .wrap{display:flex;align-items:center;gap:24px;height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:.01em}
 .logo img{width:42px;height:42px;border-radius:10px;object-fit:cover}
-.nav{display:flex;gap:22px;margin-left:auto;font-size:15px}.nav a{text-decoration:none;color:var(--mute)}.nav a:hover{color:var(--ink)}
+.nav{display:flex;gap:22px;margin-left:auto;font-size:15px}.nav a{text-decoration:none;color:var(--mute);white-space:nowrap}.nav a:hover{color:var(--ink)}
 .tel{font-weight:700;text-decoration:none;white-space:nowrap}
 .top .btn{min-height:44px;padding:0 18px;font-size:15px}
-@media(max-width:980px){.nav{display:none}.tel{margin-left:auto}}
+@media(max-width:1180px){.nav{display:none}.tel{margin-left:auto}}
+.logo span,.top .btn{white-space:nowrap}
 @media(max-width:600px){.top .btn{display:none}.logo span{font-size:16px}}
 </style>
 <header class="top"><div class="wrap">
