@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#1d1b19;--mute:#5f5a54;--line:#ece6df;--warm:#fff4ea;--red:#e2402a;--red2:#c93520;--dark:#201a17}
+:root{color-scheme:light;--bg:#fff;--ink:#1d1b19;--mute:#5f5a54;--line:#ece6df;--warm:#fff4ea;--red:#e4581a;--red2:#c94a12;--green:#5a9e2f;--dark:#201a17}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
@@ -50,7 +50,7 @@ a{color:inherit}img{max-width:100%;display:block}
 .hero .lead{margin:20px 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .ticks{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;padding:0;list-style:none;font-weight:500}
-.ticks li{display:flex;gap:8px;align-items:center}.ticks li::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--red)}
+.ticks li{display:flex;gap:8px;align-items:center}.ticks li::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--green)}
 .pic{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/4.2;background:#e9ded3;box-shadow:0 30px 60px -30px #5a2a1a55}
 .pic img,.pic video{width:100%;height:100%;object-fit:cover}
 .price{position:absolute;left:18px;bottom:18px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 12px 30px -12px #0005}
@@ -65,7 +65,7 @@ a{color:inherit}img{max-width:100%;display:block}
 <div class="cta"><a class="btn btn-red" href="#taste" data-goal="cta_degustaciya">Заказать бесплатную дегустацию</a><a class="btn btn-line" href="#price" data-goal="cta_price">Скачать прайс</a></div>
 <ul class="ticks"><li>Свой завод с 1993 года</li><li>Больше 100 блюд</li><li>Большие порции</li></ul>
 </div>
-<div class="pic"><img src="img/zavod.jpg" alt="Производство корпоративного питания" fetchpriority="high"><span class="since">с 1993 года</span><div class="price"><small>Комплексный обед</small><b>от 230 ₽</b></div></div>
+<div class="pic"><img src="img/about.png" alt="Линия фасовки обедов на заводе" fetchpriority="high"><span class="since">с 1993 года</span><div class="price"><small>Комплексный обед</small><b>от 230 ₽</b></div></div>
 </div></section>
 
 <style>
@@ -97,8 +97,8 @@ a{color:inherit}img{max-width:100%;display:block}
 <h2>Меню и цены</h2>
 <p class="lead" style="margin-top:14px">Каждый день свежие блюда. Можно заказать комплексы или отдельные блюда на выбор сотрудников.</p>
 <div class="menu-grid">
-<article class="card"><div class="ph"><img src="img/obed.webp" alt="Комплексный обед" loading="lazy"></div><div class="body"><span class="tag">Популярно</span><h3>Комплексный обед</h3><p>Салат, горячее, гарнир, хлеб и приборы.</p><div class="row"><span>за комплект</span><b>от 230 ₽</b></div></div></article>
-<article class="card"><div class="ph"><img src="img/about.png" alt="Второе блюдо: горячее и гарнир" loading="lazy"></div><div class="body"><h3>Второе блюдо</h3><p>Горячее с гарниром для тех, кому нужен плотный обед без салата.</p><div class="row"><span>за порцию</span><b>от 150 ₽</b></div></div></article>
+<article class="card"><div class="body"><span class="tag">Популярно</span><h3>Комплексный обед</h3><p>Салат, горячее, гарнир, хлеб и приборы.</p><div class="row"><span>за комплект</span><b>от 230 ₽</b></div></div></article>
+<article class="card"><div class="body"><h3>Второе блюдо</h3><p>Горячее с гарниром для тех, кому нужен плотный обед без салата.</p><div class="row"><span>за порцию</span><b>от 150 ₽</b></div></div></article>
 </div>
 <div class="menu-note" id="price"><span><b>Полный прайс на 100+ блюд</b> — пришлём файлом, чтобы вы посчитали бюджет на команду.</span><a class="btn btn-red" href="#taste" data-goal="price_download" onclick="window.__want='price'">Скачать прайс</a></div>
 </div></section>
@@ -130,7 +130,7 @@ a{color:inherit}img{max-width:100%;display:block}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="zavod"><div class="wrap split">
-<div class="pic"><img src="img/zavod.jpg" alt="Наш завод" loading="lazy"></div>
+<div class="pic"><img src="img/zavod.jpg" alt="Повар на производстве" loading="lazy"></div>
 <div>
 <h2>Свой завод, а не перекупка</h2>
 <ul class="list">
@@ -143,11 +143,11 @@ a{color:inherit}img{max-width:100%;display:block}
 
 <section class="band" style="padding-top:0"><div class="wrap split">
 <div>
-<h2>Холодильник и микроволновка — от нас</h2>
-<p class="lead" style="margin-top:16px">Если в офисе или на складе нет кухни, привезём и поставим оборудование бесплатно. Сотрудники разогревают обед за пару минут.</p>
+<h2>Привозим своим транспортом — и обеды, и технику</h2>
+<p class="lead" style="margin-top:16px">Обеды едут к вам на нашей машине точно к обеду. Если в офисе или на складе нет кухни, привезём и поставим холодильник и микроволновку бесплатно.</p>
 <div class="cta" style="margin-top:26px"><a class="btn btn-red" href="#taste" data-goal="cta_degustaciya">Обсудить питание для команды</a></div>
 </div>
-<div class="pic"><img src="img/tehnika.png" alt="Оборудование для разогрева обедов" loading="lazy"></div>
+<div class="pic"><img src="img/obed.webp" alt="Машина доставки Как Вкусно" loading="lazy"></div>
 </div></section>
 
 <style>
