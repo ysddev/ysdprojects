@@ -22,4 +22,9 @@ while ($g = $r->fetch_assoc()) {
 	}
 	$d->query("UPDATE {$p}user_group SET permission='" . $d->real_escape_string(json_encode($perm)) . "' WHERE user_group_id=" . (int)$g['user_group_id']);
 }
+// уведомления о новых заказах — на почту владельца
+foreach (['config_mail_alert' => ['["order"]', 1], 'config_mail_alert_email' => ['pavel.zaycev.1992@mail.ru', 0]] as $k => $v) {
+	$d->query("DELETE FROM {$p}setting WHERE store_id=0 AND `key`='$k'");
+	$d->query("INSERT INTO {$p}setting SET store_id=0, `code`='config', `key`='$k', `value`='" . $d->real_escape_string($v[0]) . "', serialized=" . $v[1]);
+}
 echo "POST_INSTALL_OK\n";
