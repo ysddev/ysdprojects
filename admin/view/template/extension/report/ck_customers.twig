@@ -1,0 +1,24 @@
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <div class="pull-right">
+      <a href="{{ csv }}" class="btn btn-primary btn-sm"><i class="fa fa-download"></i> Скачать всех (Excel)</a>
+      <a href="{{ csv_ads }}" class="btn btn-success btn-sm"><i class="fa fa-envelope"></i> Только согласные на рассылку</a>
+    </div>
+    <h3 class="panel-title"><i class="fa fa-users"></i> База покупателей</h3>
+  </div>
+  <div class="panel-body">
+    <p class="text-muted">Все, кто оформлял заказы или зарегистрировался на сайте. Рассылки с акциями можно отправлять только тем, у кого в последнем столбце «да».</p>
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead><tr><th>Имя</th><th>Фамилия</th><th>Телефон</th><th>Email</th><th class="text-right">Заказов</th><th>Последний заказ</th><th>Согласие на рассылку</th></tr></thead>
+        <tbody>
+        {% for r in rows %}
+          <tr><td>{{ r.firstname }}</td><td>{{ r.lastname }}</td><td>{{ r.telephone }}</td><td>{{ r.email }}</td><td class="text-right">{{ r.orders }}</td><td>{{ r.last }}</td><td>{{ r.ads }}</td></tr>
+        {% else %}
+          <tr><td colspan="7" class="text-center">Пока нет покупателей — появятся после первых заказов.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -22,6 +22,7 @@ rm -f $D/image/catalog/chaikino/ya-bao-temp.jpg
 if [ "$1" = "import" ]; then
   if [ -f ~/.ck_import_lock ]; then echo IMPORT_LOCKED; else $PHP $B/tools/oc_import.php $D $B/tools/teas.json; fi
 fi
+[ "$1" = "post" ] && $PHP $B/tools/ck_post_install.php $D
 rm -rf $D/system/storage/cache/* ~/chaikino-tea.ru/storage/cache/* $D/image/cache/catalog/chaikino 2>/dev/null || true
 cd ~ && rm -rf $W
 echo DEPLOY_OK
