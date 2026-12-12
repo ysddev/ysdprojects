@@ -4,10 +4,11 @@
 Запуск: python3 tools/pawsitivecare/build.py
 Фото и иконки — с CDN Тильды из проекта клиента (thb — уменьшенные, optim — webp).
 """
+import json
 import os
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'clients', 'pawsitivecare')
-V = '4'
+V = '5'
 
 TEL, TEL_TXT = '+4917641470109', '+49 176 41470109'
 WA = 'https://wa.me/4917641470109'
@@ -77,9 +78,19 @@ SVG_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" wi
 PAGES = [('', 'Startseite'), ('hunde/', 'Hunde'), ('katzen/', 'Katzen'), ('ueber-mich/', 'Über mich')]
 
 
-def icon(key, cls='', w=300):
+BBOX = {k: [int(x) for x in v.split(',')] for k, v in json.loads('{"ort":"320,213,86,47,232,179","medal":"320,315,71,53,247,268","blatt":"320,213,101,29,221,188","steth":"320,213,90,31,226,182","dog":"320,213,74,22,236,194","leine":"320,213,58,22,258,198","sadcat":"320,320,30,98,287,254","2cats":"320,213,21,31,297,188","post":"320,292,60,91,259,221","lupe":"320,320,59,60,259,266","plan":"320,320,91,65,228,255","chat":"320,320,51,82,260,249","angry_dog":"320,320,49,85,264,243","blitz":"320,320,113,66,206,257","alleine":"320,320,70,94,249,240","pfote_herz":"320,320,73,90,242,241","study":"320,320,62,100,256,227","leine2":"320,320,45,84,276,238","bellen":"320,320,61,89,258,242","selfcontroll":"320,320,69,109,246,221","new_cat":"320,320,50,65,277,269","kratz":"320,320,40,58,281,272","catplay":"320,320,25,52,293,265","2cat":"320,320,34,87,284,253","litter":"320,320,25,112,286,237","angrycat":"320,320,31,48,286,281","calm_dog":"320,320,66,88,265,241","pawgreen":"320,213,86,44,232,170"}').items()}
+
+
+def icon(key, fill=0.62):
+    """Иконка по центру своего квадрата: рисунок одного размера, где бы он ни лежал в PNG."""
     i, n = ICON[key]
-    return f'<img{cls} src="{thb(i, n, w)}" width="300" height="200" alt="" loading="lazy">'
+    W, H, x0, y0, x1, y1 = BBOX[key]
+    k = fill / max(x1 - x0, y1 - y0)
+    w = W * k * 100
+    left = 50 - (x0 + x1) / 2 * k * 100
+    top = 50 - (y0 + y1) / 2 * k * 100
+    return (f'<img src="{thb(i, n, 300)}" width="{W}" height="{H}" alt="" loading="lazy" '
+            f'style="width:{w:.1f}%;left:{left:.1f}%;top:{top:.1f}%">')
 
 
 def header(R, active):
@@ -171,7 +182,7 @@ def footer(R):
   <div class="pc-w pc-f__in">
     <div class="pc-f__brand">
       <img src="{thb(i, n, 600)}" width="180" height="60" alt="Pawsitive Care" loading="lazy">
-      <p>Tierpsychologie &amp; Verhaltensberatung für Hunde und Katzen – in Berlin und online.</p>
+      <p>Tierpsychologie &amp; Verhaltensberatung für Hunde und Katzen – vor Ort in Berlin, online deutschlandweit.</p>
     </div>
     <nav class="pc-f__col" aria-label="Seiten">
       <b>Seiten</b>
@@ -245,7 +256,7 @@ def steps(whose):
 def home():
     R = ''
     hi, hn = IMG['hero']
-    feats = [('ort', 'Beratung vor Ort in Berlin und online'), ('medal', 'Zertifizierte Tierpsychologin und Hundetrainerin'),
+    feats = [('ort', 'Beratung vor Ort in Berlin, online deutschlandweit'), ('medal', 'Zertifizierte Tierpsychologin und Hundetrainerin'),
              ('blatt', 'Individueller und ganzheitlicher Ansatz'), ('steth', 'Veterinärmedizinische Expertise')]
     probs = [('dog', 'Angst, Überforderung und Probleme beim Alleinbleiben'), ('leine', 'Stressige Spaziergänge und Begegnungen'),
              ('sadcat', 'Unsauberkeit, Rückzug oder aggressives Verhalten'), ('2cats', 'Konflikte zwischen mehreren Katzen')]
@@ -254,7 +265,7 @@ def home():
     di, dn = IMG['dog']
     ci, cn = IMG['cat']
     f = '\n'.join(f'      <li><span class="pc-ic">{icon(k)}</span><span>{t}</span></li>' for k, t in feats)
-    p = '\n'.join(f'        <li>{icon(k)}<p>{t}</p></li>' for k, t in probs)
+    p = '\n'.join(f'        <li><span class="pc-ic pc-ic--plain">{icon(k, 0.86)}</span><p>{t}</p></li>' for k, t in probs)
     body = f'''  <section class="pc-hero">
     <div class="pc-w pc-hero__in">
       <div class="pc-hero__txt">
@@ -344,7 +355,7 @@ def home():
 
 {steps('deines Tieres')}'''
     return page(R, '', 'Tierpsychologie &amp; Verhaltensberatung für Hunde und Katzen in Berlin – Pawsitive Care',
-                'Anna Pikaleva – Tierpsychologin und Hundetrainerin mit veterinärmedizinischem Hintergrund. Verhaltensberatung für Hunde und Katzen in Berlin und online. Kostenloses Erstgespräch.', body)
+                'Anna Pikaleva – Tierpsychologin und Hundetrainerin mit veterinärmedizinischem Hintergrund. Verhaltensberatung für Hunde und Katzen in Berlin und online deutschlandweit. Kostenloses Erstgespräch.', body)
 
 
 # ---------- Hunde / Katzen ----------
@@ -446,7 +457,7 @@ def species(kind):
   <section class="pc-sec pc-offers" id="leistungen">
     <div class="pc-w">
       <h2 class="pc-h2 pc-c">Leistungen und Preise</h2>
-      <p class="pc-sub pc-c">Alle Beratungen sind vor Ort in Berlin oder online möglich. Das Erstgespräch ist kostenlos.</p>
+      <p class="pc-sub pc-c">Alle Beratungen sind vor Ort in Berlin oder online deutschlandweit möglich. Das Erstgespräch ist kostenlos.</p>
       <div class="pc-offers__grid">
 {o1}
 {o2}
@@ -458,9 +469,9 @@ def species(kind):
 {steps('deines Hundes' if dog else 'deiner Katze')}'''
     if dog:
         return page(R, 'hunde/', 'Verhaltensberatung und Training für Hunde in Berlin – Pawsitive Care',
-                    'Hundeverhalten verstehen: Verhaltensberatung, Haltungsberatung und Hundetraining in Berlin und online. Kostenloses Erstgespräch.', body, 'Hund')
+                    'Hundeverhalten verstehen: Verhaltensberatung, Haltungsberatung und Hundetraining in Berlin und online deutschlandweit. Kostenloses Erstgespräch.', body, 'Hund')
     return page(R, 'katzen/', 'Verhaltensberatung für Katzen in Berlin – Pawsitive Care',
-                'Katzenverhalten verstehen: Verhaltensberatung, Haltungsberatung und Beratung im Mehrkatzenhaushalt in Berlin und online. Kostenloses Erstgespräch.', body, 'Katze')
+                'Katzenverhalten verstehen: Verhaltensberatung, Haltungsberatung und Beratung im Mehrkatzenhaushalt in Berlin und online deutschlandweit. Kostenloses Erstgespräch.', body, 'Katze')
 
 
 # ---------- Über mich ----------
