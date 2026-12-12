@@ -25,6 +25,7 @@ if(form){const z=recs().find(r=>r[1]=='396')[0],p=recs().find(r=>r[1]=='1093')[0
 // settings
 btn('Настройки').click();for(let i=0;i<30&&![...document.querySelectorAll('input[name=alias]')].some(x=>x.offsetParent);i++)await sl(300);
 S('title',title);S('descr',descr);S('alias',alias);await sl(400);
-const sv=[...document.querySelectorAll('button')].find(b=>b.innerText.trim()==='Сохранить изменения'&&b.getBoundingClientRect().width>0);sv.click();await sl(3000);
+const sv=[...document.querySelectorAll('button,input,a,div,span')].filter(b=>((b.value||b.innerText||'')+'').trim()==='Сохранить изменения'&&b.getBoundingClientRect().width>0).pop();
+['pointerdown','mousedown','pointerup','mouseup','click'].forEach(t=>sv.dispatchEvent(new MouseEvent(t,{bubbles:true})));await sl(3000);
 log.push('title:'+document.title+' page:'+window.pageid);
 return log.join(' | ');};
