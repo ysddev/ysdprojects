@@ -56,17 +56,22 @@
 })();
 // возврат «назад» — на то же место страницы
 (function(){
-  var key='scroll:'+location.pathname;
+  // позиция прокрутки хранится в самой записи истории: при «назад» возвращаемся туда же
+  // (работает и во встроенном браузере Telegram, и в Safari)
   try{
     if('scrollRestoration' in history) history.scrollRestoration='manual';
-    var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
-    var saved=sessionStorage.getItem(key);
-    if(nav&&nav.type==='back_forward'&&saved!==null&&!location.hash){
-      var y=parseInt(saved,10);
-      document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
-      window.scrollTo(0,y); window.addEventListener('load',function(){window.scrollTo(0,y)});
+    var st=history.state, y=st&&typeof st.y==='number'?st.y:null;
+    if(y===null){ try{ var k='scroll:'+location.pathname, nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+      if(nav&&nav.type==='back_forward'){ var v=sessionStorage.getItem(k); if(v) y=+v; } }catch(e){} }
+    if(y!==null && !location.hash){
+      var go=function(){ window.scrollTo(0,y); };
+      go(); requestAnimationFrame(go); setTimeout(go,150); window.addEventListener('load',function(){ go(); setTimeout(go,250); });
     }
-    window.addEventListener('pagehide',function(){sessionStorage.setItem(key,String(window.scrollY))});
+    var t=null, save=function(){ try{ var s2=history.state||{}; if(typeof s2!=='object') s2={}; s2.y=window.scrollY; history.replaceState(s2,''); sessionStorage.setItem('scroll:'+location.pathname,String(window.scrollY)); }catch(e){} };
+    window.addEventListener('scroll',function(){ clearTimeout(t); t=setTimeout(save,120); },{passive:true});
+    window.addEventListener('pagehide',save);
+    document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(a) save(); },true);
+    window.addEventListener('pageshow',function(ev){ if(ev.persisted){ var s3=history.state; if(s3&&typeof s3.y==='number') window.scrollTo(0,s3.y); } });
   }catch(e){}
 })();
 // выпадающая «Записаться»: закрывать по клику вне и по Esc, одна открыта за раз

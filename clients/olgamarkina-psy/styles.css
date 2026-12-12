@@ -539,3 +539,28 @@ b,strong{font-weight:600;color:#1E1A1A}
 .burger{-webkit-appearance:none;appearance:none;color:var(--ink);position:relative;z-index:2}
 .burger i{width:24px;min-width:24px}
 .hdr .bookdd{flex:0 0 auto}
+
+/* 13.12: разделы светлее, цены крупно */
+.band,#clients{background:var(--beige);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band h2,#clients h2{color:#1E1A1A}
+.band h2 em,#clients h2 em{color:var(--rose-deep)}
+.band-k,#clients .band-k{color:var(--rose-deep)}
+.band p,#clients p{color:var(--muted)}
+#psy{background:var(--pink)}
+.pros{background:var(--bg);color:var(--ink)}
+.pros h2,.pros h3{color:#1E1A1A}
+.pros h2 em{color:var(--rose-deep)}
+.pros .label{color:var(--rose-deep)}.pros .label::before{background:var(--rose-deep)}
+.pros .sec-head p{color:var(--muted)}
+.pros .deco{opacity:.5}
+.pro-l{background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 40px -32px rgba(58,53,53,.35)}
+.pro-l:hover{border-color:var(--rose-deep);background:#fff}
+.pro-l i{color:var(--rose)}
+.pro-l h3{color:#1E1A1A}
+.pro-l h3 .arr{color:var(--rose-deep)}
+.pro-l p{color:var(--muted);margin-top:12px}
+.pro-l .price{margin:14px 0 0}
+.pro-l .price b{font-size:40px}
+a.fact{text-decoration:none;color:inherit}
+a.fact u{text-decoration-color:var(--rose);text-underline-offset:3px}
+.lesson .body{padding-top:22px}
