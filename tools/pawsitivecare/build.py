@@ -8,7 +8,7 @@ import json
 import os
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'clients', 'pawsitivecare')
-V = '7'
+V = '8'
 
 TEL, TEL_TXT = '+4917641470109', '+49 176 41470109'
 WA = 'https://wa.me/4917641470109'
@@ -448,7 +448,7 @@ def species(kind):
     pack = ('Einsteigerpaket', ['Erstberatung (ca. 4&nbsp;Stunden) inklusive ausführlicher Anamnese – vor Ort oder online', 'Verhaltensanalyse',
                                 'Erstellung eines Therapieplans', 'Begleitung durch 3 Feedback-Gespräche (innerhalb von 6&nbsp;Wochen nach der Beratung)'])
     o1 = offer('Haltungsberatung', f'Allgemeine Beratung rund um Haltung, Ernährung und Alltag mit {who}.', basic_items,
-               [('Beratung online', '', '10&nbsp;€')])
+               [('Beratung online', '60–90&nbsp;Minuten', '10&nbsp;€')])
     o2 = offer('Verhaltensberatung bei Verhaltensauffälligkeiten',
                'Individuelle Unterstützung, um die Ursachen des Verhaltens zu verstehen und nachhaltige Veränderungen zu erreichen.', [],
                [('Einsteigerpaket', 'Erstberatung inkl. 3 Feedback-Gespräche', '100&nbsp;€'), ('Weiteres Feedback-Gespräch', 'ca. 30&nbsp;Minuten', '10&nbsp;€')],
@@ -456,7 +456,7 @@ def species(kind):
     if dog:
         o3 = offer('Hundetraining', 'Strukturierte Trainingsprogramme für einen entspannten Alltag.',
                    ['Praxisnahes Einzeltraining', 'Individuelle Trainingsziele', 'Umsetzung im Alltag', 'Stärkung der Bindung zwischen dir und deinem Hund'],
-                   [('Einzelstunde', '', '10&nbsp;€'), ('Paket: 4 Stunden', '', '100&nbsp;€')])
+                   [('Einzelstunde', '60&nbsp;Minuten', '10&nbsp;€'), ('Paket: 4 Stunden', '', '100&nbsp;€')])
     else:
         o3 = offer('Mehrkatzenhaushalt', 'Verhaltensberatung für ein harmonisches Zusammenleben mehrerer Katzen.',
                    ['Alles aus dem Einsteigerpaket', 'Analyse der Gruppendynamik', 'Erkennen und Lösen von Konflikten',
