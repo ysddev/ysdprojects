@@ -414,3 +414,110 @@ form.f.done .ok{display:block}form.f.done .fields{display:none}
   .cab .txt{padding:28px 24px}
   .cab .la{width:150px;right:-40px;bottom:-50px}
 }
+
+/* 12.12: акценты — заголовки темнее и плотнее */
+h1,h2,h3{color:#1E1A1A;font-weight:500}
+.hero h1{font-weight:500}
+.lead{color:#2E2829}
+b,strong{font-weight:600;color:#1E1A1A}
+.reqlist li b{font-weight:600}
+.edu-h{font-size:30px;margin:44px 0 6px}
+.edu{margin-top:14px}
+
+/* шапка: 8 пунктов + выпадающая запись */
+.hdr .wrap{max-width:1320px}
+.nav{gap:22px;margin-left:auto}
+.nav a{font-size:13px}
+.bookdd{position:relative;flex:none}
+.bookdd summary{list-style:none;cursor:pointer}
+.bookdd summary::-webkit-details-marker{display:none}
+.bookdd summary::after{content:" ▾";font-size:10px;margin-left:2px}
+.bookdd .dd{position:absolute;right:0;top:calc(100% + 10px);min-width:250px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 24px 50px -28px rgba(58,53,53,.45);z-index:60}
+.card .bookdd .dd,.mhead .bookdd .dd,.club-card .bookdd .dd{left:0;right:auto}
+.bookdd .dd-h{display:block;font:500 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:8px 10px 10px}
+.dd-item{display:block;text-decoration:none;padding:10px 12px;border-radius:12px;transition:background .2s}
+.dd-item:hover{background:var(--pink)}
+.dd-item b{display:block;font-size:14.5px;font-weight:500}
+.dd-item small{display:block;font-size:12px;color:var(--muted)}
+.contact-btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 12px}
+.cbtn{flex:1 1 150px;text-decoration:none;border:1px solid var(--blush-200);border-radius:16px;padding:14px 16px;background:#fff;transition:border-color .25s,background .25s}
+.cbtn:first-child{background:var(--rose-deep);border-color:var(--rose-deep)}
+.cbtn:first-child b,.cbtn:first-child small{color:#fff}
+.cbtn:hover{border-color:var(--rose-deep)}
+.cbtn b{display:block;font-size:15px;font-weight:600}
+.cbtn small{display:block;font-size:12px;color:var(--muted);word-break:break-word}
+
+/* разделители «Для клиентов» / «Для психологов» */
+.band{background:var(--ink);color:#F6EEEE;padding:46px 0 42px;position:relative}
+.band .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:baseline}
+.band-k{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--blush-200);margin:0}
+.band h2{color:#FDF7F5;font-size:clamp(38px,4.6vw,62px);margin:0}
+.band h2 em{color:var(--blush-200)}
+.band p{margin:0;color:#D9CCCD;font-size:14px;text-align:right}
+#clients{background:var(--rose-deep)}
+#clients .band-k,#clients h2 em{color:#F7E3E6}
+#clients p{color:#F6E8EA}
+
+/* карточки-ссылки «Для психологов» */
+.pros-links{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pro-l{display:block;text-decoration:none;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:28px 26px;transition:border-color .3s,background .3s}
+.pro-l:hover{border-color:var(--blush-200);background:rgba(255,255,255,.04)}
+.pro-l i{font:italic 400 18px/1 var(--serif);color:var(--blush-200);display:block;margin-bottom:22px}
+.pro-l h3{color:#FDF7F5;font-size:28px;margin-bottom:12px}
+.pro-l h3 .arr{font-family:var(--sans);font-size:18px;color:var(--blush-200)}
+.pro-l p{font-size:14px;color:#D9CCCD;margin:0}
+
+/* вкладки раздела для психологов */
+.psytabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.psytabs a{text-decoration:none;font-size:13.5px;border:1px solid var(--blush-200);border-radius:999px;padding:10px 18px;background:var(--paper)}
+.psytabs a[aria-current="page"]{background:var(--rose-deep);border-color:var(--rose-deep);color:#fff}
+.phero .quote{margin-top:28px}
+
+/* список программ школы */
+.proglist{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.proglist li>a,.proglist li>div{display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.proglist i{font:italic 400 24px/1 var(--serif);color:var(--rose)}
+.proglist b{display:block;font:500 30px/1.15 var(--serif);color:#1E1A1A}
+.proglist small{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.proglist em{font:500 12.5px/1 var(--sans);font-style:normal;color:var(--rose-ink)}
+
+/* клуб */
+.club{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:start}
+.club h2{font-size:clamp(36px,4.2vw,56px);margin-bottom:18px}
+.rules{counter-reset:r;list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}
+.rules li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;gap:10px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.rules li::before{content:counter(r,decimal-leading-zero);font:italic 400 22px/1.2 var(--serif);color:var(--rose)}
+.club-card{position:sticky;top:110px}
+.cards3{align-items:start}
+
+@media (max-width:1240px){
+  .burger{display:block}
+  .nav{position:fixed;inset:76px 0 auto 0;background:var(--bg);flex-direction:column;align-items:flex-start;gap:0;padding:12px 28px 28px;border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;pointer-events:none;transition:all .3s;margin:0}
+  .nav a{font-size:20px;font-family:var(--serif);padding:11px 0;width:100%;border-bottom:1px solid var(--line)}
+  .nav a::after{display:none}
+  .menu-open .nav{transform:none;opacity:1;pointer-events:auto}
+  .menu-open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-open .burger i:nth-child(2){opacity:0}
+  .menu-open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .hdr .bookdd{margin-left:auto}
+  .pros-links{grid-template-columns:1fr 1fr}
+}
+@media (max-width:920px){
+  .club{grid-template-columns:1fr;gap:36px}
+  .club-card{position:static}
+  .band .wrap{grid-template-columns:1fr;gap:8px}
+  .band p{text-align:left}
+}
+@media (max-width:640px){
+  .nav{inset:66px 0 auto 0}
+  .hdr .bookdd summary{padding:11px 16px;font-size:12px}
+  .hdr .bookdd .dd{right:-50px}
+  .pros-links{grid-template-columns:1fr}
+  .proglist li>a,.proglist li>div{grid-template-columns:36px 1fr}
+  .proglist em{display:none}
+  .proglist b{font-size:25px}
+  .band{padding:34px 0 30px}
+}
+
+.logo span{white-space:nowrap}
+@media (max-width:380px){.logo span{letter-spacing:.14em}}

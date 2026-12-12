@@ -69,3 +69,10 @@
     window.addEventListener('pagehide',function(){sessionStorage.setItem(key,String(window.scrollY))});
   }catch(e){}
 })();
+// выпадающая «Записаться»: закрывать по клику вне и по Esc, одна открыта за раз
+(function(){
+  var dds=[].slice.call(document.querySelectorAll('details.bookdd'));
+  dds.forEach(function(d){ d.addEventListener('toggle',function(){ if(d.open) dds.forEach(function(o){ if(o!==d) o.open=false; }); }); });
+  document.addEventListener('click',function(e){ dds.forEach(function(d){ if(d.open && !d.contains(e.target)) d.open=false; }); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') dds.forEach(function(d){ d.open=false; }); });
+})();
