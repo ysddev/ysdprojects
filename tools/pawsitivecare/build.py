@@ -7,7 +7,7 @@
 import os
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'clients', 'pawsitivecare')
-V = '3'
+V = '4'
 
 TEL, TEL_TXT = '+4917641470109', '+49 176 41470109'
 WA = 'https://wa.me/4917641470109'
@@ -102,7 +102,8 @@ def header(R, active):
     <a class="pc-btn pc-btn--sm pc-h__cta" href="#anfrage">Anfrage senden</a>
     <button class="pc-burger" type="button" aria-expanded="false" aria-controls="pc-menu" aria-label="Menü öffnen"><span></span></button>
   </div>
-  <div class="pc-menu" id="pc-menu" hidden>
+</header>
+<div class="pc-menu" id="pc-menu" hidden>
     <nav aria-label="Menü">
 {mnav}
     </nav>
@@ -114,8 +115,7 @@ def header(R, active):
       <a href="tel:{TEL}">{TEL_TXT}</a>
       <a href="mailto:{MAIL}">{MAIL}</a>
     </div>
-  </div>
-</header>'''
+</div>'''
 
 
 def contact(tier='Hund'):
