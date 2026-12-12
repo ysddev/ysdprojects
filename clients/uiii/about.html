@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>О бренде UIII — когда эмоции громче слов</title>
+<meta name="description" content="UIII — спонтанная эмоция восторга от скорости, первого снега, большой волны и нового маршрута. Universe. Instinct. Imagination. Innovation.">
+<meta property="og:title" content="О бренде UIII — когда эмоции громче слов">
+<meta property="og:description" content="UIII — спонтанная эмоция восторга от скорости, первого снега, большой волны и нового маршрута. Universe. Instinct. Imagination. Innovation.">
+<meta property="og:image" content="https://ysdprojects.space/clients/uiii/img/og.jpg?v=2">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="logo/UIII-logo-blue-on-espresso.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/commissioner-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:focus-visible{outline-color:var(--espresso)}
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);color:var(--espresso);transition:box-shadow .3s}
+.hdr.scrolled{box-shadow:0 1px 0 rgba(66,44,33,.12)}
+.hdr-in{display:flex;align-items:center;gap:32px;height:76px}
+.hdr .mark{height:44px}
+.nav{display:flex;gap:28px;margin-left:auto}
+.nav a{text-decoration:none;font-size:15px;font-weight:500}
+.nav a:hover,.nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+.burger{display:none;width:44px;height:44px;border:0;background:transparent;place-items:center}
+.sec{padding:clamp(72px,10vw,140px) 0}
+.h2{font-size:clamp(36px,5.2vw,76px);line-height:1;letter-spacing:-.03em}
+.h2 span{display:block}
+.lead{font-size:clamp(18px,1.5vw,21px);font-weight:300;line-height:1.5}
+.muted{color:var(--ink-soft)}
+/* появление при прокрутке */
+[data-rev]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+[data-rev].in{opacity:1;transform:none}
+/* контакты */
+.contacts{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:16px}
+.contacts a{display:inline-flex;align-items:center;gap:14px;text-decoration:none}
+.contacts small{display:block;font-size:13px;color:var(--ink-soft);line-height:1.2}
+.contacts span{font-size:18px;font-weight:500;line-height:1.3}
+.contacts a:hover span{text-decoration:underline;text-underline-offset:4px}
+.contacts .ico{width:44px;height:44px;padding:11px;border:1.5px solid currentColor;border-radius:50%}
+/* подвал */
+.ftr{background:var(--espresso);color:rgba(182,221,246,.75);padding:48px 0 56px;font-size:15px}
+.ftr-in{display:grid;grid-template-columns:auto 1fr auto;gap:24px 48px;align-items:start}
+.ftr .mark{height:56px;color:var(--blue)}
+.ftr-c{display:flex;flex-wrap:wrap;gap:10px 28px}
+.ftr a{text-decoration:none}
+.ftr a:hover{color:var(--blue)}
+.ftr-nav{display:flex;flex-wrap:wrap;gap:10px 24px;grid-column:2/-1}
+.ftr small{grid-column:1/-1;font-size:13px;opacity:.75}
+@media (max-width:860px){
+  .nav{position:absolute;inset:100% 0 auto 0;flex-direction:column;gap:0;background:#fff;padding:8px var(--pad) 28px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:.25s;box-shadow:0 12px 24px rgba(66,44,33,.1)}
+  .nav.open{opacity:1;visibility:visible;transform:none}
+  .nav a{font-size:22px;padding:14px 0;border-bottom:1px solid rgba(66,44,33,.12)}
+  .burger{display:grid;margin-left:auto}
+  .ftr-in{grid-template-columns:1fr}.ftr-nav{grid-column:auto}
+}
+@media (max-width:720px){body{font-size:16px}.hdr-in{height:64px}.hdr .mark{height:36px}}
+@media (prefers-reduced-motion:reduce){[data-rev]{opacity:1;transform:none}}
+
+.ab-hero{padding:clamp(40px,7vw,110px) 0 clamp(56px,8vw,120px);border-bottom:1.5px solid var(--espresso)}
+.ab-hero-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px clamp(32px,6vw,96px);align-items:end}
+.ab-hero h1{font-size:clamp(52px,10.5vw,176px);line-height:.88;letter-spacing:-.05em}
+.ab-hero h1 span{display:block}
+.ab-hero .lead{max-width:620px;margin-top:clamp(28px,4vw,48px)}
+.ab-mark{height:clamp(200px,30vw,440px);color:var(--espresso)}
+html.ready .ab-hero h1 span{animation:rise 1s var(--ease) both}
+html.ready .ab-hero h1 span+span{animation-delay:.15s}
+html.ready .ab-mark{animation:draw 1.4s var(--ease) both .2s}
+@keyframes rise{from{opacity:0;transform:translateY(.25em)}to{opacity:1;transform:none}}
+@keyframes draw{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+/* расшифровка */
+.dec{background:var(--espresso);color:var(--blue)}
+.dec-k{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:clamp(28px,4vw,48px)}
+.dec ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.dec li{display:grid;grid-template-columns:clamp(60px,9vw,140px) minmax(0,1fr) minmax(0,1fr);gap:16px 32px;align-items:baseline;padding:clamp(16px,2.4vw,28px) 0;border-top:1px solid rgba(182,221,246,.25)}
+.dec li:last-child{border-bottom:1px solid rgba(182,221,246,.25)}
+.dec .ltr{font-size:clamp(52px,8vw,120px);font-weight:900;line-height:.8}
+.dec .en{font-size:clamp(30px,4.4vw,64px);font-weight:200;letter-spacing:-.03em;line-height:1}
+.dec .ru{font-size:clamp(18px,1.8vw,24px);color:rgba(182,221,246,.8)}
+.dec li[data-rev]:nth-child(2){transition-delay:.15s}.dec li[data-rev]:nth-child(3){transition-delay:.3s}.dec li[data-rev]:nth-child(4){transition-delay:.45s}
+.dec-all{margin-top:clamp(36px,5vw,64px);font-size:clamp(22px,2.6vw,36px);font-weight:300;line-height:1.3}
+.dec-all b{font-weight:900}
+.dec-all span{display:block;font-size:.62em;color:rgba(182,221,246,.8);margin-top:8px}
+/* история */
+.who-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
+.who p{margin-top:28px;max-width:580px}
+.who-ph{aspect-ratio:4/5;overflow:hidden;border-radius:6px}
+.who-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.stats{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--espresso)}
+.stats li{padding:20px 16px 0 0}
+.stats b{display:block;font-size:clamp(44px,5vw,76px);font-weight:900;line-height:1;letter-spacing:-.03em}
+.stats span{display:block;margin-top:10px;font-size:15px;color:var(--ink-soft)}
+.collab{background:var(--blue)}
+.collab ul{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.collab li{padding:18px 0;border-top:1px solid rgba(66,44,33,.2);font-size:clamp(19px,1.8vw,24px);font-weight:500}
+.free-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
+.free p{margin-top:28px;max-width:520px}
+.free-ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.free-ph div{aspect-ratio:3/4;overflow:hidden;border-radius:6px}
+.free-ph div:nth-child(2){margin-top:18%}
+.free-ph img{width:100%;height:100%;object-fit:cover}
+@media (max-width:1024px){
+  .ab-hero-in,.who-in,.free-in{grid-template-columns:1fr}
+  .ab-mark{order:-1;height:140px}
+  .who-ph{max-width:520px;order:-1}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+}
+@media (max-width:720px){
+  .dec li{grid-template-columns:52px minmax(0,1fr)}
+  .dec .ru{grid-column:2}
+  .collab ul{grid-template-columns:1fr}
+}
+.cont-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);border-top:1.5px solid var(--espresso);padding-top:clamp(48px,6vw,80px)}
+.cont{padding-top:0}
+@media (max-width:1024px){.cont-in{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="on-light">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="uiii" viewBox="296 439 407 781.5"><path fill="currentColor" d="M703 439H440C356.48 439 296 507.46 296 602C296 696.54 356.48 765 440 765H703V676H446C405.98 676 377 644.71 377 601.5C377 558.29 405.98 527 446 527H703Z"/><rect fill="currentColor" x="315" y="821" width="388" height="90.5"/><rect fill="currentColor" x="315" y="975.5" width="388" height="90.5"/><rect fill="currentColor" x="315" y="1130" width="388" height="90.5"/></symbol></svg>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="mark" href="intro.html" aria-label="UIII — на заставку"><svg viewBox="0 0 407 781.5"><use href="#uiii"/></svg></a>
+    <nav class="nav" id="nav" aria-label="Разделы">
+      <a href="merch.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="merch.html#custom">Разработка с нуля</a>
+      <a href="about.html" aria-current="page">О бренде</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="burger" type="button" data-menu aria-controls="nav" aria-expanded="false" aria-label="Меню"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="ab-hero">
+    <div class="wrap ab-hero-in">
+      <div>
+        <h1><span class="lt">Когда эмоции</span><span class="bk">громче слов</span></h1>
+        <p class="lead" data-rev>Название UIII передаёт спонтанную эмоцию восторга — от скорости, первого снега, большой волны, нового маршрута или неожиданного приключения.</p>
+      </div>
+      <span class="mark ab-mark" aria-hidden="true"><svg viewBox="0 0 407 781.5"><use href="#uiii"/></svg></span>
+    </div>
+  </section>
+
+  <section class="sec dec" aria-label="Расшифровка UIII">
+    <div class="wrap">
+      <p class="dec-k" data-rev>Расшифровка UIII</p>
+      <ol>
+        <li data-rev><span class="ltr" aria-hidden="true">U</span><span class="en">Universe</span><span class="ru">Вселенная</span></li>
+        <li data-rev><span class="ltr" aria-hidden="true">I</span><span class="en">Instinct</span><span class="ru">Инстинкт</span></li>
+        <li data-rev><span class="ltr" aria-hidden="true">I</span><span class="en">Imagination</span><span class="ru">Воображение</span></li>
+        <li data-rev><span class="ltr" aria-hidden="true">I</span><span class="en">Innovation</span><span class="ru">Инновации</span></li>
+      </ol>
+      <p class="dec-all" data-rev><b>Universe. Instinct. Imagination. Innovation.</b><span>Вселенная. Инстинкт. Воображение. Инновации.</span></p>
+    </div>
+  </section>
+
+  <section class="sec who" id="story">
+    <div class="wrap who-in">
+      <div data-rev>
+        <h2 class="h2"><span class="lt">Опыт,</span><span class="bk">а не теория.</span></h2>
+        <p class="lead">За UIII стоит Екатерина: горные лыжи с детства, восхождения, парусные и моторные суда. Пять лет она разрабатывала экипировку со спортивными федерациями, профессиональными спортсменами и путешественниками.</p>
+        <ul class="stats">
+          <li><b>28</b><span>лет на горных лыжах</span></li>
+          <li><b>4</b><span>вершины континентов</span></li>
+          <li><b>48</b><span>стран</span></li>
+          <li><b>80+</b><span>изделий для экстрима</span></li>
+        </ul>
+      </div>
+      <div class="who-ph" data-rev><img src="img/ekaterina.webp" alt="Екатерина, основательница UIII" loading="lazy" width="1695" height="2400"></div>
+    </div>
+  </section>
+
+  <section class="sec collab">
+    <div class="wrap">
+      <h2 class="h2" data-rev><span class="lt">Сотрудничество</span><span class="bk">за время работы Екатерины</span></h2>
+      <ul>
+        <li data-rev>Федерация горнолыжного спорта России</li>
+        <li data-rev>Федерация альпинизма России</li>
+        <li data-rev>Фёдор Конюхов</li>
+        <li data-rev>Алина Пекова</li>
+        <li data-rev>Владимир Котляр</li>
+        <li data-rev>Ратмир Мухаметзянов</li>
+        <li data-rev>Динара Фахретдинова</li>
+        <li data-rev>Олимпийские чемпионы</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec free">
+    <div class="wrap free-in">
+      <div data-rev>
+        <h2 class="h2"><span class="lt">Больше свободы</span><span class="bk">для идей</span></h2>
+        <p class="lead">UIII — продолжение этого опыта, но с большей свободой для идей.</p>
+        <a class="btn btn-esp" href="catalog.html" style="margin-top:36px">Смотреть каталог</a>
+      </div>
+      <div class="free-ph" data-rev>
+        <div><img src="img/snow-ski.webp" alt="Лыжник на снежном склоне" loading="lazy" width="1122" height="1402"></div>
+        <div><img src="img/wave.webp" alt="Сёрфер на большой волне" loading="lazy" width="1122" height="1402"></div>
+        <div><img src="img/rock-climb.webp" alt="Альпинист на скале" loading="lazy" width="1122" height="1402"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec cont" id="contacts">
+    <div class="wrap cont-in">
+      <div data-rev>
+        <h2 class="h2"><span class="lt">Мир экстрима</span><span class="bk">теснее, чем кажется.</span></h2>
+        <p class="lead" style="margin-top:28px;max-width:520px">Мы любим новые знакомства, совместные проекты и неожиданные коллаборации. Открыты к партнёрству и очень легки на подъём.</p>
+        <p class="lead" style="margin-top:20px;font-weight:600">Есть идея? Давай обсудим.</p>
+        <ul class="contacts"><li><a href="https://t.me/UIII_online" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span><small>Telegram</small>@UIII_online</span></a></li><li><a href="tel:+79939639843"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span><small>Позвонить</small>+7&nbsp;993&nbsp;963-98-43</span></a></li><li><a href="mailto:uiiimail@mail.ru"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span><small>Электронная почта</small>uiiimail@mail.ru</span></a></li><li><a href="https://www.instagram.com/uiii.sport" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg><span><small>Instagram</small>uiii.sport</span></a></li></ul>
+      </div>
+      <form class="form" data-lead novalidate data-rev>
+        <div class="field"><label for="cn">Имя</label><input id="cn" name="name" required autocomplete="name" placeholder="Как к тебе обращаться"></div>
+        <div class="field"><label for="cc">Телефон, Telegram или почта</label><input id="cc" name="contact" required placeholder="+7, @username или e-mail"></div>
+        <div class="field"><label for="cm">Сообщение</label><textarea id="cm" name="msg" rows="3" placeholder="Расскажи о проекте или идее"></textarea></div>
+        <label class="agree"><input type="checkbox" required> <span>Согласна(ен) на обработку персональных данных</span></label>
+        <div><button class="btn btn-esp" type="submit">Отправить заявку</button></div>
+        <p class="form-note" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 407 781.5"><use href="#uiii"/></svg></span>
+    <div class="ftr-c"><a href="https://t.me/UIII_online" target="_blank" rel="noopener">Telegram @UIII_online</a><a href="tel:+79939639843">+7&nbsp;993&nbsp;963-98-43</a><a href="mailto:uiiimail@mail.ru">uiiimail@mail.ru</a><a href="https://www.instagram.com/uiii.sport" target="_blank" rel="noopener">Instagram</a></div>
+    <span>© UIII, 2026</span>
+    <nav class="ftr-nav" aria-label="Разделы в подвале"><a href="merch.html">Главная</a><a href="catalog.html">Каталог</a><a href="merch.html#custom">Разработка с нуля</a><a href="about.html">О бренде</a></nav>
+    <small><a href="https://ysddev.com/" target="_blank" rel="noopener">Разработан с душой студией YSD DEV</a></small>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js?v=2"></script>
+<script>
+(function(){
+  var els=document.querySelectorAll('[data-rev]');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+
+</body>
+</html>

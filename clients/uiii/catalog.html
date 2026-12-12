@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Каталог — UIII</title>
+<meta name="description" content="Каталог UIII: одежда и аксессуары для команд, экспедиций и компаний. Тиражи от 30 изделий, ваш логотип и индивидуальный дизайн.">
+<meta property="og:title" content="Каталог — UIII">
+<meta property="og:image" content="https://ysdprojects.space/clients/uiii/img/fleece/01-front.webp">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="logo/UIII-logo-blue-on-espresso.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/commissioner-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:focus-visible{outline-color:var(--espresso)}
+.top{display:flex;align-items:center;gap:24px;padding:22px var(--pad);max-width:var(--wrap);margin:0 auto}
+.top .mark{height:44px;color:var(--espresso)}
+.crumbs{margin-left:auto;font-size:15px;color:var(--ink-soft)}
+.crumbs a{text-decoration:none;color:var(--espresso);font-weight:500}
+.wrap2{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+h1.name{font-size:clamp(40px,6vw,88px);line-height:.95;letter-spacing:-.035em;margin:clamp(8px,2vw,24px) 0 clamp(24px,3vw,40px)}
+h1.name span{display:block}
+
+/* карусель */
+.gal{position:relative}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--pad);scroll-padding:0 var(--pad);max-width:calc(var(--wrap));margin:0 auto}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 clamp(280px,34vw,460px);scroll-snap-align:start}
+.slide.wide{flex-basis:clamp(320px,50vw,680px)}
+.nav{display:flex;align-items:center;gap:12px;margin-top:16px}
+.nav button.arr{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--espresso);background:transparent;display:grid;place-items:center;transition:background .2s,color .2s}
+.nav button.arr:hover{background:var(--espresso);color:var(--blue)}
+.count{margin-left:auto;font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+
+/* фото с подписями */
+.spec{position:relative;overflow:hidden;background:#d9d9d9;border-radius:6px;container-type:inline-size}
+.spec>img{display:block;width:100%;height:auto}
+.spec>svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.spec .ln{fill:none;stroke:currentColor;stroke-width:1.2;transition:stroke-dashoffset .9s cubic-bezier(.5,0,.2,1)}
+.spec .zone{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 5;opacity:0;transition:opacity .6s}
+.spec .pt{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 28%,transparent);transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.spec .lb{position:absolute;display:grid;gap:5px;justify-items:start;font-size:clamp(8.5px,2.5cqi,12px);font-weight:600;letter-spacing:.14em;line-height:1.35;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.1,1)}
+.spec .lb.r{text-align:right;justify-items:end}
+.spec .lb small{display:block;font-size:.92em;font-weight:400;letter-spacing:.02em;text-transform:none;opacity:.85}
+.spec .lb .ico{width:clamp(13px,3.6cqi,19px);height:clamp(13px,3.6cqi,19px);stroke-width:1.5}
+/* текстовый блок на фото */
+.spec .tx{position:absolute;display:grid;gap:8px;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.1,1)}
+.spec .tx:before{content:"";display:block;height:1.2px;width:0;background:currentColor;transition:width .9s cubic-bezier(.5,0,.2,1) .15s}
+.spec .tx b{font-size:clamp(12px,3.6cqi,17px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.25}
+.spec .tx span{font-size:clamp(11px,3.1cqi,15px);line-height:1.45;font-weight:400}
+.spec .tx.title b{font-size:clamp(18px,7.4cqi,34px);font-weight:200;letter-spacing:-.02em;text-transform:none;line-height:1}
+.spec .tx.title b i{font-style:normal;font-weight:900;display:block}
+.spec .tx.panel{background:rgba(255,255,255,.86);backdrop-filter:blur(8px);padding:14px 16px;border-radius:6px}
+.light .tx.panel{background:rgba(30,20,15,.42);text-shadow:none}
+.spec.on .ln{stroke-dashoffset:0!important}
+.spec.on .pt{transform:scale(1)}
+.spec.on .lb,.spec.on .tx{opacity:1;transform:none}
+.spec.on .tx:before{width:42px}
+.spec.on .zone{opacity:.95}
+.light{color:#fff}.light .lb,.light .tx{text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.dark{color:var(--espresso)}
+@media (prefers-reduced-motion:reduce){.spec *{transition:none!important}}
+
+/* стоимость — мелко, как просила клиентка */
+.price{display:grid;grid-template-columns:auto 1fr auto;gap:12px 32px;align-items:center;margin-top:28px;padding:18px 0;border-top:1px solid rgba(66,44,33,.18);border-bottom:1px solid rgba(66,44,33,.18)}
+.price h2{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.tiers{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 28px;font-size:13px;color:var(--ink-soft)}
+.tiers b{color:var(--espresso);font-weight:700}
+.price p{grid-column:1/-1;font-size:12px;color:var(--ink-soft);margin-top:-4px}
+.price .btn{min-height:44px;padding:0 22px;font-size:14px}
+
+.order{padding:56px var(--pad) 72px;border-top:1.5px solid var(--espresso)}
+.order h2{font-size:clamp(32px,4.4vw,60px);line-height:1;letter-spacing:-.03em}
+.order h2 span{display:block}
+.order p{margin:16px 0 24px;color:var(--ink-soft)}
+.order .links{display:flex;flex-wrap:wrap;gap:12px}
+.btn.ghost-esp{background:transparent;color:var(--espresso);border:1.5px solid var(--espresso)}
+.btn.ghost-esp:hover{background:var(--espresso);color:var(--blue)}
+section[id]{scroll-margin-top:24px}
+/* вкладки */
+.tabs{display:flex;gap:6px;margin-top:40px;overflow-x:auto;scrollbar-width:none;border-bottom:1.5px solid var(--espresso)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:transparent;padding:14px 18px;font-size:15px;font-weight:600;color:var(--ink-soft);border-radius:6px 6px 0 0;transition:background .2s,color .2s}
+.tabs button[aria-selected=true]{background:var(--espresso);color:var(--blue)}
+.tabs button:hover:not([aria-selected=true]){color:var(--espresso);background:rgba(66,44,33,.06)}
+.panel-box{padding:36px 0 80px}
+.panel-box[hidden]{display:none}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px}
+.panel-box h3{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+.panel-box p{color:var(--ink-soft);margin:0 0 14px;max-width:62ch}
+.panel-box ul,.panel-box ol{margin:0 0 14px;padding-left:20px;color:var(--ink-soft)}
+.panel-box li{margin:0 0 6px}
+.temps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.temps div{border:1px solid rgba(66,44,33,.18);border-radius:6px;padding:14px 16px}
+.temps small{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:6px}
+.temps b{display:block;font-size:15px;font-weight:600}
+.note{font-size:13px;color:var(--ink-soft)}
+.steps{list-style:none;padding:0!important;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:16px 0;border-top:1px solid rgba(66,44,33,.15);margin:0}
+.steps li:before{content:counter(s);grid-row:span 2;font-size:28px;font-weight:200;line-height:1;color:var(--espresso)}
+.steps b{color:var(--espresso)}
+.sample{margin-top:8px;font-size:16px;color:var(--espresso)}
+.sample b{font-weight:800}
+/* размерная сетка */
+.size{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.size-head{grid-column:1/-1;border-bottom:1.5px solid var(--espresso);padding-bottom:14px}
+.size-head b{display:block;font-size:clamp(24px,3vw,36px);font-weight:300;letter-spacing:-.02em}
+.size-head span{color:var(--ink-soft)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;font-variant-numeric:tabular-nums}
+th{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:12px 8px;color:var(--ink-soft);border-bottom:1px solid rgba(66,44,33,.25);vertical-align:bottom}
+td{text-align:center;padding:14px 8px;border-bottom:1px solid rgba(66,44,33,.12)}
+td:first-child{font-weight:700}
+tbody tr:hover{background:rgba(182,221,246,.35)}
+.jacket{position:relative;max-width:340px;justify-self:center;width:100%;margin-left:110px}
+.jacket img{display:block;width:100%;height:auto}
+.jacket span{position:absolute;left:0;transform:translate(calc(-100% - 10px),-50%);font-size:13px;color:var(--ink-soft);white-space:nowrap}
+@media (max-width:860px){
+  .cols,.size{grid-template-columns:1fr}
+  .price{grid-template-columns:1fr}
+  .jacket{max-width:260px;margin-left:100px}
+}
+@media (max-width:560px){
+  .slide,.slide.wide{flex-basis:86vw}
+  .tabs button{padding:12px 14px;font-size:14px}
+  .temps{grid-template-columns:1fr}
+}
+</style>
+<style>
+.cat{padding-top:8px;padding-bottom:24px}
+.cat h2{font-size:clamp(22px,2.4vw,30px);font-weight:300;letter-spacing:-.02em;border-bottom:1.5px solid var(--espresso);padding-bottom:12px;margin:40px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 24px}
+.item{text-decoration:none;color:inherit;display:block}
+.item figure{margin:0;aspect-ratio:3/4;overflow:hidden;background:#eef0f1;border-radius:6px}
+.item img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s ease}
+.item:hover img{transform:scale(1.03)}
+.item b{display:block;font-weight:500;font-size:18px;margin-top:12px;color:var(--espresso)}
+.item span{font-size:14px;color:var(--ink-soft)}
+.item:focus-visible{outline:2px solid var(--espresso);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.item img{transition:none}}
+</style>
+</head>
+<body class="on-light">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="uiii" viewBox="296 439 407 781.5"><path fill="currentColor" d="M703 439H440C356.48 439 296 507.46 296 602C296 696.54 356.48 765 440 765H703V676H446C405.98 676 377 644.71 377 601.5C377 558.29 405.98 527 446 527H703Z"/><rect fill="currentColor" x="315" y="821" width="388" height="90.5"/><rect fill="currentColor" x="315" y="975.5" width="388" height="90.5"/><rect fill="currentColor" x="315" y="1130" width="388" height="90.5"/></symbol></svg>
+<header class="top">
+  <a class="mark" href="intro.html" aria-label="UIII — на главную"><svg viewBox="0 0 407 781.5"><use href="#uiii"/></svg></a>
+  <nav class="crumbs" aria-label="Навигация"><a href="merch.html">Спортивный мерч</a> / Каталог</nav>
+</header>
+
+<main>
+  <div class="wrap2"><h1 class="name"><span class="lt">Каталог</span><span class="bk">UIII</span></h1></div>
+  <section class="wrap2 cat" aria-label="Каталог изделий">
+    <h2>Одежда</h2>
+    <div class="grid">
+      <a class="item" href="fleece.html"><figure><img src="img/fleece/01-front.webp" alt="Двусторонняя флисовая куртка" loading="lazy"></figure><b>Двусторонняя флисовая куртка</b><span>от 13 900 ₽/шт. при тираже от 30 изделий</span></a>
+      <a class="item" href="hoodie.html"><figure><img src="img/kofta/01-front.webp" alt="Флисовая кофта" loading="lazy"></figure><b>Флисовая кофта</b><span>от 10 900 ₽/шт. при тираже от 30 изделий</span></a>
+      <a class="item" href="vest.html"><figure><img src="img/vest/01-couple.webp" alt="Двусторонний флисовый жилет" loading="lazy"></figure><b>Двусторонний флисовый жилет</b><span>от 10 900 ₽/шт. при тираже от 30 изделий</span></a>
+      <a class="item" href="longsleeve.html"><figure><img src="img/longsleeve/01-team.webp" alt="Спортивный лонгслив" loading="lazy"></figure><b>Спортивный лонгслив</b><span>от 4 300 ₽/шт. при тираже от 30 изделий</span></a>
+      <a class="item" href="tshirt.html"><figure><img src="img/tshirt/01-front.webp" alt="Спортивная футболка" loading="lazy"></figure><b>Спортивная футболка</b><span>от 3 900 ₽/шт. при тираже от 30 изделий</span></a>
+    </div>
+    <h2>Аксессуары</h2>
+    <div class="grid">
+      <a class="item" href="beanie.html"><figure><img src="img/hat/01-front.webp" alt="Флисовая шапка" loading="lazy"></figure><b>Флисовая шапка</b><span>от 990 ₽/шт. при тираже от 30 изделий</span></a>
+      <a class="item" href="shopper.html"><figure><img src="img/shopper/01-rock.webp" alt="Шоппер" loading="lazy"></figure><b>Шоппер</b><span>от 650 ₽/шт. при тираже от 30 изделий</span></a>
+      <a class="item" href="raincover.html"><figure><img src="img/raincover/01-mountain.webp" alt="Защитный чехол для рюкзака" loading="lazy"></figure><b>Защитный чехол для рюкзака</b><span>от 890 ₽/шт. при тираже от 30 изделий</span></a>
+      <a class="item" href="gloves.html"><figure><img src="img/gloves/01-pile.webp" alt="Флисовые перчатки" loading="lazy"></figure><b>Флисовые перчатки</b><span>от 1 090 ₽/шт. при тираже от 30 изделий</span></a>
+      <a class="item" href="towel.html"><figure><img src="img/towel/01-yacht.webp" alt="Спортивное полотенце из микрофибры" loading="lazy"></figure><b>Спортивное полотенце из микрофибры</b><span>от 3 000 ₽/шт. при тираже от 30 изделий</span></a>
+      <a class="item" href="drybag.html"><figure><img src="img/drybag/01-hero.webp" alt="Гермопакет" loading="lazy"></figure><b>Гермопакет</b><span>от 1 040 ₽/шт. при тираже от 30 изделий</span></a>
+      <a class="item" href="balaclava.html"><figure><img src="img/balaclava/01-group.webp" alt="Балаклава демисезонная" loading="lazy"></figure><b>Балаклава демисезонная</b><span>от 800 ₽/шт. при тираже от 30 изделий</span></a>
+      <a class="item" href="balaclava-warm.html"><figure><img src="img/balaclava2/01-hero.webp" alt="Балаклава двусторонняя утеплённая" loading="lazy"></figure><b>Балаклава двусторонняя утеплённая</b><span>от 1 400 ₽/шт. при тираже от 30 изделий</span></a>
+      <a class="item" href="seat.html"><figure><img src="img/seat/01-hero.webp" alt="Аутдор-сиденье" loading="lazy"></figure><b>Аутдор-сиденье</b><span>от 1 300 ₽/шт. при тираже от 30 изделий</span></a>
+      <a class="item" href="cap.html"><figure><img src="img/cap/01-hero.webp" alt="Кепка-трансформер" loading="lazy"></figure><b>Кепка-трансформер</b><span>от 1 600 ₽/шт. при тираже от 30 изделий</span></a>
+    </div>
+  </section>
+  <section class="wrap2 order" id="order" aria-label="Рассчитать заказ">
+    <h2><span class="lt">Рассчитаем</span><span class="bk">ваш заказ</span></h2>
+    <p>Напишите тираж, размеры и что нанести — посчитаем стоимость и сроки.</p>
+    <div class="links">
+      <a class="btn btn-esp" href="tel:+79939639843"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>Позвонить</a>
+      <a class="btn ghost-esp" href="mailto:uiiimail@mail.ru"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Написать на почту</a>
+      <a class="btn ghost-esp" href="https://www.instagram.com/uiii.sport" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>Instagram</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap2" style="padding-bottom:32px;font-size:12px;color:var(--ink-soft)"><a href="https://ysddev.com/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Разработан с душой студией YSD DEV</a></footer>
+
+</body>
+</html>
