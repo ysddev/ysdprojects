@@ -1,0 +1,84 @@
+<div id="uIntro" class="ui-intro" aria-label="UIII — добро пожаловать">
+<video id="uiV" muted playsinline preload="auto" aria-hidden="true"></video>
+<img class="ui-still" id="uiStill" alt="">
+<svg class="ui-split" id="uiSplit" aria-hidden="true"><path class="ui-zone ui-za" id="uiZa"/><path class="ui-zone ui-zb" id="uiZb"/><path class="ui-trail" id="uiTrail"/></svg>
+<div class="ui-hello" id="uiHello"><span>Добро пожаловать в</span> <b>UIII</b></div>
+<div class="ui-top"><span class="ui-mark" aria-hidden="true"><svg viewBox="296 439 407 781.5"><path fill="currentColor" d="M703 439H440C356.48 439 296 507.46 296 602C296 696.54 356.48 765 440 765H703V676H446C405.98 676 377 644.71 377 601.5C377 558.29 405.98 527 446 527H703Z"/><rect fill="currentColor" x="315" y="821" width="388" height="90.5"/><rect fill="currentColor" x="315" y="975.5" width="388" height="90.5"/><rect fill="currentColor" x="315" y="1130" width="388" height="90.5"/></svg></span><button class="ui-skip" type="button" id="uiSkip">Пропустить</button></div>
+<a class="ui-dir ui-da" href="/collection" id="uiDa"><small>Скоро оттает · 27.02.2027</small><b>Собственная <span>коллекция</span></b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i></a>
+<a class="ui-dir ui-db" href="#merch" id="uiDb"><small>Разработка и производство под заказ</small><b>Спортивный <span>мерч</span></b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i></a>
+<p class="ui-credit">Разработан с душой студией <a href="https://ysddev.com" target="_blank" rel="noopener">YSD DEV</a></p>
+</div>
+<style>
+html.ui-lock,html.ui-lock body{overflow:hidden!important}
+.ui-intro{position:fixed;inset:0;z-index:99999;overflow:hidden;background:#d9d9d9 center/cover no-repeat;font-family:Commissioner,system-ui,sans-serif;color:#422C21;transition:opacity .7s cubic-bezier(.2,.7,.2,1)}
+.ui-intro.ui-out{opacity:0;pointer-events:none}
+.ui-intro video,.ui-intro .ui-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ui-intro .ui-still{opacity:0;transition:opacity .4s}
+.ui-intro.ui-done .ui-still{opacity:1}
+.ui-split{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ui-zone{fill:rgba(20,20,20,0);transition:fill .5s;cursor:pointer;pointer-events:none}
+.ui-intro.ui-done .ui-zone{pointer-events:auto}
+.ui-intro.ui-done.ui-ha .ui-zb,.ui-intro.ui-done.ui-hb .ui-za{fill:rgba(20,20,20,.45)}
+.ui-trail{fill:none;stroke:#1a1a1a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px rgba(255,255,255,.9));opacity:0}
+.ui-intro.ui-drawing .ui-trail{opacity:1;transition:stroke-dashoffset 1.6s cubic-bezier(.45,.05,.2,1)}
+.ui-hello{position:absolute;z-index:3;color:#1a1a1a;left:0;right:0;top:clamp(92px,15vh,150px);text-align:center;font-size:clamp(24px,3.2vw,46px);font-weight:200;letter-spacing:-.02em;opacity:0;transform:translateY(10px);transition:opacity .9s,transform .9s;pointer-events:none}
+.ui-hello b{font-weight:900}
+.ui-intro.ui-hi .ui-hello{opacity:1;transform:none}
+.ui-intro.ui-bye .ui-hello{opacity:0;transform:translateY(-8px);transition-duration:1.2s}
+.ui-top{position:absolute;z-index:4;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,5vw,80px)}
+.ui-mark{display:block;height:46px;width:24px;color:#1a1a1a}.ui-mark svg{height:100%;width:auto;display:block}
+.ui-skip{border:0;background:rgba(255,255,255,.78);backdrop-filter:blur(6px);color:#1a1a1a;font:600 14px Commissioner,sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;transition:opacity .3s}
+.ui-intro.ui-done .ui-skip{opacity:0;pointer-events:none}
+.ui-dir{position:absolute;z-index:3;display:grid;gap:10px;max-width:min(460px,80vw);color:#1a1a1a;text-decoration:none;opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s,color .4s;pointer-events:none}
+.ui-intro.ui-done .ui-dir{opacity:1;transform:none;pointer-events:auto}
+.ui-intro.ui-done .ui-db{transition-delay:.15s}
+.ui-dir small{font-size:15px;font-weight:500;opacity:.75}
+.ui-dir b{font-size:clamp(36px,4.6vw,68px);line-height:.98;letter-spacing:-.03em;font-weight:200}
+.ui-dir b span{display:block;font-weight:900}
+.ui-dir i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#1a1a1a;color:#fff;margin-top:8px;transition:transform .4s,background .3s}
+.ui-dir i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.ui-dir:hover i{transform:rotate(45deg)}
+.ui-intro.ui-ha .ui-db,.ui-intro.ui-hb .ui-da{color:#fff}
+.ui-intro.ui-ha .ui-db i,.ui-intro.ui-hb .ui-da i{background:#fff;color:#1a1a1a}
+.ui-da{left:clamp(20px,5vw,80px);top:clamp(96px,16vh,170px)}
+.ui-db{right:clamp(20px,5vw,80px);bottom:clamp(48px,11vh,120px);text-align:right;justify-items:end}
+.ui-credit{position:absolute;z-index:4;left:clamp(20px,5vw,80px);bottom:12px;margin:0;font:300 11px Commissioner,sans-serif;letter-spacing:.04em;color:rgba(26,26,26,.6);opacity:0;transition:opacity .6s .4s}
+.ui-credit a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(26,26,26,.3)}
+.ui-intro.ui-done .ui-credit{opacity:1}
+@media (min-aspect-ratio:1/1){.ui-da{left:auto;right:clamp(20px,5vw,80px);text-align:right;justify-items:end}.ui-db{right:auto;left:clamp(20px,5vw,80px);text-align:left;justify-items:start}.ui-credit{left:auto;right:clamp(20px,5vw,80px)}}
+@media (max-aspect-ratio:1/1){.ui-dir b{font-size:clamp(34px,10vw,52px)}.ui-dir small{font-size:13px}.ui-dir i{width:48px;height:48px}.ui-da{top:92px}.ui-db{bottom:60px}.ui-mark{height:40px}.ui-hello{top:auto;bottom:42%;font-size:clamp(24px,7vw,34px)}}
+</style>
+<script>(function(){
+var root=document.getElementById('uIntro');if(!root)return;
+var seen=false;try{seen=sessionStorage.getItem('uiii-intro')==='1'}catch(e){}
+if(seen||location.hash){root.parentNode.removeChild(root);return}
+document.documentElement.classList.add('ui-lock');
+var V={desk:{w:1920,h:1080,src:'https://ysdprojects.space/clients/uiii/video/intro2-1920.mp4?v=2',poster:'https://ysdprojects.space/clients/uiii/video/poster2-1920.jpg',end:'https://ysdprojects.space/clients/uiii/video/end2-1920.jpg',line:[[0.0, 270.0], [90.0, 247.5], [195.0, 228.0], [300.0, 220.5], [390.0, 225.0], [465.0, 240.0], [532.5, 273.0], [592.5, 322.5], [637.5, 375.0], [682.5, 435.0], [727.5, 495.0], [772.5, 562.5], [817.5, 622.5], [870.0, 675.0], [930.0, 717.0], [990.0, 732.0], [1050.0, 714.0], [1110.0, 682.5], [1170.0, 655.5], [1222.5, 637.5]]},
+mob:{w:720,h:1280,src:'https://ysdprojects.space/clients/uiii/video/intro2-720x1280.mp4?v=2',poster:'https://ysdprojects.space/clients/uiii/video/poster2-720x1280.jpg',end:'https://ysdprojects.space/clients/uiii/video/end2-720x1280.jpg',line:[[-853.3, 320.0], [-746.7, 293.3], [-622.2, 270.2], [-497.8, 261.3], [-391.1, 266.7], [-302.2, 284.4], [-222.2, 323.6], [-151.1, 382.2], [-97.8, 444.4], [-44.4, 515.6], [8.9, 586.7], [62.2, 666.7], [115.6, 737.8], [177.8, 800.0], [248.9, 849.8], [320.0, 867.6], [391.1, 846.2], [462.2, 808.9], [533.3, 776.9], [595.6, 755.6]]}};
+var v=document.getElementById('uiV'),still=document.getElementById('uiStill'),svg=document.getElementById('uiSplit'),za=document.getElementById('uiZa'),zb=document.getElementById('uiZb'),tr=document.getElementById('uiTrail');
+var cfg=null,shown=false,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function smooth(p){for(var k=0;k<3;k++){var q=[p[0]];for(var i=0;i<p.length-1;i++){var a=p[i],b=p[i+1];q.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}q.push(p[p.length-1]);p=q}return p}
+function ext(a,b,k){var dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);return[b[0]+dx/l*k,b[1]+dy/l*k]}
+function build(){cfg=(innerWidth/innerHeight<1)?V.mob:V.desk;svg.setAttribute('viewBox','0 0 '+cfg.w+' '+cfg.h);svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+var L=smooth(cfg.line.slice());var s=ext(L[1],L[0],5000),e=ext(L[L.length-4],L[L.length-1],5000);
+var d=L.map(function(p,i){return(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' ');tr.setAttribute('d',d);
+var dx=e[0]-s[0],dy=e[1]-s[1],l=Math.hypot(dx,dy),nx=dy/l*8000,ny=-dx/l*8000;var core='M'+s[0]+' '+s[1]+' '+d.replace(/^M/,'L')+' L'+e[0]+' '+e[1];
+za.setAttribute('d',core+' L'+(e[0]-nx)+' '+(e[1]-ny)+' L'+(s[0]-nx)+' '+(s[1]-ny)+'Z');zb.setAttribute('d',core+' L'+(e[0]+nx)+' '+(e[1]+ny)+' L'+(s[0]+nx)+' '+(s[1]+ny)+'Z');
+var len=tr.getTotalLength();tr.style.strokeDasharray=len;tr.style.strokeDashoffset=shown?0:len;still.src=cfg.end;root.style.backgroundImage='url('+cfg.poster+')';
+var pt=svg.createSVGPoint();pt.x=5;pt.y=5;if(!za.isPointInFill(pt)){var t=za.getAttribute('d');za.setAttribute('d',zb.getAttribute('d'));zb.setAttribute('d',t)}}
+function finish(){if(shown)return;shown=true;root.classList.add('ui-drawing','ui-bye');requestAnimationFrame(function(){tr.style.strokeDashoffset=0});setTimeout(function(){root.classList.add('ui-done')},reduce?0:900);try{sessionStorage.setItem('uiii-intro','1')}catch(e){}}
+function close(){root.classList.add('ui-out');document.documentElement.classList.remove('ui-lock');try{sessionStorage.setItem('uiii-intro','1')}catch(e){}scrollTo(0,0);setTimeout(function(){if(root.parentNode)root.parentNode.removeChild(root)},800)}
+build();
+setTimeout(function(){root.classList.add('ui-hi')},300);setTimeout(function(){root.classList.add('ui-bye')},3600);
+if(reduce){shown=true;tr.style.strokeDashoffset=0;root.classList.add('ui-drawing','ui-done','ui-bye');v.remove()}
+else{v.src=cfg.src;v.poster=cfg.poster;var p=v.play();if(p&&p.catch)p.catch(function(){finish()});
+v.addEventListener('timeupdate',function(){if(v.duration&&v.currentTime>v.duration-0.15)finish()});v.addEventListener('ended',finish);v.addEventListener('error',finish);
+setTimeout(function(){if(!shown&&v.currentTime<0.1)finish()},4500)}
+document.getElementById('uiSkip').addEventListener('click',function(){try{v.pause()}catch(e){}finish()});
+var rt;addEventListener('resize',function(){if(!document.getElementById('uIntro'))return;clearTimeout(rt);rt=setTimeout(function(){var was=cfg;build();if(was!==cfg&&!shown){v.src=cfg.src;v.play()}},150)});
+function hov(c){root.classList.remove('ui-ha','ui-hb');if(c)root.classList.add(c)}
+[['uiZa','ui-ha'],['uiZb','ui-hb'],['uiDa','ui-ha'],['uiDb','ui-hb']].forEach(function(x){var el=document.getElementById(x[0]);el.addEventListener('mouseenter',function(){hov(x[1])});el.addEventListener('mouseleave',function(){hov()})});
+za.addEventListener('click',function(){location.href='/collection'});
+zb.addEventListener('click',close);
+document.getElementById('uiDb').addEventListener('click',function(e){e.preventDefault();close()});
+})();</script>
