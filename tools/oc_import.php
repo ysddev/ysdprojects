@@ -196,6 +196,11 @@ if (!$rk) {
 	}
 }
 setting('payment_cod', 'payment_cod_status', 0);
+// учётная запись владельца в панели: пароль он задаёт сам через «Забыли пароль?»
+if (!q("SELECT user_id FROM {$p}user WHERE username='pavel'")->num_rows) {
+	ins('user', ['user_group_id' => 1, 'username' => 'pavel', 'password' => password_hash(bin2hex(random_bytes(24)), PASSWORD_DEFAULT), 'salt' => '',
+		'firstname' => 'Павел', 'lastname' => 'Зайцев', 'email' => 'pavel.zaycev.1992@mail.ru', 'image' => '', 'code' => '', 'ip' => '', 'status' => 1, 'date_added' => 'NOW()']);
+}
 // права администратора на настройки Robokassa
 $g = q("SELECT user_group_id, permission FROM {$p}user_group WHERE user_group_id=1")->fetch_assoc();
 if ($g) {

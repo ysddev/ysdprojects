@@ -130,6 +130,6 @@
     }
   }
 
-  fetch('catalog/view/javascript/chaikino/teas.json?v=' + Date.now().toString(36).slice(0, 6), { credentials: 'same-origin' })
+  fetch('catalog/view/javascript/chaikino/teas.php?v=' + Date.now().toString(36).slice(0, 6), { credentials: 'same-origin' })
     .then(function (r) { return r.json(); }).then(init).catch(function () {});
 })();
