@@ -8,11 +8,15 @@ import json
 import os
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'clients', 'pawsitivecare')
-V = '5'
+V = '7'
 
 TEL, TEL_TXT = '+4917641470109', '+49 176 41470109'
 WA = 'https://wa.me/4917641470109'
 MAIL = 'info@pawsitivecare.de'
+IG = 'https://www.instagram.com/pawsitivecare.de/'
+FB = 'https://www.facebook.com/share/1A68Zzefbi/'
+SVG_IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>'
+SVG_FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h2.5V4.5H14A3.5 3.5 0 0 0 10.5 8v2.5H8V14h2.5v6.5H14V14h2.5l.5-3.5h-3V8.5c0-.3.2-.5.5-.5z"/></svg>'
 LIVE = 'https://pawsitivecare.de'
 
 
@@ -125,6 +129,8 @@ def header(R, active):
     <div class="pc-menu__c">
       <a href="tel:{TEL}">{TEL_TXT}</a>
       <a href="mailto:{MAIL}">{MAIL}</a>
+      <a href="{IG}" target="_blank" rel="noopener">Instagram</a>
+      <a href="{FB}" target="_blank" rel="noopener">Facebook</a>
     </div>
 </div>'''
 
@@ -148,6 +154,8 @@ def contact(tier='Hund'):
           <a class="pc-chip" href="tel:{TEL}">{SVG_TEL}{TEL_TXT}</a>
           <a class="pc-chip" href="{WA}" target="_blank" rel="noopener">{SVG_WA}WhatsApp</a>
           <a class="pc-chip" href="mailto:{MAIL}">{SVG_MAIL}{MAIL}</a>
+          <a class="pc-chip" href="{IG}" target="_blank" rel="noopener">{SVG_IG}Instagram</a>
+          <a class="pc-chip" href="{FB}" target="_blank" rel="noopener">{SVG_FB}Facebook</a>
         </div>
       </div>
       <div class="pc-formcard">
@@ -193,6 +201,8 @@ def footer(R):
       <a href="tel:{TEL}">{TEL_TXT}</a>
       <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a>
       <a href="mailto:{MAIL}">{MAIL}</a>
+      <a href="{IG}" target="_blank" rel="noopener">Instagram</a>
+      <a href="{FB}" target="_blank" rel="noopener">Facebook</a>
       <span>14197 Berlin</span>
     </div>
   </div>
@@ -251,6 +261,29 @@ def steps(whose):
     </div>
   </section>'''
 
+
+
+GMAPS = 'https://maps.app.goo.gl/D6puNB5MjWRr5jjs8'
+REVIEWS = [
+    ('Elizaveta P.', 'Ich habe lange gezögert, mich zu melden — ich dachte, es würde sich von selbst lösen. Mein Kater fing an, seine Katzentoilette zu ignorieren, und keine meiner Versuche, die Situation zu verbessern, hat geholfen. Nach der Beratung bei Pawsitive Care hat sich alles verändert: Die Expertin hat das Verhalten meines Katers analysiert, erklärt, was genau mit ihm los ist und wie ich richtig darauf reagieren kann. Kein Urteil, nur Unterstützung und konkrete Ratschläge. Jetzt läuft alles mit der Toilette wieder perfekt, und ich verstehe meinen kleinen Gefährten ein bisschen besser. Vielen herzlichen Dank!'),
+    ('Meyve', 'Absolute Herzensempfehlung! Wir mussten unsere Katze aus persönlichen Gründen leider abgeben – ein Schritt, der uns sehr schwergefallen ist. Über Freunde, deren Katze bei ihr im Training ist, sind wir auf sie aufmerksam geworden. Und man sieht wirklich sofort die positiven Veränderungen an den Tieren durch ihr Training! Sie hat sich um unsere Katze gekümmert, als wäre es ihr eigenes Tier, und die Vermittlung lief einfach perfekt. Wer eine empathische, fachlich hervorragende und rundum engagierte Unterstützung sucht, ist hier in den allerbesten Händen. Danke von Herzen! ❤️'),
+    ('Vera K.', 'Anna helped us to find a cat.'),
+]
+STARS = '<span class="pc-stars" aria-label="5 von 5 Sternen">★★★★★</span>'
+
+
+def reviews():
+    cards = '\n'.join(f'        <figure class="pc-rev"><div class="pc-rev__top">{STARS}<span class="pc-rev__g">Google</span></div><blockquote>{t}</blockquote><figcaption>{n}</figcaption></figure>' for n, t in REVIEWS)
+    return f'''  <section class="pc-sec pc-revs">
+    <div class="pc-w">
+      <h2 class="pc-h2 pc-c">Was meine Kundinnen und Kunden sagen</h2>
+      <p class="pc-sub pc-c"><b class="pc-score">5,0</b> {STARS} · {len(REVIEWS)} Bewertungen auf Google</p>
+      <div class="pc-revs__grid">
+{cards}
+      </div>
+      <div class="pc-c pc-revs__more"><a class="pc-btn pc-btn--ghost" href="{GMAPS}" target="_blank" rel="noopener">Alle Bewertungen auf Google</a></div>
+    </div>
+  </section>'''
 
 # ---------- Startseite ----------
 def home():
@@ -352,6 +385,8 @@ def home():
       </div>
     </div>
   </section>
+
+{reviews()}
 
 {steps('deines Tieres')}'''
     return page(R, '', 'Tierpsychologie &amp; Verhaltensberatung für Hunde und Katzen in Berlin – Pawsitive Care',
