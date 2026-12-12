@@ -13,7 +13,7 @@ await sl(800);
 // T123
 if(!skipT){edrec__editRecordContent(t123);for(let i=0;i<40&&!document.querySelector('.ace_editor');i++)await sl(300);
 const h=await (await fetch(R+file)).text();ace.edit(document.querySelector('.ace_editor')).setValue(h,-1);await sl(300);
-btn('Сохранить и закрыть').click();for(let i=0;i<40&&document.querySelector('.ace_editor');i++)await sl(300);
+for(let a=0;a<4&&document.querySelector('.ace_editor');a++){const els=[...document.querySelectorAll('button,div,a,td,span')].filter(b=>(b.innerText||'').trim()==='Сохранить и закрыть'&&b.getBoundingClientRect().width>0);const el=els[a%els.length];if(a%2)el.click();else ['pointerdown','mousedown','pointerup','mouseup','click'].forEach(e=>el.dispatchEvent(new MouseEvent(e,{bubbles:true})));for(let i=0;i<15&&document.querySelector('.ace_editor');i++)await sl(300);}
 log.push('t123 '+t123+' '+h.length+' closed:'+!document.querySelector('.ace_editor'));}
 await sl(800);
 if(form){const z=recs().find(r=>r[1]=='396')[0],p=recs().find(r=>r[1]=='1093')[0];
