@@ -144,21 +144,22 @@ foreach ($teas as $t) {
 		'note' => $t['note'], 'price' => $t['prices']['25'] ?? null, 'po' => $po, 'opts' => $opts, 'img' => 'image/' . $main, 'href' => $base . $t['seo']];
 }
 
-// 6. Информационные страницы
-$info = [
-	['О нас', 'o-nas', '<p>ЧАЙКИНО — чайная в Москве: китайский чай и посуда для чайной церемонии. Улуны, пуэры, зелёный, красный и белый чай, а с декабря — гайвани, чайники и пиалы.</p>'],
-	['Доставка и оплата', 'dostavka-i-oplata', '<h3>Самовывоз</h3><p>Москва, метро Марьино, улица Люблинская, 171. Забрать заказ можно с 10:00 до 20:00. Когда заказ будет готов, мы напишем вам. Самовывоз бесплатный.</p><h3>Доставка и оплата</h3><p>Условия доставки и способы оплаты появятся здесь перед запуском магазина.</p>'],
-	['Политика конфиденциальности', 'politika-konfidencialnosti', '<p>Текст политики обработки персональных данных будет опубликован перед запуском магазина.</p>'],
-	['Пользовательское соглашение', 'polzovatelskoe-soglashenie', '<p>Текст пользовательского соглашения будет опубликован перед запуском магазина.</p>'],
-];
-$r = q("SELECT information_id FROM {$p}information ORDER BY sort_order, information_id");
-$ids = []; while ($row = $r->fetch_assoc()) $ids[] = $row['information_id'];
-foreach ($info as $i => $row) {
-	if (!isset($ids[$i])) break;
-	$id = $ids[$i];
-	q("UPDATE {$p}information_description SET title='" . e($row[0]) . "', description='" . e(htmlspecialchars($row[2])) . "', meta_title='" . e($row[0]) . "' WHERE information_id=$id");
+// 6. Информационные страницы: создаются заново из tools/docs.php
+$info = require __DIR__ . '/docs.php';
+q("DELETE FROM {$p}seo_url WHERE `query` LIKE 'information_id=%'");
+foreach (['information', 'information_description', 'information_to_store', 'information_to_layout'] as $t) q("DELETE FROM `{$p}{$t}`");
+$infoId = [];
+foreach ($info as $row) {
+	$id = ins('information', ['bottom' => $row[3], 'sort_order' => $row[4], 'status' => 1]);
+	ins('information_description', ['information_id' => $id, 'language_id' => $L, 'title' => $row[0], 'description' => htmlspecialchars($row[2]),
+		'meta_title' => $row[0] . ' — ЧАЙКИНО', 'meta_description' => '', 'meta_keyword' => '']);
+	ins('information_to_store', ['information_id' => $id, 'store_id' => 0]);
 	seo('information_id=' . $id, $row[1]);
+	$infoId[$row[1]] = $id;
 }
+// согласие с офертой при заказе, согласие на обработку ПДн при регистрации
+setting('config', 'config_checkout_id', $infoId['oferta']);
+setting('config', 'config_account_id', $infoId['soglasie-na-obrabotku-personalnyh-dannyh']);
 
 // 7. Тема, логотип, размеры картинок
 setting('theme_default', 'theme_default_directory', 'chaikino');
@@ -173,13 +174,38 @@ setting('theme_default', 'theme_default_product_limit', 24);
 setting('config', 'config_review_status', 0);
 setting('config', 'config_review_guest', 0);
 setting('config', 'config_cart_weight', 0);
-// Самовывоз с точки; фиксированная доставка выключена, пока нет условий доставки
-q("DELETE FROM {$p}extension WHERE type='shipping' AND code='pickup'");
-ins('extension', ['type' => 'shipping', 'code' => 'pickup']);
+// Доставка: самовывоз, СДЭК и Почта России; стандартная «фиксированная доставка» выключена
+foreach (['pickup', 'ck_delivery'] as $c) {
+	q("DELETE FROM {$p}extension WHERE type='shipping' AND code='$c'");
+	ins('extension', ['type' => 'shipping', 'code' => $c]);
+}
 setting('shipping_pickup', 'shipping_pickup_status', 1);
 setting('shipping_pickup', 'shipping_pickup_geo_zone_id', 0);
 setting('shipping_pickup', 'shipping_pickup_sort_order', 1);
+setting('shipping_ck_delivery', 'shipping_ck_delivery_status', 1);
+setting('shipping_ck_delivery', 'shipping_ck_delivery_sort_order', 2);
 setting('shipping_flat', 'shipping_flat_status', 0);
+// Оплата: только онлайн через Robokassa. Ключи вводятся в панели, импорт их не трогает
+q("DELETE FROM {$p}extension WHERE type='payment' AND code='ck_robokassa'");
+ins('extension', ['type' => 'payment', 'code' => 'ck_robokassa']);
+$rk = q("SELECT `key` FROM {$p}setting WHERE `code`='payment_ck_robokassa'")->num_rows;
+if (!$rk) {
+	foreach (['status' => 1, 'test' => 1, 'receipt' => 1, 'sno' => '', 'tax' => 'none', 'pending_status_id' => 1, 'paid_status_id' => 2, 'geo_zone_id' => 0, 'sort_order' => 1,
+		'login' => '', 'password1' => '', 'password2' => '', 'test_password1' => '', 'test_password2' => ''] as $k => $v) {
+		setting('payment_ck_robokassa', 'payment_ck_robokassa_' . $k, $v);
+	}
+}
+setting('payment_cod', 'payment_cod_status', 0);
+// права администратора на настройки Robokassa
+$g = q("SELECT user_group_id, permission FROM {$p}user_group WHERE user_group_id=1")->fetch_assoc();
+if ($g) {
+	$perm = json_decode($g['permission'], true) ?: [];
+	foreach (['access', 'modify'] as $t) {
+		$perm[$t] = isset($perm[$t]) ? $perm[$t] : [];
+		if (!in_array('extension/payment/ck_robokassa', $perm[$t])) $perm[$t][] = 'extension/payment/ck_robokassa';
+	}
+	q("UPDATE {$p}user_group SET permission='" . e(json_encode($perm)) . "' WHERE user_group_id=1");
+}
 setting('config', 'config_address', 'Москва, м. Марьино, ул. Люблинская, 171');
 setting('config', 'config_open', 'С 10:00 до 20:00');
 // ошибки PHP пишем в лог, но не показываем покупателям

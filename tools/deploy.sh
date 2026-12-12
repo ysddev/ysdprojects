@@ -11,6 +11,7 @@ unzip -q b.zip
 B=$(ls -d */ | head -1); B=${B%/}
 cp -a $B/catalog/. $D/catalog/
 cp -a $B/image/. $D/image/
+[ -d $B/admin ] && cp -a $B/admin/. $D/admin/
 I=$D/catalog/view/theme/chaikino/image
 mkdir -p $I
 for f in clay-600 clay-1100 clay-1500 clay2-500 jars-500; do [ -s $I/$f.webp ] || wget -q $SRC/$f.webp -O $I/$f.webp; done

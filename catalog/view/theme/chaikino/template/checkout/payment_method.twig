@@ -1,0 +1,36 @@
+{% if error_warning %}
+<div class="alert alert-warning alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}</div>
+{% endif %}
+{% if payment_methods %}
+<p>{{ text_payment_method }}</p>
+{% for payment_method in payment_methods %}
+<div class="radio">
+  <label>{% if payment_method.code == code or not code %}
+    {% set code = payment_method.code %}
+    <input type="radio" name="payment_method" value="{{ payment_method.code }}" checked="checked" />
+    {% else %}
+    <input type="radio" name="payment_method" value="{{ payment_method.code }}" />
+    {% endif %}
+    {{ payment_method.title }}
+    {% if payment_method.terms %}
+    ({{ payment_method.terms }})
+    {% endif %} </label>
+</div>
+{% endfor %}
+{% endif %}
+<p><strong>{{ text_comments }}</strong></p>
+<p>
+  <textarea name="comment" rows="4" class="form-control">{{ comment }}</textarea>
+</p>
+<div class="ck-consents">
+  {% if text_agree %}
+  <label class="ck-consent"><input type="checkbox" name="agree" value="1"{% if agree %} checked="checked"{% endif %} /> <span>Принимаю условия <a href="oferta" target="_blank">публичной оферты</a> и <a href="dostavka-i-oplata" target="_blank">доставки и оплаты</a></span></label>
+  {% endif %}
+  <label class="ck-consent"><input type="checkbox" name="ck_pd" value="1" /> <span>Даю <a href="soglasie-na-obrabotku-personalnyh-dannyh" target="_blank">согласие на обработку персональных данных</a> на условиях <a href="politika-konfidencialnosti" target="_blank">политики конфиденциальности</a></span></label>
+  <label class="ck-consent"><input type="checkbox" name="ck_ads" value="1" /> <span>Хочу получать новости и акции. Даю <a href="soglasie-na-poluchenie-reklamy" target="_blank">согласие на получение рекламной рассылки</a> (необязательно)</span></label>
+</div>
+<div class="buttons">
+  <div class="pull-right">
+    <input type="button" value="{{ button_continue }}" id="button-payment-method" data-loading-text="{{ text_loading }}" class="btn btn-primary" />
+  </div>
+</div>

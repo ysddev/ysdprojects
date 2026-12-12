@@ -246,3 +246,8 @@ body.ck{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:17
 .ck .ck-w:hover span{border-color:rgba(246,239,227,.45)}
 .ck .ck-w input:checked+span{border-color:var(--acc);background:rgba(237,50,55,.12)}
 .ck .ck-w input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+/* Согласия при оформлении заказа */
+.ck .ck-consents{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.ck .ck-consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.45;color:var(--ink);cursor:pointer;margin:0}
+.ck .ck-consent input{margin-top:3px;flex:none;width:16px;height:16px;accent-color:var(--acc)}
+.ck .ck-consent a{color:var(--ink);text-decoration:underline}
