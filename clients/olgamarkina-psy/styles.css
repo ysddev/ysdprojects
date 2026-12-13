@@ -564,3 +564,11 @@ b,strong{font-weight:600;color:#1E1A1A}
 a.fact{text-decoration:none;color:inherit}
 a.fact u{text-decoration-color:var(--rose);text-underline-offset:3px}
 .lesson .body{padding-top:22px}
+
+/* 13.12 вечер: обложки уроков компактнее, факт РПП как остальные */
+.lesson .cover{aspect-ratio:auto;height:150px}
+.lesson .cover b{top:auto;bottom:24px;font:400 28px/1.15 var(--serif);letter-spacing:0;text-transform:none;color:#1E1A1A}
+.lesson .cover .la{width:42%;right:-18px;bottom:-30px}
+a.fact span{color:var(--muted)}
+a.fact:hover span{color:var(--rose-deep)}
+@media (max-width:640px){.lesson .cover{height:120px}.lesson .cover b{font-size:25px}}
