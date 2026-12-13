@@ -47,6 +47,11 @@ html.ui-lock,html.ui-lock body{overflow:hidden!important}
 .ui-intro.ui-done .ui-credit{opacity:1}
 @media (min-aspect-ratio:1/1){.ui-da{left:auto;right:clamp(20px,5vw,80px);text-align:right;justify-items:end}.ui-db{right:auto;left:clamp(20px,5vw,80px);text-align:left;justify-items:start}.ui-credit{left:auto;right:clamp(20px,5vw,80px)}}
 @media (max-aspect-ratio:1/1){.ui-dir b{font-size:clamp(34px,10vw,52px)}.ui-dir small{font-size:13px}.ui-dir i{width:48px;height:48px}.ui-da{top:92px}.ui-db{bottom:60px}.ui-mark{height:40px}.ui-hello{top:auto;bottom:42%;font-size:clamp(24px,7vw,34px)}}
+.ui-play{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);display:none;align-items:center;gap:12px;border:0;border-radius:999px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);color:#1a1a1a;font:600 16px Commissioner,sans-serif;padding:14px 26px 14px 18px;cursor:pointer}
+.ui-play i{width:0;height:0;border-left:14px solid #1a1a1a;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.ui-intro.ui-blocked .ui-play{display:flex}
+.ui-intro.ui-wait:not(.ui-done):not(.ui-blocked)::after{content:'';position:absolute;z-index:5;left:50%;bottom:16vh;width:34px;height:34px;margin-left:-17px;border:2px solid rgba(26,26,26,.25);border-top-color:#1a1a1a;border-radius:50%;animation:uiSpin .9s linear infinite}
+@keyframes uiSpin{to{transform:rotate(360deg)}}
 </style>
 <script>(function(){
 var root=document.getElementById('uIntro');if(!root)return;
@@ -69,11 +74,17 @@ var pt=svg.createSVGPoint();pt.x=5;pt.y=5;if(!za.isPointInFill(pt)){var t=za.get
 function finish(){if(shown)return;shown=true;root.classList.add('ui-drawing','ui-bye');requestAnimationFrame(function(){tr.style.strokeDashoffset=0});setTimeout(function(){root.classList.add('ui-done')},reduce?0:900);try{sessionStorage.setItem('uiii-intro','1')}catch(e){}}
 function close(){root.classList.add('ui-out');document.documentElement.classList.remove('ui-lock');try{sessionStorage.setItem('uiii-intro','1')}catch(e){}scrollTo(0,0);setTimeout(function(){if(root.parentNode)root.parentNode.removeChild(root)},800)}
 build();
-setTimeout(function(){root.classList.add('ui-hi')},300);setTimeout(function(){root.classList.add('ui-bye')},3600);
+var hiT=0;function hello(){if(hiT)return;hiT=1;setTimeout(function(){root.classList.add('ui-hi')},300);setTimeout(function(){root.classList.add('ui-bye')},3600)}
 if(reduce){shown=true;tr.style.strokeDashoffset=0;root.classList.add('ui-drawing','ui-done','ui-bye');v.remove()}
-else{v.src=cfg.src;v.poster=cfg.poster;var p=v.play();if(p&&p.catch)p.catch(function(){finish()});
-v.addEventListener('timeupdate',function(){if(v.duration&&v.currentTime>v.duration-0.15)finish()});v.addEventListener('ended',finish);v.addEventListener('error',finish);
-setTimeout(function(){if(!shown&&v.currentTime<0.1)finish()},4500)}
+else{v.src=cfg.src;v.poster=cfg.poster;
+var pb=document.createElement('button');pb.type='button';pb.className='ui-play';pb.innerHTML='<i></i>Смотреть заставку';root.appendChild(pb);
+function go(){var p=v.play();if(p&&p.catch)p.catch(function(){root.classList.add('ui-blocked')})}
+pb.addEventListener('click',function(e){e.stopPropagation();root.classList.remove('ui-blocked');go()});
+v.addEventListener('playing',function(){root.classList.remove('ui-blocked','ui-wait');hello()});
+v.addEventListener('waiting',function(){if(!shown)root.classList.add('ui-wait')});
+v.addEventListener('timeupdate',function(){if(v.duration&&v.currentTime>v.duration-0.15)finish()});v.addEventListener('ended',finish);
+var errs=0;v.addEventListener('error',function(){if(errs++<1){v.src=cfg.src+'&r=1';go()}else{hello();setTimeout(finish,2500)}});
+root.classList.add('ui-wait');go();setTimeout(function(){if(!shown&&v.currentTime<0.1&&!root.classList.contains('ui-blocked')){hello();setTimeout(finish,2500)}},20000)}
 document.getElementById('uiSkip').addEventListener('click',function(){try{v.pause()}catch(e){}finish()});
 var rt;addEventListener('resize',function(){if(!document.getElementById('uIntro'))return;clearTimeout(rt);rt=setTimeout(function(){var was=cfg;build();if(was!==cfg&&!shown){v.src=cfg.src;v.play()}},150)});
 function hov(c){root.classList.remove('ui-ha','ui-hb');if(c)root.classList.add(c)}
