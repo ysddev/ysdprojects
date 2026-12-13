@@ -52,4 +52,6 @@ function tick(){let s=Math.max(0,Math.floor((T-Date.now())/1000));
 tick();setInterval(tick,1000);
 const sl=[...document.querySelectorAll('.sl')];let i=0;
 setTimeout(()=>setInterval(()=>{sl[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on')},3800),2000);
-}</script></body></html>
+}</script>
+<div class="ysd-line" style="text-align:center;padding:18px 16px 26px;font-size:14px;line-height:1.4">Разработан с душой студией <a class="ysd-credit" href="https://ysddev.com/" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">YSD DEV</a></div>
+</body></html>
