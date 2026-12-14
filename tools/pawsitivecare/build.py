@@ -8,7 +8,7 @@ import json
 import os
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'clients', 'pawsitivecare')
-V = '12'
+V = '13'
 
 TEL, TEL_TXT = '+4917641470109', '+49 176 41470109'
 WA = 'https://wa.me/4917641470109'
@@ -267,7 +267,7 @@ GMAPS = 'https://maps.app.goo.gl/D6puNB5MjWRr5jjs8'
 REVIEWS = [
     ('Elizaveta P.', 'Ich habe lange gezögert, mich zu melden — ich dachte, es würde sich von selbst lösen. Mein Kater fing an, seine Katzentoilette zu ignorieren, und keine meiner Versuche, die Situation zu verbessern, hat geholfen. Nach der Beratung bei Pawsitive Care hat sich alles verändert: Die Expertin hat das Verhalten meines Katers analysiert, erklärt, was genau mit ihm los ist und wie ich richtig darauf reagieren kann. Kein Urteil, nur Unterstützung und konkrete Ratschläge. Jetzt läuft alles mit der Toilette wieder perfekt, und ich verstehe meinen kleinen Gefährten ein bisschen besser. Vielen herzlichen Dank!'),
     ('Meyve', 'Absolute Herzensempfehlung! Wir mussten unsere Katze aus persönlichen Gründen leider abgeben – ein Schritt, der uns sehr schwergefallen ist. Über Freunde, deren Katze bei ihr im Training ist, sind wir auf sie aufmerksam geworden. Und man sieht wirklich sofort die positiven Veränderungen an den Tieren durch ihr Training! Sie hat sich um unsere Katze gekümmert, als wäre es ihr eigenes Tier, und die Vermittlung lief einfach perfekt. Wer eine empathische, fachlich hervorragende und rundum engagierte Unterstützung sucht, ist hier in den allerbesten Händen. Danke von Herzen! ❤️'),
-    ('Vera K.', 'Anna helped us to find a cat.'),
+    ('Kseniya S.', 'Wir hatten so eine tolle Erfahrung mit Anna! Sie hat uns geholfen, den Raum für unsere Katzen neu zu denken und das Problem zu lösen, dass unsere Katze ihr Katzenklo gemieden hat – ihre Tipps haben super geklappt und es läuft wieder. Außerdem waren ihre tiermedizinischen Kenntnisse richtig hilfreich. Sie findet schnell einen Draht zu Tieren, ist fachlich top und liebt Tiere einfach von Herzen. Klare Empfehlung von uns!'),
 ]
 STARS = '<span class="pc-stars" aria-label="5 von 5 Sternen">★★★★★</span>'
 
@@ -277,7 +277,7 @@ def reviews():
     return f'''  <section class="pc-sec pc-revs">
     <div class="pc-w">
       <h2 class="pc-h2 pc-c">Was meine Kundinnen und Kunden sagen</h2>
-      <p class="pc-sub pc-c"><b class="pc-score">5,0</b> {STARS} · {len(REVIEWS)} Bewertungen auf Google</p>
+      <p class="pc-sub pc-c"><b class="pc-score">5,0</b> {STARS}</p>
       <div class="pc-revs__grid">
 {cards}
       </div>
