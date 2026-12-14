@@ -37,12 +37,66 @@ class ControllerExtensionPaymentCkYookassa extends Controller {
 		$this->load->model('extension/payment/ck_yookassa');
 		$order_id = isset($this->request->get['order_id']) ? (int)$this->request->get['order_id'] : 0;
 		$pid = $order_id ? $this->model_extension_payment_ck_yookassa->lastPayment($order_id) : '';
-		$pay = $pid ? $this->model_extension_payment_ck_yookassa->sync($pid) : null;
-		if ($pay && $pay['status'] == 'canceled') {
-			$this->response->redirect($this->url->link('checkout/failure', '', true));
-		} else {
-			// оплачен или ещё проводится: итог придёт HTTP-уведомлением
+		$pay = null;
+		// СБП и банки иногда подтверждают оплату через пару секунд после возврата
+		for ($i = 0; $pid && $i < 3; $i++) {
+			$pay = $this->model_extension_payment_ck_yookassa->sync($pid);
+			if (!$pay || $pay['status'] != 'pending') {
+				break;
+			}
+			sleep(2);
+		}
+		if ($pay && $pay['status'] == 'succeeded') {
 			$this->response->redirect($this->url->link('checkout/success', '', true));
+			return;
+		}
+		$this->session->data['ck_yk_repay'] = $order_id;
+		$this->unpaid($order_id, $pay && $pay['status'] == 'canceled');
+	}
+
+	// Страница «оплата не завершена» с кнопкой повторной оплаты
+	private function unpaid($order_id, $canceled) {
+		$this->document->setTitle('Оплата не завершена');
+		$data['breadcrumbs'] = array(
+			array('text' => 'Главная', 'href' => $this->url->link('common/home')),
+			array('text' => 'Оплата заказа', 'href' => $this->url->link('extension/payment/ck_yookassa/back', 'order_id=' . $order_id, true))
+		);
+		$data['heading_title'] = 'Оплата не завершена';
+		$repay = $this->url->link('extension/payment/ck_yookassa/repay', 'order_id=' . $order_id, true);
+		$data['text_message'] = '<p>Заказ №' . $order_id . ' сохранён, но ' . ($canceled ? 'оплата не прошла.' : 'оплату мы пока не получили.') . '</p>'
+			. '<p><a class="btn btn-primary" href="' . $repay . '">Оплатить заказ</a></p>'
+			. '<p>Если вы уже оплатили, ничего делать не нужно: как только платёж придёт, статус заказа обновится, а на почту придёт кассовый чек.</p>'
+			. '<p>Есть вопросы? <a href="' . $this->url->link('information/contact') . '">Напишите нам</a>.</p>';
+		$data['continue'] = $this->url->link('common/home');
+		$data['button_continue'] = 'На главную';
+		$data['column_left'] = $this->load->controller('common/column_left');
+		$data['column_right'] = $this->load->controller('common/column_right');
+		$data['content_top'] = $this->load->controller('common/content_top');
+		$data['content_bottom'] = $this->load->controller('common/content_bottom');
+		$data['footer'] = $this->load->controller('common/footer');
+		$data['header'] = $this->load->controller('common/header');
+		$this->response->setOutput($this->load->view('common/success', $data));
+	}
+
+	// Повторная оплата того же заказа (только из той же сессии)
+	public function repay() {
+		$order_id = isset($this->request->get['order_id']) ? (int)$this->request->get['order_id'] : 0;
+		if (!$order_id || empty($this->session->data['ck_yk_repay']) || (int)$this->session->data['ck_yk_repay'] != $order_id) {
+			$this->response->redirect($this->url->link('common/home'));
+			return;
+		}
+		$this->load->model('checkout/order');
+		$this->load->model('extension/payment/ck_yookassa');
+		$order = $this->model_checkout_order->getOrder($order_id);
+		if ($order && (int)$order['order_status_id'] == ((int)$this->config->get('payment_ck_yookassa_paid_status_id') ?: 2)) {
+			$this->response->redirect($this->url->link('checkout/success', '', true));
+			return;
+		}
+		$url = ($order && $order['payment_code'] == 'ck_yookassa' && $this->model_extension_payment_ck_yookassa->ready()) ? $this->model_extension_payment_ck_yookassa->create($order) : null;
+		if ($url) {
+			$this->response->redirect($url);
+		} else {
+			$this->unpaid($order_id, true);
 		}
 	}
 
