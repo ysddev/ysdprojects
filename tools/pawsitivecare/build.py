@@ -8,7 +8,7 @@ import json
 import os
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'clients', 'pawsitivecare')
-V = '9'
+V = '10'
 
 TEL, TEL_TXT = '+4917641470109', '+49 176 41470109'
 WA = 'https://wa.me/4917641470109'
@@ -102,8 +102,8 @@ def header(R, active):
                     f'      <a href="{R or "./"}"{" aria-current=\"page\"" if p == active else ""}>{t}</a>' for p, t in PAGES)
     mnav = '\n'.join(f'      <a class="pc-menu__l" href="{(R + p) if p else (R or "./")}"{" aria-current=\"page\"" if p == active else ""}>{t}</a>' for p, t in PAGES)
     here = (R + active) if active else (R or './')
-    lang = (f'<a href="{here}" aria-current="true" lang="de">DE</a>\n      <a href="#" lang="en" title="Englische Version folgt">EN</a>\n'
-            f'      <a href="#" lang="ru" title="Russische Version folgt">RU</a>')
+    lang = (f'<a href="{here}" aria-current="true" lang="de" hreflang="de">DE</a>\n      <a href="{R or "./"}en/{active}" lang="en" hreflang="en">EN</a>\n'
+            f'      <a href="{R or "./"}ru/{active}" lang="ru" hreflang="ru">RU</a>')
     i, n = IMG['logo']
     return f'''<header class="pc-h">
   <div class="pc-w pc-h__in">
@@ -408,10 +408,11 @@ def offer(title, desc, items, rows, featured=False, pack=None):
 {ticks}
             </ul>'''
     if pack:
-        ptitle, pitems = pack
+        ptitle, pitems = pack[0], pack[1]
+        plead = f'\n              <p class="pc-pack__lead">{pack[2]}</p>' if len(pack) > 2 else ''
         pt = '\n'.join(f'                <li>{t}</li>' for t in pitems)
         inner = f'''            <div class="pc-pack">
-              <b>{ptitle}</b>
+              <b>{ptitle}</b>{plead}
               <ul class="pc-ticks">
 {pt}
               </ul>
@@ -445,13 +446,15 @@ def species(kind):
     who = 'deinem Hund' if dog else 'deiner Katze'
     basic_items = ['Haltung und Zusammenleben', 'Ernährung und Fütterung', 'Pflege und Beschäftigung', 'Körpersprache verstehen',
                    'Eingewöhnung und Anpassung', 'Weitere allgemeine Fragen']
-    pack = ('Einsteigerpaket', ['Erstberatung (ca. 4&nbsp;Stunden) inklusive ausführlicher Anamnese – vor Ort oder online', 'Verhaltensanalyse',
-                                'Erstellung eines Therapieplans', 'Begleitung durch 3 Feedback-Gespräche (innerhalb von 6&nbsp;Wochen nach der Beratung)'])
+    # 14.12 Анна прислала колонку: «Erstberatung (ca. 4 Stunden) inklusive» + список, «Feedback-Termine»; цены — как на сайте
+    pack = ('Einsteigerpaket', ['ausführlicher Anamnese', 'Termin vor Ort oder online', 'Verhaltensanalyse',
+                                'Erstellung eines Therapieplans', 'Begleitung durch 3 Feedback-Termine (innerhalb von 6&nbsp;Wochen nach der Beratung)'],
+            'Erstberatung (ca. 4&nbsp;Stunden) inklusive')
     o1 = offer('Haltungsberatung', f'Allgemeine Beratung rund um Haltung, Ernährung und Alltag mit {who}.', basic_items,
                [('Beratung online', '60–90&nbsp;Minuten', '90&nbsp;€')])
     o2 = offer('Verhaltensberatung bei Verhaltensauffälligkeiten',
                'Individuelle Unterstützung, um die Ursachen des Verhaltens zu verstehen und nachhaltige Veränderungen zu erreichen.', [],
-               [('Einsteigerpaket', 'Erstberatung inkl. 3 Feedback-Gespräche', ('200' if dog else '150') + '&nbsp;€'), ('Weiteres Feedback-Gespräch', 'ca. 15–30&nbsp;Minuten', '35&nbsp;€')],
+               [('Einsteigerpaket', 'Erstberatung inkl. 3 Feedback-Gespräche', ('200' if dog else '150') + '&nbsp;€'), ('Weiterer Feedback-Termin', 'ca. 15–30&nbsp;Minuten online', '35&nbsp;€')],
                featured=True, pack=pack)
     if dog:
         o3 = offer('Hundetraining', 'Strukturierte Trainingsprogramme für einen entspannten Alltag.',
@@ -601,8 +604,55 @@ def write(rel, html):
     print('ok', rel, len(html))
 
 
+# ---------- EN / RU (14.12: «переводы — на те языки, что есть на сайте»: DE, EN, RU) ----------
+import html as _html
+import re as _re
+
+I18N = json.load(open(os.path.join(os.path.dirname(__file__), 'i18n.json'), encoding='utf-8'))
+_ATTR = _re.compile(r'(\s(?:alt|title|aria-label|placeholder|content)=")([^"]*)(")')
+
+
+def _tr(text, L):
+    key = _html.unescape(text).replace('\xa0', ' ').strip()
+    t = I18N.get(key, {}).get(L)
+    if not t:
+        return None
+    lead = text[:len(text) - len(text.lstrip())]
+    trail = text[len(text.rstrip()):]
+    return lead + _html.escape(t, quote=False).replace(' €', '&nbsp;€') + trail
+
+
+def translate(html, L, rel):
+    out = []
+    for part in _re.split(r'(<[^>]+>)', html):
+        if part.startswith('<'):
+            part = _ATTR.sub(lambda m: m.group(1) + (_html.escape(I18N.get(_html.unescape(m.group(2)).replace('\xa0', ' ').strip(), {}).get(L, ''), quote=True)
+                                                     or m.group(2)) + m.group(3), part)
+        elif part.strip():
+            part = _tr(part, L) or part
+        out.append(part)
+    html = ''.join(out)
+    html = html.replace('<html lang="de">', f'<html lang="{L}">')
+    depth = rel.count('/')  # index.html → 0, hunde/index.html → 1
+    up = '../' * (depth + 1)
+    html = _re.sub(r'(href|src)="((?:\.\./)*)(pc\.(?:css|js)\?v=)', lambda m: f'{m.group(1)}="{m.group(2)}../{m.group(3)}', html)
+    here = rel.replace('index.html', '')
+    def langs(m):
+        de = up + here or './'
+        same = ('../' * depth or './') + here if here else ('../' * depth or './')
+        other = 'ru' if L == 'en' else 'en'
+        oth = up + other + '/' + here
+        links = {'de': (de, ''), L: (same, ' aria-current="true"'), other: (oth, '')}
+        a = '\n      '.join(f'<a href="{links[k][0]}"{links[k][1]} lang="{k}" hreflang="{k}">{k.upper()}</a>' for k in ('de', 'en', 'ru'))
+        return m.group(1) + '\n      ' + a + '\n    ' + m.group(3)
+    html = _re.sub(r'(<div class="pc-lang[^"]*" aria-label="[^"]*">)(.*?)(</div>)', langs, html, flags=_re.S)
+    return html
+
+
 if __name__ == '__main__':
-    write('index.html', home())
-    write('hunde/index.html', species('hund'))
-    write('katzen/index.html', species('katze'))
-    write('ueber-mich/index.html', about())
+    pages = {'index.html': home(), 'hunde/index.html': species('hund'), 'katzen/index.html': species('katze'),
+             'ueber-mich/index.html': about()}
+    for rel, doc in pages.items():
+        write(rel, doc)
+        for L in ('en', 'ru'):
+            write(f'{L}/{rel}', translate(doc, L, rel))

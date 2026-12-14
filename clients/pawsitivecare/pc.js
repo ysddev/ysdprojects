@@ -10,7 +10,8 @@
   function setMenu(open) {
     if (!b || !m) return;
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
-    b.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    var L = { de: ['Menü schließen', 'Menü öffnen'], en: ['Close menu', 'Open menu'], ru: ['Закрыть меню', 'Открыть меню'] }[document.documentElement.lang] || ['Menü schließen', 'Menü öffnen'];
+    b.setAttribute('aria-label', open ? L[0] : L[1]);
     m.hidden = !open;
     document.documentElement.classList.toggle('pc-lock', open);
   }
