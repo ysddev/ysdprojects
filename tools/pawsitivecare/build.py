@@ -8,7 +8,7 @@ import json
 import os
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'clients', 'pawsitivecare')
-V = '11'
+V = '12'
 
 TEL, TEL_TXT = '+4917641470109', '+49 176 41470109'
 WA = 'https://wa.me/4917641470109'
@@ -633,6 +633,9 @@ def translate(html, L, rel):
         out.append(part)
     html = ''.join(out)
     html = html.replace('<html lang="de">', f'<html lang="{L}">')
+    # 14.12 Анна: надпись-картинка «Du musst damit nicht alleine bleiben» — на EN/RU своим текстом тем же рукописным стилем
+    note = {'en': "You don't have to deal with it alone.", 'ru': 'Тебе не нужно справляться со всем одному.'}[L]
+    html = _re.sub(r'<img class="pc-probs__note"[^>]*>', f'<p class="pc-probs__note pc-probs__note--txt">{_html.escape(note, quote=False)}</p>', html)
     depth = rel.count('/')  # index.html → 0, hunde/index.html → 1
     up = '../' * (depth + 1)
     html = _re.sub(r'(href|src)="((?:\.\./)*)(pc\.(?:css|js)\?v=)', lambda m: f'{m.group(1)}="{m.group(2)}../{m.group(3)}', html)
