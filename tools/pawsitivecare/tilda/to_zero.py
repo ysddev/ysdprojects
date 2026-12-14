@@ -51,6 +51,10 @@ def build(page_key, part):
             else:
                 p['left' + sfx], p['width' + sfx] = str(it['x']), str(max(it['w'], 4))
             p['top' + sfx], p['height' + sfx] = str(it['y']), str(max(it['h'], 2))
+            # логотип 3:1 вписан в рамку (object-fit: contain): Тильда обрезает картинку по рамке — ставим высоту по пропорции
+            if it.get('t') == 'image' and 'Logo_Header' in (it.get('src') or '') and it['w'] / max(it['h'], 1) < 3:
+                h = round(it['w'] / 3)
+                p['top' + sfx], p['height' + sfx] = str(it['y'] + (it['h'] - h) // 2), str(h)
             f = it.get('f')
             if f:
                 p['fontsize' + sfx] = str(round(f['size']))
