@@ -35,7 +35,11 @@ class ControllerExtensionPaymentCkYookassa extends Controller {
 	// Покупатель вернулся со страницы оплаты
 	public function back() {
 		$this->load->model('extension/payment/ck_yookassa');
-		$order_id = isset($this->request->get['order_id']) ? (int)$this->request->get['order_id'] : 0;
+		$g = $this->request->get;
+		$order_id = isset($g['order_id']) ? (int)$g['order_id'] : (isset($g['amp;order_id']) ? (int)$g['amp;order_id'] : 0);
+		if (!$order_id && !empty($this->session->data['order_id'])) {
+			$order_id = (int)$this->session->data['order_id'];
+		}
 		$pid = $order_id ? $this->model_extension_payment_ck_yookassa->lastPayment($order_id) : '';
 		$pay = null;
 		// СБП и банки иногда подтверждают оплату через пару секунд после возврата

@@ -163,7 +163,7 @@ class ModelExtensionPaymentCkYookassa extends Model {
 		$body = array(
 			'amount'       => array('value' => $this->money($sum), 'currency' => 'RUB'),
 			'capture'      => true,
-			'confirmation' => array('type' => 'redirect', 'return_url' => $this->url->link('extension/payment/ck_yookassa/back', 'order_id=' . $id, true)),
+			'confirmation' => array('type' => 'redirect', 'return_url' => str_replace('&amp;', '&', $this->url->link('extension/payment/ck_yookassa/back', 'order_id=' . $id, true))),
 			'description'  => 'Заказ №' . $id . ' в магазине ЧАЙКИНО',
 			'metadata'     => array('order_id' => (string)$id)
 		);
