@@ -27,4 +27,27 @@ foreach (['config_mail_alert' => ['["order"]', 1], 'config_mail_alert_email' => 
 	$d->query("DELETE FROM {$p}setting WHERE store_id=0 AND `key`='$k'");
 	$d->query("INSERT INTO {$p}setting SET store_id=0, `code`='config', `key`='$k', `value`='" . $d->real_escape_string($v[0]) . "', serialized=" . $v[1]);
 }
+// ЮKassa: модуль оплаты. Ключ вносит человек в админке; настройки не перезаписываем.
+$d->query("CREATE TABLE IF NOT EXISTS `{$p}ck_yookassa` (`payment_id` VARCHAR(64) NOT NULL, `order_id` INT(11) NOT NULL, `status` VARCHAR(32) NOT NULL DEFAULT '', `amount` DECIMAL(15,2) NOT NULL DEFAULT '0.00', `date_added` DATETIME NOT NULL, PRIMARY KEY (`payment_id`), KEY `order_id` (`order_id`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+$d->query("DELETE FROM {$p}extension WHERE type='payment' AND code='ck_yookassa'");
+$d->query("INSERT INTO {$p}extension SET type='payment', code='ck_yookassa'");
+foreach (['status' => 1, 'shop_id' => '1563023', 'secret_key' => '', 'receipt' => 0, 'tax_system' => '', 'vat_code' => 1,
+	'pending_status_id' => 1, 'paid_status_id' => 2, 'canceled_status_id' => 0, 'geo_zone_id' => 0, 'sort_order' => 1] as $k => $v) {
+	$key = 'payment_ck_yookassa_' . $k;
+	if (!$d->query("SELECT 1 FROM {$p}setting WHERE store_id=0 AND `key`='$key'")->num_rows) {
+		$d->query("INSERT INTO {$p}setting SET store_id=0, `code`='payment_ck_yookassa', `key`='$key', `value`='" . $d->real_escape_string((string)$v) . "', serialized=0");
+	}
+}
+// Robokassa больше не нужна
+$d->query("UPDATE {$p}setting SET `value`='0' WHERE store_id=0 AND `key`='payment_ck_robokassa_status'");
+$r = $d->query("SELECT user_group_id, permission FROM {$p}user_group");
+while ($g = $r->fetch_assoc()) {
+	$perm = json_decode($g['permission'], true) ?: [];
+	if (!in_array('extension/payment/ck_robokassa', isset($perm['modify']) ? $perm['modify'] : [])) continue; // группы, которым уже можно настраивать оплату
+	foreach (['access', 'modify'] as $t) {
+		$perm[$t] = isset($perm[$t]) ? $perm[$t] : [];
+		if (!in_array('extension/payment/ck_yookassa', $perm[$t])) $perm[$t][] = 'extension/payment/ck_yookassa';
+	}
+	$d->query("UPDATE {$p}user_group SET permission='" . $d->real_escape_string(json_encode($perm)) . "' WHERE user_group_id=" . (int)$g['user_group_id']);
+}
 echo "POST_INSTALL_OK\n";

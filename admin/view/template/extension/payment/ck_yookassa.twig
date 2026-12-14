@@ -1,0 +1,95 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header"><div class="container-fluid">
+    <div class="pull-right">
+      <button type="submit" form="form-payment" title="Сохранить" class="btn btn-primary"><i class="fa fa-save"></i></button>
+      <a href="{{ cancel }}" title="Отмена" class="btn btn-default"><i class="fa fa-reply"></i></a>
+    </div>
+    <h1>{{ heading_title }}</h1>
+    <ul class="breadcrumb">{% for b in breadcrumbs %}<li><a href="{{ b.href }}">{{ b.text }}</a></li>{% endfor %}</ul>
+  </div></div>
+  <div class="container-fluid">
+    {% if error_warning %}<div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}</div>{% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading"><h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_edit }}</h3></div>
+      <div class="panel-body">
+        <div class="alert alert-info">
+          <p><b>Что указать в личном кабинете ЮKassa</b> (Интеграция → HTTP-уведомления), события <b>payment.succeeded</b> и <b>payment.canceled</b>:</p>
+          <p><code>{{ url_callback }}</code></p>
+          <p>Секретный ключ: Интеграция → Ключи API → «Выпустить секретный ключ». Пока ключ не указан, способ оплаты на сайте не показывается.</p>
+        </div>
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-payment" class="form-horizontal">
+          <div class="form-group">
+            <label class="col-sm-3 control-label" for="i-shop">shopId</label>
+            <div class="col-sm-9"><input type="text" name="payment_ck_yookassa_shop_id" value="{{ payment_ck_yookassa_shop_id }}" id="i-shop" class="form-control" autocomplete="off" /></div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-3 control-label" for="i-key">Секретный ключ</label>
+            <div class="col-sm-9"><input type="password" name="payment_ck_yookassa_secret_key" value="{{ payment_ck_yookassa_secret_key }}" id="i-key" class="form-control" autocomplete="new-password" placeholder="live_… или test_…" /></div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-3 control-label" for="i-rc">Передавать чек (54-ФЗ)</label>
+            <div class="col-sm-9"><select name="payment_ck_yookassa_receipt" id="i-rc" class="form-control">
+              <option value="1"{% if payment_ck_yookassa_receipt %} selected{% endif %}>Да: в ЮKassa подключены чеки, чек уйдёт покупателю и в налоговую</option>
+              <option value="0"{% if not payment_ck_yookassa_receipt %} selected{% endif %}>Нет: чеки в ЮKassa не подключены</option>
+            </select></div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-3 control-label" for="i-sno">Система налогообложения</label>
+            <div class="col-sm-9"><select name="payment_ck_yookassa_tax_system" id="i-sno" class="form-control">
+              {% for v, t in {'': 'Как в личном кабинете ЮKassa', '1': 'ОСН', '2': 'УСН доходы', '3': 'УСН доходы минус расходы', '5': 'ЕСХН', '6': 'Патент'} %}
+              <option value="{{ v }}"{% if payment_ck_yookassa_tax_system == v %} selected{% endif %}>{{ t }}</option>
+              {% endfor %}
+            </select></div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-3 control-label" for="i-vat">НДС в чеке</label>
+            <div class="col-sm-9"><select name="payment_ck_yookassa_vat_code" id="i-vat" class="form-control">
+              {% for v, t in {'1': 'Без НДС', '2': 'НДС 0%', '3': 'НДС 10%', '4': 'НДС 20%', '7': 'НДС 5%', '8': 'НДС 7%', '11': 'НДС 22%'} %}
+              <option value="{{ v }}"{% if payment_ck_yookassa_vat_code == v %} selected{% endif %}>{{ t }}</option>
+              {% endfor %}
+            </select></div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-3 control-label">Статус до оплаты</label>
+            <div class="col-sm-9"><select name="payment_ck_yookassa_pending_status_id" class="form-control">
+              {% for s in order_statuses %}<option value="{{ s.order_status_id }}"{% if s.order_status_id == payment_ck_yookassa_pending_status_id %} selected{% endif %}>{{ s.name }}</option>{% endfor %}
+            </select></div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-3 control-label">Статус после оплаты</label>
+            <div class="col-sm-9"><select name="payment_ck_yookassa_paid_status_id" class="form-control">
+              {% for s in order_statuses %}<option value="{{ s.order_status_id }}"{% if s.order_status_id == payment_ck_yookassa_paid_status_id %} selected{% endif %}>{{ s.name }}</option>{% endfor %}
+            </select></div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-3 control-label">Статус, если оплата не прошла</label>
+            <div class="col-sm-9"><select name="payment_ck_yookassa_canceled_status_id" class="form-control">
+              <option value="0">Не менять</option>
+              {% for s in order_statuses %}<option value="{{ s.order_status_id }}"{% if s.order_status_id == payment_ck_yookassa_canceled_status_id %} selected{% endif %}>{{ s.name }}</option>{% endfor %}
+            </select></div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-3 control-label">Географическая зона</label>
+            <div class="col-sm-9"><select name="payment_ck_yookassa_geo_zone_id" class="form-control">
+              <option value="0">Все зоны</option>
+              {% for g in geo_zones %}<option value="{{ g.geo_zone_id }}"{% if g.geo_zone_id == payment_ck_yookassa_geo_zone_id %} selected{% endif %}>{{ g.name }}</option>{% endfor %}
+            </select></div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-3 control-label" for="i-st">Статус способа оплаты</label>
+            <div class="col-sm-9"><select name="payment_ck_yookassa_status" id="i-st" class="form-control">
+              <option value="1"{% if payment_ck_yookassa_status %} selected{% endif %}>Включён</option>
+              <option value="0"{% if not payment_ck_yookassa_status %} selected{% endif %}>Выключен</option>
+            </select></div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-3 control-label" for="i-so">Порядок сортировки</label>
+            <div class="col-sm-9"><input type="text" name="payment_ck_yookassa_sort_order" value="{{ payment_ck_yookassa_sort_order }}" id="i-so" class="form-control" /></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}

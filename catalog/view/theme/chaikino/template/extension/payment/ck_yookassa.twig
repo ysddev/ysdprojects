@@ -1,0 +1,20 @@
+<div class="ck-pay">
+  <p class="ck-muted">{{ text_redirect }}</p>
+  <div class="buttons"><div class="pull-right">
+    <button type="button" id="button-confirm" class="btn btn-primary" data-loading-text="Переходим к оплате…">{{ button_confirm }}</button>
+  </div></div>
+</div>
+<script>
+$('#button-confirm').on('click', function () {
+  var $b = $(this);
+  $.ajax({
+    url: 'index.php?route=extension/payment/ck_yookassa/confirm', type: 'post', dataType: 'json', cache: false,
+    beforeSend: function () { $b.button('loading'); },
+    success: function (json) {
+      if (json.error || !json.redirect) { $b.button('reset'); $('.ck-pay .alert').remove(); $('.ck-pay').prepend($('<div class="alert alert-danger"></div>').text(json.error || 'Ошибка оплаты')); return; }
+      location.href = json.redirect;
+    },
+    error: function () { $b.button('reset'); }
+  });
+});
+</script>
