@@ -33,6 +33,10 @@ def build(page_key, part):
             k = it['k']
             if k not in by: by[k] = {}; order.append(k)
             by[k][w] = dict(it, y=it['y'] - top)
+    # подложки (under) ставим прямо перед ближайшей следующей картинкой
+    for k in [k for k in order if any(v.get('under') for v in by[k].values())]:
+        i = order.index(k); nxt = next((j for j in range(i + 1, len(order)) if any(v['t'] == 'image' for v in by[order[j]].values())), None)
+        if nxt is not None: order.insert(nxt - 1, order.pop(i))
     data = []
     z = 0
     ts = int(time.time() * 1000)
@@ -68,6 +72,7 @@ def build(page_key, part):
                     p['hidden' + sfx] = 'y'
             eid = str(ts) + str(len(data)).zfill(4)
             p['id'] = eid
+            if p.get('name'): p['layer'] = p['name'][:40]
             data.append({'id': eid, 'index': len(data) + 1, 'type': 'element', 'isSelected': False, 'props': p})
             return p
         t = b['t']
@@ -90,7 +95,7 @@ def build(page_key, part):
             if b.get('bw'): ex.update({'borderwidth': str(round(b['bw'])), 'bordercolor': hexc(b['border']), 'borderstyle': 'solid'})
             elem('shape', ex)
         elif t == 'image':
-            elem('image', {'img': b['src'], 'imagefit': 'cover', 'imageposition': 'center center', 'borderradius': b['radius'], 'alt': b.get('alt', ''), 'name': b.get('alt', '')[:40] or 'Фото'})
+            elem('image', {'img': b['src'], 'imagefit': 'contain' if ('logo' in b['src'].lower() or 'logo' in b.get('alt', '').lower() or b['src'].lower().endswith(('.png', '.svg')) and not b.get('radius', '').startswith(('1', '2', '3'))) else 'cover', 'imageposition': 'center center', 'borderradius': b['radius'], 'alt': b.get('alt', ''), 'name': b.get('alt', '')[:40] or 'Фото'})
         elif t == 'tick':
             elem('shape', {'bgcolor': hexc(b['bg'], '#4f8f8b'), 'borderradius': '20px 20px 20px 20px', 'name': 'Галочка'})
             z += 1
@@ -98,6 +103,7 @@ def build(page_key, part):
             for sfx in [''] + [f'-res-{w}' for w in RES[1:]]:
                 if 'fontsize' + sfx in p or ('top' + sfx in p):
                     p['fontsize' + sfx] = '13'; p['lineheight' + sfx] = '1.55'
+    for i, e in enumerate(data): e['index'] = len(data) - i  # Тильда кладёт в DOM по убыванию index: верхние слои — меньший index
     return {'res': 1200, 'data': data, 'timestamp': int(time.time() * 1000)}, heights
 if __name__ == '__main__':
     out = {}
