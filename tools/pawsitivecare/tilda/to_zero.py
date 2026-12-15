@@ -24,11 +24,13 @@ def build(page_key, part):
     heights = {}
     for w in RES:
         s = snap[page_key][str(w)]
-        top = 0 if part == 'A' else s['foot']
-        bottom = s['cut'] if part == 'A' else s['total']
+        # 15.12: A делим по секции «Leistungen» (A — до неё, A2 — от неё до формы): у блока A2 своя ссылка #rec…,
+        # иначе кнопки «Leistungen und Preise» некуда вести — внутри Zero-блока якорей нет
+        lei = s.get('lei') if s.get('lei') and s['lei'] < s['cut'] else None
+        top, bottom = {'A': (0, lei or s['cut']), 'A2': (lei or s['cut'], s['cut']), 'B': (s['foot'], s['total'])}[part]
         heights[w] = bottom - top
         for it in s['items']:
-            if part == 'A' and it['y'] >= s['cut']: continue
+            if part in ('A', 'A2') and not (top <= it['y'] < bottom): continue
             if part == 'B' and it['y'] < s['foot']: continue
             k = it['k']
             if k not in by: by[k] = {}; order.append(k)
@@ -114,5 +116,7 @@ if __name__ == '__main__':
     for pk in snap:
         A, ha = build(pk, 'A'); B, hb = build(pk, 'B')
         out[pk] = {'A': A, 'hA': ha, 'B': B, 'hB': hb}
+        if snap[pk]['1200'].get('lei'):
+            A2, ha2 = build(pk, 'A2'); out[pk].update({'A2': A2, 'hA2': ha2})
         print(pk, len(A['data']), len(B['data']), ha, hb)
     json.dump(out, open(os.path.join(HERE, 'zero.json'), 'w'), ensure_ascii=False)

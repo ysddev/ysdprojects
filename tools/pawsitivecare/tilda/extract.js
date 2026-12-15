@@ -88,6 +88,6 @@
     it.w += 10; if (c) it.x -= 5; if (rt) it.x -= 10; } });
   const fc = document.querySelector('.pc-formcard'), ft = document.querySelector('footer');
   return { W, grid, gx, items: out, cut: fc ? Math.round(fc.getBoundingClientRect().top + scrollY) : null,
-    foot: ft ? Math.round(ft.getBoundingClientRect().top + scrollY) : null, total: document.documentElement.scrollHeight,
+    foot: ft ? Math.round(ft.getBoundingClientRect().top + scrollY) : null, lei: (document.getElementById('leistungen') ? Math.round(document.getElementById('leistungen').getBoundingClientRect().top + scrollY) : null), total: document.documentElement.scrollHeight,
     page: getComputedStyle(document.body).backgroundColor };
 }
