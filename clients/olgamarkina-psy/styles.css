@@ -572,3 +572,11 @@ a.fact u{text-decoration-color:var(--rose);text-underline-offset:3px}
 a.fact span{color:var(--muted)}
 a.fact:hover span{color:var(--rose-deep)}
 @media (max-width:640px){.lesson .cover{height:120px}.lesson .cover b{font-size:25px}}
+
+/* 15.12: квадраты фактов на телефоне — одинаковая ширина текста; список запросов спокойнее */
+@media (max-width:920px){
+  .facts .fact:nth-child(odd){padding:22px 16px 22px 0}
+  .facts .fact:nth-child(even){padding:22px 0 22px 16px}
+}
+.reqlist li b{font-weight:500;color:#5A4F51}
+.reqlist li{color:#6E6264}
