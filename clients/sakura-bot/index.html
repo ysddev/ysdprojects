@@ -62,7 +62,7 @@ p{margin:0}
 .memo i{font-style:normal;font-size:20px;line-height:1.3}
 .memo b{color:var(--ink)}
 /* телефон */
-.stage{position:relative;display:grid;place-items:center;padding:6px 0}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:6px 0}
 .stage::before{content:"";position:absolute;inset:4% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(184,57,111,.22),transparent 72%);filter:blur(24px)}
 .phone{position:relative;z-index:1;width:min(380px,100%);aspect-ratio:9/18.6;border-radius:52px;background:#0d0d0f;padding:12px;box-shadow:0 50px 100px -40px rgba(42,20,48,.55),inset 0 0 0 2px #2a2a2e}
 .phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:14px;background:#0d0d0f;z-index:5}
@@ -70,10 +70,10 @@ p{margin:0}
 .tgh{display:flex;align-items:center;gap:10px;padding:54px 14px 10px;background:var(--tghead);color:var(--tghi)}
 .tgh .back{font-size:24px;opacity:.7;line-height:1}
 .tgh .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,#ff9cc2,#b8396f);display:grid;place-items:center;font-size:19px;flex:none}
-.tgh .nm{min-width:0;padding-right:78px}
+.tgh .nm{flex:1;min-width:0}
 .tgh b{display:block;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tgh small{font-size:12px;opacity:.6}
-.restart{position:absolute;right:14px;top:60px;z-index:6;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.restart{flex:none;margin-left:4px;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 .chat{flex:1;overflow-y:auto;padding:12px 10px 8px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth;background:radial-gradient(120% 60% at 100% 0,rgba(184,57,111,.16),transparent 60%),radial-gradient(90% 50% at 0 100%,rgba(123,47,94,.22),transparent 60%),var(--tgbg);overscroll-behavior:contain}
 .chat::-webkit-scrollbar{display:none}
 .chat>*{flex-shrink:0}
@@ -187,7 +187,9 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:1000px){.feats{grid-template-columns:1fr 1fr}.need{grid-template-columns:1fr 1fr}}
 @media (max-width:960px){.hero .g,.adm{grid-template-columns:1fr}.toast{left:12px;right:12px;top:12px;bottom:auto;width:auto;transform:translateY(-160%)}.toast.on{transform:none}.rows{min-height:120px}}
+@media (max-width:900px){.tier.w3{grid-auto-flow:row;max-width:420px}}
 @media (max-width:720px){.tier{grid-auto-flow:row}.tier.w1,.tier.w2,.tier.w3{max-width:none}.arr{font-size:18px}}
+@media (max-width:420px){.restart span{display:none}.restart{width:32px;height:32px;padding:0;display:grid;place-items:center;font-size:15px}}
 @media (max-width:560px){.feats,.need{grid-template-columns:1fr}.cta{flex-direction:column}.cta .btn{width:100%}.kpi b{font-size:19px}.kpi div{padding:12px 14px}.tag{display:none}}
 </style>
 </head>
@@ -203,8 +205,7 @@ p{margin:0}
   <div class="memo"><i>✍️</i><p><b>Это прототип.</b> Оплата ненастоящая, деньги не списываются. Тексты, цены и фото — примеры: поставим ваши.</p></div>
  </div>
  <div id="demo" class="stage"><div class="phone"><div class="scr">
-  <div class="tgh"><span class="back">‹</span><div class="av">🌸</div><div class="nm"><b>Сакура · Таро и Руны</b><small>бот</small></div></div>
-  <button class="restart" id="restart" type="button">↻ Заново</button>
+  <div class="tgh"><span class="back">‹</span><div class="av">🌸</div><div class="nm"><b>Сакура · Таро и Руны</b><small>бот</small></div><button class="restart" id="restart" type="button" aria-label="Начать заново">↻<span> Заново</span></button></div>
   <div class="chat" id="chat" aria-live="polite"></div>
   <div class="inp"><input id="inp" placeholder="Выберите кнопку выше" disabled aria-label="Сообщение боту"><button id="send" type="button" aria-label="Отправить"><svg viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5l.02 6.6L15 12 3.02 13.9z"/></svg></button></div>
  </div></div></div>
