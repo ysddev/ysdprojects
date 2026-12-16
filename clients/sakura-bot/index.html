@@ -326,7 +326,7 @@ var N={
  paid:{say:[{html:"<div class='tk'><h4>Оплата прошла ✅</h4><div class='r'><span>Услуга</span><span>{item}</span></div><div class='r sum'><span>Оплачено</span><span>{price}</span></div></div>"},'{after}'],
   admin:{i:'{ai}',t:'{at}',s:'{as}',st:'Оплачено',pay:1},kb:[[['{nxl}','{nx}']],MENU]}
 };
-var IMG={welcome:'Карты Таро и свеча',konsult:'Расклад Таро',prognoz:'Карта Колесо Фортуны',sakura:'Цветущая сакура',group:'Женщины обнимаются',personal:'Свеча и цветы',woman:'Женщины на закате',taro:'Колода Таро',runes:'Руны',indiv:'Карты Таро и кристаллы',dom:'Свеча и лепестки роз'};
+var IMG={welcome:'Расклад Таро',konsult:'Карты Таро и свеча',prognoz:'Карта Колесо Фортуны',sakura:'Цветущая сакура',group:'Женщины обнимаются',personal:'Свеча и цветы',woman:'Женщины на закате',taro:'Колода Таро',runes:'Руны',indiv:'Карты Таро и кристаллы',dom:'Свеча и лепестки роз'};
 var chat=document.getElementById('chat'),inp=document.getElementById('inp'),send=document.getElementById('send');
 var V={},waiting=null,busy=false;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -334,7 +334,7 @@ function money(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'
 function fill(s){s=String(s);for(var i=0;i<3;i++){var t=s.replace(/\{(\w+)\}/g,function(m,k){return V[k]!=null?V[k]:m});if(t===s)break;s=t}return s.replace(/\{\w+\}/g,'')}
 function fmt(s){return esc(fill(s)).replace(/\*([^*]+)\*/g,'<b>$1</b>')}
 function tm(){var d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
-function im(n){return'<img src="img/'+n+'-600.webp?v=1" srcset="img/'+n+'-600.webp?v=1 600w, img/'+n+'-1000.webp?v=1 1000w" sizes="320px" width="600" height="450" alt="'+esc(IMG[n]||'')+'">'}
+function im(n){return'<img src="img/'+n+'-600.webp?v=2" srcset="img/'+n+'-600.webp?v=2 600w, img/'+n+'-1000.webp?v=2 1000w" sizes="320px" width="600" height="450" alt="'+esc(IMG[n]||'')+'">'}
 function scroll(){chat.scrollTop=chat.scrollHeight}
 function add(html,cls){var d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;chat.appendChild(d);scroll();d.querySelectorAll('img').forEach(function(i){i.addEventListener('load',scroll)});return d}
 function bot(m){if(typeof m==='string')m={t:m};
