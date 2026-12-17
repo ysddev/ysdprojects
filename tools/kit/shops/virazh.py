@@ -171,6 +171,6 @@ def cfg():
         "footBig": "Катайтесь больше",
         "contacts": {"addr": "Москва, ул. Усачёва, 11", "hours": "Ежедневно 10:00–21:00"},
         "order": ["catalog", "widget", "usp", "faq"], "gridTitle": "Велосипеды и экипировка", "gridKick": "Каталог",
-        "css": ".v-mega .layout{grid-template-columns:minmax(0,1fr)}.v-mega .side{display:none}.v-mega .grid{--pc:4}.hero h1{font-size:clamp(48px,6.6vw,104px);line-height:.9}"
+        "css": ".v-mega .layout{grid-template-columns:minmax(0,1fr)}.v-mega .side{display:none}@media (min-width:1101px){.v-mega .grid{--pc:4}}.hero h1{font-size:clamp(48px,6.6vw,104px);line-height:.9}"
                ".v-mega .hero h1 em{color:var(--ac)}.add{background:var(--ink);color:var(--bg)}.logo{font-family:var(--fh);font-style:italic;font-size:26px}.strip b{color:#ff9a8c}",
     }

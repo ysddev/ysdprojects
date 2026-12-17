@@ -168,7 +168,7 @@ def cfg():
         "footBig": "Техника, которой приятно пользоваться",
         "contacts": {"addr": "Москва, Земляной Вал, 33", "hours": "Ежедневно 10:00–22:00"},
         "order": ["catalog", "widget", "usp", "faq"], "gridTitle": "Хиты недели", "gridKick": "Каталог",
-        "css": ".v-mega .layout{grid-template-columns:minmax(0,1fr)}.v-mega .side{display:none}.v-mega .grid{--pc:4}.card{box-shadow:inset 0 0 0 1px var(--line)}"
+        "css": ".v-mega .layout{grid-template-columns:minmax(0,1fr)}.v-mega .side{display:none}@media (min-width:1101px){.v-mega .grid{--pc:4}}.card{box-shadow:inset 0 0 0 1px var(--line)}"
                ".add{background:#f2f3f5;color:#0b0c0f}.hero h1 em{background:linear-gradient(90deg,#8aa2ff,#5b7cff 60%,#b28bff);-webkit-background-clip:text;background-clip:text;color:transparent}"
                ".top{background:color-mix(in srgb,var(--bg) 70%,transparent)}.v-mega .hero .tile{background:#16181d}.v-mega .hero .tile.dark{background:#1e2230;color:#f2f3f5}"
                ".sel{background-color:var(--card);color:var(--ink)}dialog{color:var(--ink)}.ph{background:#16181d}",
