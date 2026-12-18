@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ysdprojects.space/clients/elvis-c/">
-<meta property="og:title" content="ЭЛВИС-ПЛЮС — светлый вариант главной страницы">
+<meta property="og:title" content="ЭЛВИС-ПЛЮС — светлый вариант главной страницы в фирменных цветах">
 <meta property="og:description" content="Оборудование ЗАСТАВА, технология БДМ и расчёт стоимости решения. Интерактивный макет для согласования.">
 <meta property="og:image" content="https://ysdprojects.space/clients/elvis-c/img/zastava-device.png">
 <title>ЭЛВИС-ПЛЮС — технологии безопасности для вашего бизнеса</title>
@@ -14,8 +14,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&amp;display=swap">
 <style>
 :root {
-  --navy:#0f1d2e; --ink:#10233a; --brand:#00b3b3; --teal:#007577;
-  --muted:#485c70; --line:#d7e1e6; --ice:#f2f7f9; --radius:16px;
+  --navy:#1e262c; --ink:#1b2228; --brand:#d69c33; --teal:#8a5f10;
+  --gold:linear-gradient(180deg,#f3d272,#d9a13a 62%,#cf9128); --gold-hi:linear-gradient(180deg,#f8df86,#e4b450 62%,#d69c33);
+  --muted:#555f68; --line:#e3e0d9; --ice:#f5f4f1; --radius:16px;
   --space:clamp(64px,7.2vw,112px);
 }
 * {box-sizing:border-box}
@@ -33,9 +34,9 @@ a {color:inherit;text-decoration:none}
 button,fieldset {border:0;background:none;padding:0}
 button {line-height:1.25}
 img,svg {display:block;max-width:100%}
-:focus-visible {outline:3px solid #087ec5;outline-offset:4px}
-.dark :focus-visible {outline-color:#60e8ef}
-.sub a:focus-visible {outline-color:#087ec5;outline-offset:0}
+:focus-visible {outline:3px solid #8a5f10;outline-offset:4px}
+.dark :focus-visible {outline-color:#f1ce6a}
+.sub a:focus-visible {outline-color:#8a5f10;outline-offset:0}
 [hidden] {display:none!important}
 .wrap {width:min(89%,1344px);margin-inline:auto}
 .section {padding-block:var(--space)}
@@ -45,36 +46,38 @@ img,svg {display:block;max-width:100%}
 .flex,.btn,.link,.round,.top a,.menu a,.brand,.stat,.check {display:flex;align-items:center}
 .between {justify-content:space-between;gap:20px}
 .btn,.link,.round {justify-content:center;font-weight:600;gap:10px;font-size:15px;transition:background .16s,color .16s,border-color .16s}
-.btn {min-height:54px;padding:0 23px;background:var(--brand);border:1px solid transparent;border-radius:9px;color:#071d2b;width:fit-content}
-.btn:hover {background:#19cecb}
-.btn.line {border-color:#758b99;background:transparent;color:var(--ink)}
-.btn.line:hover,.round:hover {background:#def9f8;border-color:var(--teal)}
+.btn {min-height:54px;padding:0 23px;background:var(--brand) var(--gold);border:1px solid #c58a24;border-radius:9px;color:#1b2228;width:fit-content;box-shadow:inset 0 1px 0 #fff4c466}
+.btn:hover {background:var(--brand) var(--gold-hi)}
+.btn.line {border-color:#8f969c;background:transparent;color:var(--ink);box-shadow:none}
+.btn.line:hover,.round:hover {background:#f7efdc;border-color:var(--teal)}
 .link {color:var(--teal);width:fit-content}
 .link:hover {color:var(--ink)}
 .actions {display:flex;gap:14px;flex-wrap:wrap}
-.round {width:44px;height:44px;border-radius:50%;border:1px solid #90a6b1;color:var(--ink);background:#ffffff55}
+.round {width:44px;height:44px;border-radius:50%;border:1px solid #a9aeb2;color:var(--ink);background:#ffffff8c}
 .round .icon {width:22px;height:22px}
 .eyebrow {display:flex;align-items:center;gap:12px;color:var(--teal);font-size:15px;font-weight:600;line-height:1.4}
-.eyebrow::before {content:"";width:32px;height:2px;background:var(--brand);flex-shrink:0}
+.eyebrow::before {content:"";width:32px;height:2px;background:linear-gradient(90deg,#f1ce6a,#c47c12);flex-shrink:0}
 .head {margin-bottom:40px;align-items:baseline}
 .head h2 {margin:0}
 .lead {color:var(--muted);font-size:clamp(17px,1.35vw,20px);max-width:54ch}
-.top {border-bottom:1px solid #ffffff24;font-size:14px;color:#d7e0ea}
+.site-head {background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:6}
+.top {border-bottom:1px solid var(--line);font-size:14px;color:var(--muted);background:var(--ice)}
 .top>.wrap {height:43px}
 .top a {gap:9px}
-.top .icon {color:#53d8d5;width:17px;height:17px}
+.top .icon {color:#c08a2a;width:17px;height:17px}
 .top .flex {gap:28px}
-.top .login {border-left:1px solid #ffffff36;padding-left:26px;color:white}
-.top .tel {font-weight:550;color:white}
-.top a:hover,.menu a:hover,.foot a:hover {color:#48d7d2}
+.top .login {border-left:1px solid var(--line);padding-left:26px;color:var(--ink)}
+.top .tel {font-weight:550;color:var(--ink)}
+.top a:hover,.menu a:hover {color:var(--teal)}
+.foot a:hover {color:#f1ce6a}
 .mainbar {height:84px;position:relative;gap:clamp(18px,3vw,54px)}
 .brand {width:clamp(162px,13.4vw,203px);flex-shrink:0}
-.brand img {width:110%;max-width:none;margin:-2.5% -5% 0}
+.brand img {width:100%;height:auto}
 .menu {display:flex;align-items:center;justify-content:space-evenly;gap:18px;flex:1;font-weight:500;font-size:clamp(14px,1.1vw,16px)}
 .menu a {gap:6px;padding:13px 0}
-.menu .icon {width:14px;height:14px;color:#b9cbd6}
+.menu .icon {width:14px;height:14px;color:#8f969c}
 .navitem {position:relative}
-.sub {position:absolute;left:-20px;top:100%;background:#fff;border:1px solid var(--line);box-shadow:0 12px 28px #0f1d2e18;padding:10px;border-radius:12px;z-index:4;color:var(--ink);display:none}
+.sub {position:absolute;left:-20px;top:100%;background:#fff;border:1px solid var(--line);box-shadow:0 12px 28px #1e262c18;padding:10px;border-radius:12px;z-index:4;color:var(--ink);display:none}
 .sub a {padding:10px 14px;border-radius:6px}
 .sub a:hover {background:var(--ice);color:var(--teal)}
 @media(min-width:1061px){
@@ -83,35 +86,39 @@ img,svg {display:block;max-width:100%}
 .mainbar .btn {min-height:44px;font-size:15px;padding:0 19px}
 .only-mobile,.menu .only-mobile {display:none}
 /* Витрина оборудования */
-.hero {background:radial-gradient(ellipse 43% 93% at 78% 52%,#c4f1f1 0%,#dcf4f6 47%,#eef7fa00 100%),linear-gradient(110deg,#f8fafc,#edf6f9 64%,#e8f6f8);overflow:hidden}
+.hero {background:radial-gradient(ellipse 40% 80% at 76% 56%,#f6e2ad 0%,#f4ecd9 42%,#f4efe600 100%),linear-gradient(110deg,#fcfbf9,#f3f1ec 62%,#ebe8e1);overflow:hidden}
 .hero-inner {display:grid;grid-template-columns:51.5% 48.5%;position:relative}
 .intro {padding:clamp(62px,5.15vw,88px) 0 clamp(66px,5.5vw,90px);position:relative;z-index:1}
 h1 {font-size:clamp(48px,4.64vw,71px);font-weight:650;letter-spacing:-.052em;line-height:1.055;margin:25px 0 23px}
-h1 span {color:#008589}
-.intro p {font-size:clamp(17px,1.39vw,21px);line-height:1.52;letter-spacing:-.012em;max-width:27em;color:#415569}
+h1 span {color:inherit}
+.intro p {font-size:clamp(17px,1.39vw,21px);line-height:1.52;letter-spacing:-.012em;max-width:27em;color:#4a545d}
 .intro .actions {margin-top:34px}
 .stage {position:relative;isolation:isolate;min-width:0}
-.stage::before {content:"";position:absolute;z-index:-2;inset:0 -50vw 0 -16%;background:radial-gradient(#337e9270 .9px,transparent 1px) center / 22px 22px;mask-image:linear-gradient(to right,transparent,#0008 28%,#0007 65%,transparent)}
-.dial {width:94%;aspect-ratio:1;position:absolute;left:52%;top:50%;transform:translate(-50%,-50%);border:1px solid #15999e40;border-radius:50%;z-index:-1}
+.stage::before {content:"";position:absolute;z-index:-2;inset:0 -50vw 0 -16%;background:radial-gradient(#8f8a7f66 .9px,transparent 1px) center / 22px 22px;mask-image:linear-gradient(to right,transparent,#0008 28%,#0007 65%,transparent)}
+.dial {width:94%;aspect-ratio:1;position:absolute;left:52%;top:50%;transform:translate(-50%,-50%);border:1px solid #c9963a59;border-radius:50%;z-index:-1}
 .dial::before,.dial::after,.ticks {content:"";position:absolute;border-radius:50%}
-.dial::before {inset:9%;border:1px dashed #16939755}
-.dial::after {inset:18%;border:1px solid #ffffffb3;box-shadow:0 0 0 10px #ffffff24}
-.ticks {inset:-3%;background:repeating-conic-gradient(#008c9460 0deg .2deg,transparent .2deg 3deg);mask-image:radial-gradient(closest-side,transparent 96.5%,black 97%)}
-.pin {width:9px;height:9px;background:var(--brand);box-shadow:0 0 0 5px #00b3b32b;position:absolute;border-radius:50%}
+.dial::before {inset:9%;border:1px dashed #c08a2a66}
+.dial::after {inset:18%;border:1px solid #ffffffcc;box-shadow:0 0 0 10px #ffffff33}
+.ticks {inset:-3%;background:repeating-conic-gradient(#b07a1e66 0deg .2deg,transparent .2deg 3deg);mask-image:radial-gradient(closest-side,transparent 96.5%,black 97%)}
+.pin {width:9px;height:9px;background:#e9c057;box-shadow:0 0 0 5px #e9c05733,0 0 14px 3px #f1ce6a99;position:absolute;border-radius:50%}
 .pin:first-of-type {top:14%;left:14%}
 .pin:last-of-type {bottom:23%;right:6.25%}
-.cert {display:flex;align-items:center;gap:13px;position:absolute;right:0;top:10%;background:#ffffffed;border:1px solid #fff;border-radius:12px;padding:9px 17px 9px 11px;font-size:14px;line-height:1.35;letter-spacing:-.01em;font-weight:550;box-shadow:0 6px 22px #1749570a;z-index:1}
-.badges img {width:47px;height:47px;object-fit:contain;border:1px solid #e0e8ed;border-radius:50%;background:#fff}
+.cert {display:flex;align-items:center;gap:13px;position:absolute;right:0;top:10%;background:#ffffffed;border:1px solid #fff;border-radius:12px;padding:9px 17px 9px 11px;font-size:14px;line-height:1.35;letter-spacing:-.01em;font-weight:550;box-shadow:0 6px 22px #3b2f1a12;z-index:3}
+.badges img {width:47px;height:47px;object-fit:contain;border:1px solid #e6e2da;border-radius:50%;background:#fff}
 .badges img+img {margin-left:-8px}
-.machine {position:absolute;top:50%;left:51%;transform:translate(-50%,-50%);width:104%;filter:drop-shadow(0 22px 13px #10273b30)}
+.machine {position:absolute;top:50%;left:51%;transform:translate(-50%,-50%);width:104%;filter:drop-shadow(0 22px 13px #1e262c38)}
 .machine img {width:100%}
 .rack {width:96%}
 .rack img {clip-path:polygon(2.3% 41%,7.5% 40%,7.5% 39%,24% 17.5%,75.6% 17.5%,91.8% 38.4%,92.1% 40%,96.5% 39.8%,95.6% 63.6%,3.5% 64.4%);transform:translateY(9%)}
 .stage-foot {position:absolute;bottom:10%;left:7%;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .caption {padding-left:20px;position:relative}
-.caption::before {content:"";position:absolute;background:var(--brand);border-radius:50%;width:9px;height:9px;top:.55em;left:0}
+.caption::before {content:"";position:absolute;background:#d69c33;border-radius:50%;width:9px;height:9px;top:.55em;left:0}
+.orbits {position:absolute;left:51%;top:50%;width:140%;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
+.orbits.back {z-index:-1}
+.orbits.front {z-index:2}
+.stage-foot {z-index:3}
 .caption strong {font-size:18px;font-weight:650;letter-spacing:-.02em}
-.caption p {font-size:14px;line-height:1.45;color:#405869;margin-top:4px;max-width:315px}
+.caption p {font-size:14px;line-height:1.45;color:#4a545d;margin-top:4px;max-width:315px}
 .controls {display:flex;gap:10px}
 .facts {border-block:1px solid var(--line)}
 .facts .wrap {display:grid;grid-template-columns:1.05fr 1fr .91fr;padding-block:clamp(30px,3.2vw,52px)}
@@ -120,7 +127,7 @@ h1 span {color:#008589}
 .stat:last-child {padding-right:0}
 .stat strong {font-size:clamp(44px,3.85vw,60px);white-space:nowrap}
 .stat strong span {color:var(--teal)}
-.stat p {color:#415569;line-height:1.45;font-size:clamp(14px,1.11vw,17px);max-width:15em;text-wrap:balance}
+.stat p {color:#4a545d;line-height:1.45;font-size:clamp(14px,1.11vw,17px);max-width:15em;text-wrap:balance}
 /* Продукты */
 .products,.two {display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .card {background:var(--ice);border-radius:var(--radius);padding:clamp(24px,2.6vw,42px);display:flex;flex-direction:column;align-items:start}
@@ -140,9 +147,9 @@ h1 span {color:#008589}
 .filters button {display:flex;align-items:center;justify-content:space-between;gap:6px;padding:19px 20px;border-radius:9px;text-align:left;font-size:17px;font-weight:550}
 .filters button:hover {background:#fff}
 .filters [aria-pressed=true],.filters [aria-pressed=true]:hover {color:#fff;background:var(--navy)}
-.filters span {font-weight:500;font-size:14px;color:#51677d}
-.filters [aria-pressed=true] span {color:#69e7e5}
-details {border-bottom:1px solid #cddae0}
+.filters span {font-weight:500;font-size:14px;color:#6b737a}
+.filters [aria-pressed=true] span {color:#f1ce6a}
+details {border-bottom:1px solid #dcd8cf}
 summary {display:flex;justify-content:space-between;align-items:center;gap:18px;padding-block:22px;font-size:clamp(19px,1.55vw,25px);font-weight:550;line-height:1.35;letter-spacing:-.025em;list-style:none}
 summary::-webkit-details-marker {display:none}
 summary::after {content:"+";font:400 28px/1 Arial;color:var(--teal)}
@@ -155,16 +162,16 @@ summary:hover,details[open] summary {color:var(--teal)}
 .fields {display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;min-width:0}
 .full {grid-column:1/-1}
 .field {display:block;font-size:14px;font-weight:550;min-width:0}
-.field :is(input,select,textarea) {display:block;border-radius:8px;margin-top:7px;min-height:50px;border:1px solid #adc1cc;background:#fff;color:var(--ink);width:100%;padding:11px 14px;font-size:16px;font-weight:400}
+.field :is(input,select,textarea) {display:block;border-radius:8px;margin-top:7px;min-height:50px;border:1px solid #b9b6ae;background:#fff;color:var(--ink);width:100%;padding:11px 14px;font-size:16px;font-weight:400}
 .field textarea {resize:vertical}
 .field select {cursor:pointer}
 .check {gap:12px;cursor:pointer}
 .check input {margin:0;flex-shrink:0;accent-color:var(--brand);width:19px;height:19px;cursor:pointer}
-.check .switch {appearance:none;width:44px;height:25px;border-radius:18px;background:#788d9a;padding:3px}
+.check .switch {appearance:none;width:44px;height:25px;border-radius:18px;background:#8f969c;padding:3px}
 .switch::before {content:"";display:block;width:19px;height:19px;background:white;border-radius:50%}
-.switch:checked {background:var(--teal)}
+.switch:checked {background:#c08a2a}
 .switch:checked::before {transform:translateX(19px)}
-.result {display:flex;flex-direction:column;justify-content:center;align-items:start;padding:clamp(24px,3vw,48px);border-radius:var(--radius);background:#e3f7f6}
+.result {display:flex;flex-direction:column;justify-content:center;align-items:start;padding:clamp(24px,3vw,48px);border-radius:var(--radius);background:#f7f0df;border:1px solid #ecdfbf}
 .result p {font-weight:550}
 .price {font-weight:600;font-size:clamp(36px,3.8vw,60px);margin:14px 0 22px;overflow-wrap:anywhere}
 .note {font-size:14px;color:var(--muted);line-height:1.55}
@@ -185,36 +192,36 @@ li::marker {color:var(--teal)}
 .steps {list-style:none;padding:0}
 .step {display:flex;gap:20px;position:relative}
 .step+.step {margin-top:25px}
-.step b {background:#e0f6f5;color:var(--teal);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;font-size:18px}
+.step b {background:#f7efdc;color:var(--teal);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;font-size:18px}
 .step strong {font-size:20px;font-weight:600;letter-spacing:-.025em}
 .step p {margin:4px 0 0}
 .news {display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.news article {padding-top:24px;border-top:2px solid var(--brand)}
+.news article {padding-top:24px;border-top:2px solid #d69c33}
 .news time {font-size:15px;color:var(--muted)}
 .news h3 {font-size:clamp(19px,1.55vw,24px);font-weight:550;line-height:1.4;margin-top:14px;letter-spacing:-.02em}
 /* Контакты */
 .contact {display:grid;grid-template-columns: .83fr 1fr;gap:7%}
 .contact h2 {margin-bottom:22px}
-.contact .lead,.dark .note,.foot {color:#bdcbd8}
+.contact .lead,.dark .note,.foot {color:#c5c9cc}
 .contact .lead {max-width:39ch}
 .direct {display:flex;flex-direction:column;align-items:start;gap:12px;margin-top:36px;font-weight:500;font-size:21px}
 .direct a {display:flex;align-items:center;gap:12px}
-.direct .icon {color:#56d8d8}
+.direct .icon {color:#e9c057}
 .contact .check {font-size:14px;align-items:flex-start}
 .contact .check input {margin-top:2px}
 .contact .check a,.foot .legal a,.detail a:not(.btn) {white-space:normal;text-decoration:underline;text-underline-offset:3px}
-.contact .check a {color:#83e3e0}
-#context {background:#1e354b;padding:15px 18px;border-radius:9px;font-size:14px;white-space:pre-line}
+.contact .check a {color:#f1ce6a}
+#context {background:#2b343b;padding:15px 18px;border-radius:9px;font-size:14px;white-space:pre-line}
 .trap {position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.foot {background:#0a1422;font-size:14px;padding-block:55px 28px}
+.foot {background:#161c21;font-size:14px;padding-block:55px 28px}
 .foot-grid {display:grid;grid-template-columns:1fr .83fr 1.2fr 1.15fr;gap:30px}
 .foot nav,.foot address {display:flex;flex-direction:column;gap:10px;align-items:start;font-style:normal}
 .foot strong {color:white;font-weight:600;font-size:16px;margin-bottom:6px}
 .foot .brand {align-self:start}
-.legal {border-top:1px solid #ffffff25;padding-top:26px;margin-top:45px;display:flex;gap:18px 32px;flex-wrap:wrap;color:#acbed0;font-size:13px}
+.legal {border-top:1px solid #ffffff25;padding-top:26px;margin-top:45px;display:flex;gap:18px 32px;flex-wrap:wrap;color:#b3b8bc;font-size:13px}
 .legal span {margin-right:auto} .ysd-credit {margin:20px 0 0;color:#fff;font-size:14px;opacity:1} .ysd-credit a {color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 dialog {width:min(92%,570px);max-height:89dvh;color:var(--ink);border:0;border-radius:18px;padding:32px}
-dialog::backdrop {background:#09162899}
+dialog::backdrop {background:#161c2199}
 dialog h2 {font-size:30px;margin:0 35px 20px 0}
 .close {position:absolute;right:18px;top:20px;width:36px;height:36px;font-size:23px;font-weight:400}
 .detail textarea {width:100%;padding:12px;resize:vertical;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;margin-bottom:16px}
@@ -235,11 +242,11 @@ dialog h2 {font-size:30px;margin:0 35px 20px 0}
   .top .desktop,.menu .icon {display:none}
   .mainbar {height:74px}
   .mainbar .btn {margin-left:auto}
-  .burger {width:44px;height:44px;align-items:center;justify-content:center;border:1px solid #ffffff4d;border-radius:8px}
+  .burger {width:44px;height:44px;align-items:center;justify-content:center;border:1px solid #cfccc4;border-radius:8px;color:var(--ink)}
   .burger .icon {width:24px;height:24px}
-  .menu {display:none;position:absolute;top:100%;left:-4.35%;right:-4.35%;padding:10px 4.35% 22px;background:var(--navy);z-index:5;max-height:calc(100dvh - 115px);overflow:auto;font-size:16px}
+  .menu {display:none;position:absolute;top:100%;left:-4.35%;right:-4.35%;padding:10px 4.35% 22px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px #1e262c14;z-index:5;max-height:calc(100dvh - 115px);overflow:auto;font-size:16px}
   .menu.open {display:block}
-  .menu a {border-top:1px solid #ffffff24}
+  .menu a {border-top:1px solid var(--line)}
   .hero-inner {grid-template-columns:55% 45%}
   h1 {font-size:4.92vw}
   .intro p {max-width:92%}
@@ -298,7 +305,7 @@ dialog h2 {font-size:30px;margin:0 35px 20px 0}
   .mainbar .btn .icon {display:none}
   .menu {left:-5.56%;right:-5.56%;padding-inline:5.56%}
   .burger {height:40px;width:40px}
-  .hero {background:radial-gradient(ellipse 90% 36% at 54% 78%,#c7f2f1,transparent),linear-gradient(#f8fafc,#eaf6f9)}
+  .hero {background:radial-gradient(ellipse 90% 36% at 54% 78%,#f4e1b0,transparent),linear-gradient(#fcfbf9,#efece6)}
   .hero-inner {display:block}
   .intro {padding:40px 0 0}
   h1 {font-size:clamp(32px,8.9vw,54px);margin:18px 0;line-height:1.08}
@@ -376,7 +383,7 @@ dialog h2 {font-size:30px;margin:0 35px 20px 0}
   <symbol id="calc-icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6.5h8M8 11h.2m3.7 0h.2m3.7 0h.2M8 14.5h.2m3.7 0h.2m3.7 0h.2M8 18h.2m3.7 0h.2m3.7 0h.2"/></symbol>
   <symbol id="bars" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
 </svg>
-<header class="dark">
+<header class="site-head">
   <div class="top">
     <div class="wrap flex between">
       <div class="flex">
@@ -391,7 +398,7 @@ dialog h2 {font-size:30px;margin:0 35px 20px 0}
     </div>
   </div>
   <div class="wrap flex mainbar">
-    <a class="brand" href="#top"><img src="img/logo-white.png" alt="ЭЛВИС-ПЛЮС — Защита без границ"></a>
+    <a class="brand" href="#top"><img src="img/logo-color.svg" width="2812" height="642" alt="ЭЛВИС-ПЛЮС — Защита без границ"></a>
     <nav id="menu" class="menu" aria-label="Основное меню">
       <div class="navitem">
         <a href="#products">Продукты <svg aria-hidden="true" class="icon"><use href="#down"/></svg></a>
@@ -435,12 +442,37 @@ dialog h2 {font-size:30px;margin:0 35px 20px 0}
       </div>
       <figure class="stage" aria-label="Оборудование ЗАСТАВА" aria-roledescription="Карусель">
         <div class="dial" aria-hidden="true"><div class="ticks"></div><i class="pin"></i><i class="pin"></i></div>
+        <svg class="orbits back" viewBox="0 0 800 800" aria-hidden="true">
+          <defs>
+            <linearGradient id="orbit-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="800" y2="0">
+              <stop offset="0" stop-color="#e5b952" stop-opacity=".25"/><stop offset=".26" stop-color="#fae07e"/>
+              <stop offset=".58" stop-color="#e9c057"/><stop offset=".9" stop-color="#c47c12" stop-opacity=".45"/><stop offset="1" stop-color="#c47c12" stop-opacity=".1"/>
+            </linearGradient>
+            <filter id="orbit-glow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+          </defs>
+          <g transform="rotate(-11 400 400)" fill="none">
+            <ellipse cx="400" cy="400" rx="388" ry="150" stroke="url(#orbit-gold)" stroke-width="16" opacity=".42" filter="url(#orbit-glow)"/>
+            <ellipse cx="400" cy="400" rx="388" ry="150" stroke="url(#orbit-gold)" stroke-width="2.4"/>
+            <ellipse cx="400" cy="430" rx="318" ry="104" stroke="url(#orbit-gold)" stroke-width="9" opacity=".3" filter="url(#orbit-glow)"/>
+            <ellipse cx="400" cy="430" rx="318" ry="104" stroke="url(#orbit-gold)" stroke-width="1.3" opacity=".75"/>
+          </g>
+        </svg>
         <div class="cert">
           <div class="badges flex"><img src="img/badge-fstek.png" alt=""><img src="img/badge-fsb.png" alt=""></div>
           <span>Сертифицировано<br>ФСТЭК и ФСБ России</span>
         </div>
         <div class="machine"><img src="img/zastava-device.png" alt="Компактный шлюз ЗАСТАВА-150" fetchpriority="high"></div>
         <div class="machine rack" hidden><img src="img/zastava-6000.jpg" alt="Стоечное оборудование ЗАСТАВА-6000"></div>
+        <svg class="orbits front" viewBox="0 0 800 800" aria-hidden="true">
+          <g transform="rotate(-11 400 400)" fill="none">
+            <clipPath id="orbit-near-a"><rect x="-40" y="400" width="880" height="200"/></clipPath>
+            <clipPath id="orbit-near-b"><rect x="-40" y="430" width="880" height="200"/></clipPath>
+            <ellipse cx="400" cy="400" rx="388" ry="150" stroke="url(#orbit-gold)" stroke-width="16" opacity=".42" filter="url(#orbit-glow)" clip-path="url(#orbit-near-a)"/>
+            <ellipse cx="400" cy="400" rx="388" ry="150" stroke="url(#orbit-gold)" stroke-width="2.4" clip-path="url(#orbit-near-a)"/>
+            <ellipse cx="400" cy="430" rx="318" ry="104" stroke="url(#orbit-gold)" stroke-width="9" opacity=".3" filter="url(#orbit-glow)" clip-path="url(#orbit-near-b)"/>
+            <ellipse cx="400" cy="430" rx="318" ry="104" stroke="url(#orbit-gold)" stroke-width="1.3" opacity=".75" clip-path="url(#orbit-near-b)"/>
+          </g>
+        </svg>
         <figcaption class="stage-foot">
           <div class="caption" aria-live="polite" aria-atomic="true">
             <strong>ЗАСТАВА-150</strong>
@@ -682,7 +714,7 @@ dialog h2 {font-size:30px;margin:0 35px 20px 0}
 <footer class="foot dark" id="contacts">
   <div class="wrap">
     <div class="foot-grid">
-      <a class="brand" href="#top"><img src="img/logo-white.png" loading="lazy" alt="ЭЛВИС-ПЛЮС — в начало страницы"></a>
+      <a class="brand" href="#top"><img src="img/logo-light.svg" width="2812" height="642" loading="lazy" alt="ЭЛВИС-ПЛЮС — в начало страницы"></a>
       <nav aria-label="Меню в подвале">
         <strong>Меню</strong>
         <a href="#products">Продукты</a><a href="#services">Услуги</a>
