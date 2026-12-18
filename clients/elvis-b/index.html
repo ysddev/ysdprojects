@@ -99,22 +99,22 @@ em{font-style:italic}
 .twin-top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--m);align-items:start}
 .twin-top h2{font-size:clamp(1.75rem,1.2rem + 1.6vw,2.5rem)}
 .twin-top p{max-width:52ch}
-.specimens{margin-top:12vh;display:grid;grid-template-columns:1fr 1fr;gap:var(--m);height:calc(min(10.5vw,12rem) * .62 + 34px);overflow:hidden}
+.specimens{margin-top:clamp(48px,8vh,96px);display:grid;grid-template-columns:1fr 1fr;gap:var(--m)}
 .spec small{display:block;font-size:1rem;color:var(--muted);margin-bottom:10px}
-.spec{min-width:0;overflow:hidden}
-.spec b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(4rem,10.5vw,12rem);line-height:.8;letter-spacing:-.03em}
+.spec{min-width:0}
+.spec b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(4rem,10.5vw,12rem);line-height:1;letter-spacing:-.03em;padding-bottom:.06em;white-space:nowrap}
 @media (max-width:760px){
   .twin-top{grid-template-columns:1fr}
   .specimens{grid-template-columns:1fr;height:auto;gap:0;margin-top:48px}
-  .spec{height:34svh;max-height:240px;overflow:hidden;padding:20px 16px 0}
+  .spec{padding:24px 16px 28px}
   .spec b{font-size:21vw}
   .spec+.spec{background:var(--navy);color:#fff}.spec+.spec small{color:var(--pale-2)}
 }
 
 /* Products — rows hanging from the axis, margin photographs */
 .rows{background:var(--navy);color:var(--pale)}
-.rows .h2{color:#fff;padding-block:12vh 4vh}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--m);align-items:start;padding-left:var(--axis);margin-top:clamp(64px,7vw,112px)}
+.rows .h2{color:#fff}.rows-grid{display:grid;grid-template-columns:calc(var(--axis) - var(--m)) minmax(0,1fr);gap:var(--m);align-items:start}.rows-side{position:sticky;top:120px;padding-top:clamp(64px,7vw,112px)}.rows-side p{margin-top:24px;max-width:34ch;font-size:var(--step-lead);line-height:1.4;color:var(--pale)}.rows-side .btn{margin-top:32px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--m);align-items:start;margin-top:clamp(64px,7vw,112px)}
 .row h3{font-size:clamp(1.75rem,1.1rem + 1.9vw,3rem);color:#fff}
 .row p{margin-top:16px;max-width:36ch}
 .row .facts{margin-top:14px;color:var(--teal-soft);font-size:var(--step-small)}
@@ -125,8 +125,8 @@ em{font-style:italic}
 .r3 figure{width:180px;aspect-ratio:1}.r3 figure img{object-fit:contain;padding:18px}
 .r4 figure{width:260px;aspect-ratio:3/2}
 @media (max-width:860px){
-  .rows .h2{padding-block:48px 0}
-  .row{grid-template-columns:1fr;padding-left:0}
+  .rows-grid{grid-template-columns:1fr}.rows-side{position:static;padding-top:0}
+  .row{grid-template-columns:1fr}
   .r1 figure{width:100%}.r2 figure{width:70%;margin-left:auto}.r3 figure{width:55%}.r4 figure{width:100%}
 }
 
@@ -257,17 +257,17 @@ em{font-style:italic}
 @media (max-width:900px){.contact{grid-template-columns:96px minmax(0,1fr);gap:20px}.contact .say{grid-column:1/-1;font-size:7vw}.contact figure{grid-column:1}.contact .ways{grid-column:2}}
 
 /* Footer — contact as the headline */
-footer{background:var(--teal);color:var(--navy);min-height:90svh;display:flex;flex-direction:column;padding-block:40px}
+footer{background:var(--teal);color:var(--navy);display:flex;flex-direction:column;padding-block:40px}
 footer>.wrap{width:100%}
 footer .top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-start;font-size:.9375rem}
 footer .top img{height:26px;width:auto;background:var(--navy);padding:6px 10px;box-sizing:content-box}
 footer .top p{max-width:28ch;line-height:1.4}
 footer .top .up{margin-left:auto;font-weight:500;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-footer .big{margin-top:auto;display:block;font:400 min(12vw,14rem)/.95 var(--serif);letter-spacing:-.035em;text-decoration:none;white-space:nowrap}
+footer .big{margin-top:clamp(48px,8vw,120px);display:block;font:400 min(12vw,14rem)/.95 var(--serif);letter-spacing:-.035em;text-decoration:none;white-space:nowrap}
 @media (hover:hover) and (pointer:fine){footer .big:hover{color:#fff}}
 footer .meta{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:.875rem}
 footer .meta a{min-height:32px;display:inline-flex;align-items:center}
-@media (max-width:760px){footer{min-height:70svh}footer .big{font-size:12vw}footer .meta{flex-direction:column}}
+@media (max-width:760px){footer .big{font-size:12vw}footer .meta{flex-direction:column}}
 
 /* Entrances */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -322,11 +322,11 @@ footer .meta a{min-height:32px;display:inline-flex;align-items:center}
 
 <section class="rows sec" id="products" aria-labelledby="prod-h">
   <div class="wrap">
-    <h2 class="h2 axis rv" id="prod-h">Своё железо и&nbsp;свой код</h2>
+    <div class="rows-grid"><div class="rows-side rv"><h2 class="h2" id="prod-h">Своё железо и&nbsp;свой код</h2><p>Разрабатываем и&nbsp;производим средства защиты в&nbsp;России — от&nbsp;VPN-шлюза для небольшого офиса до&nbsp;решений для ЦОД и&nbsp;защищённых рабочих мест.</p><a class="btn b-teal" href="#calc">Рассчитать защиту</a></div><div class="rows-list">
     <article class="row r1 rv"><div><h3>Семейство ЗАСТАВА</h3><p>VPN-шлюзы, межсетевые экраны и системы управления. Шифруют трафик и контролируют доступ для офисов, удалённых сотрудников и мобильных устройств.</p><p class="facts">Версии 6, 8 и 9 · Реестр российского ПО</p></div><figure><img src="https://static.tildacdn.com/tild3063-3239-4366-b365-373564643365/_.png" alt="Устройство ЗАСТАВА" width="1400" height="600" loading="lazy"></figure></article>
     <article class="row r2 rv"><div><h3>ЗАСТАВА-6000</h3><p>Стоечный аппаратно-программный комплекс для центрального офиса и ЦОД. Вместе с ЗАСТАВА-1500 и ЗАСТАВА-10000 внесён в реестр российской радиоэлектроники.</p><p class="facts">Реестр РЭП Минпромторга, 2025</p></div><figure><img src="https://static.tildacdn.com/tild6163-6337-4336-b663-653932356465/_6000.jpg" alt="Стоечный комплекс ЗАСТАВА-6000" width="1680" height="1119" loading="lazy" style="object-position:30% 50%"></figure></article>
     <article class="row r3 rv"><div><h3>Базовый доверенный модуль</h3><p>Доверенная среда на устройствах Intel x64 без аппаратных модулей безопасности: многофакторная аутентификация, контроль целостности, шифрование всех данных.</p><p class="facts">Сертификаты ФСБ России, июль 2026</p></div><figure><img src="https://static.tildacdn.com/tild6438-6530-4662-b737-376465666462/zastava_2.png" alt="Знак технологии БДМ" width="400" height="400" loading="lazy"></figure></article>
-    <article class="row r4 rv"><div><h3>МЗ АРМ «БДМ» и&nbsp;СКЗИ «БДМ-АРМ-ФК»</h3><p>Мобильное защищённое рабочее место и рабочее место формирования ключей на технологии БДМ.</p></div><figure><img src="https://static.tildacdn.com/tild6465-3364-4666-a237-363162353236/97922.jpg" alt="Защищённое рабочее место" width="1200" height="800" loading="lazy"></figure></article>
+    <article class="row r4 rv"><div><h3>МЗ АРМ «БДМ» и&nbsp;СКЗИ <span style="white-space:nowrap">«БДМ‑АРМ‑ФК»</span></h3><p>Мобильное защищённое рабочее место и рабочее место формирования ключей на технологии БДМ.</p></div><figure><img src="https://static.tildacdn.com/tild6465-3364-4666-a237-363162353236/97922.jpg" alt="Защищённое рабочее место" width="1200" height="800" loading="lazy"></figure></article></div></div>
   </div>
 </section>
 
