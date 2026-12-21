@@ -169,7 +169,7 @@
             <div class="form-group ck-weights{% if option.required %} required {% endif %}">
               <label class="control-label">{{ option.name }}</label>
               <div id="input-option{{ option.product_option_id }}" class="ck-wlist"> {% for option_value in option.product_option_value %}
-                <label class="ck-w"><input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}"{% if loop.first %} checked{% endif %} /><span><b>{{ option_value.name }}</b><i data-ck-wprice="{{ option_value.product_option_value_id }}"></i></span></label>
+                <label class="ck-w"><input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}" data-ck-d="{{ option_value.price ? option_value.price_prefix ~ option_value.price : 0 }}"{% if loop.first %} checked{% endif %} /><span><b>{{ option_value.name }}</b><i data-ck-wprice="{{ option_value.product_option_value_id }}"></i></span></label>
                 {% endfor %} </div>
             </div>
             {% endif %}

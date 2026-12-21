@@ -127,6 +127,17 @@
       var upd = function () { var c = document.querySelector('.ck-wlist input:checked'); if (big && c && pr[c.value] != null) big.textContent = rub(pr[c.value]); };
       document.addEventListener('change', function (e) { if (e.target.closest('.ck-wlist')) upd(); });
       upd();
+    } else {
+      /* Посуда и другие товары с опциями: цена = базовая цена ± надбавка выбранных значений */
+      var bg = document.querySelector('[data-ck-price]'), num = function (x) { return parseFloat(String(x).replace(/[^\d,.]/g, '').replace(',', '.')) || 0; };
+      var base = bg && num(bg.textContent), ins = document.querySelectorAll('.ck-wlist input[data-ck-d]');
+      if (base && ins.length) {
+        var dl = function (i) { var d = i.getAttribute('data-ck-d'); return (d.charAt(0) === '-' ? -1 : 1) * num(d); };
+        ins.forEach(function (i) { var w = i.parentNode.querySelector('[data-ck-wprice]'); if (w) w.textContent = rub(base + dl(i)); });
+        var upd2 = function () { var s = base; document.querySelectorAll('.ck-wlist input[data-ck-d]:checked').forEach(function (i) { s += dl(i); }); bg.textContent = rub(s); };
+        document.addEventListener('change', function (e) { if (e.target.closest('.ck-wlist')) upd2(); });
+        upd2();
+      }
     }
   }
 
