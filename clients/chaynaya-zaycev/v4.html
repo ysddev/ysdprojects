@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ЧАЙКИНО — китайский чай и посуда для чаепития · эскиз 4</title>
+<meta name="description" content="Китайский чай и посуда для чайной церемонии. Каталог по виду и крепости, подбор по вкусу.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="base.css">
+<style>
+@font-face{font-family:"Forum";src:url(fonts/forum-cyrillic-400-normal.woff2) format("woff2"),url(fonts/forum-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PT Sans";src:url(fonts/pt-sans-cyrillic-400-normal.woff2) format("woff2"),url(fonts/pt-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PT Sans";src:url(fonts/pt-sans-cyrillic-700-normal.woff2) format("woff2"),url(fonts/pt-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#121510;--ink:#F6EFE3;--acc:#ED3237;--acc-ink:#fff;--cream:#F6EFE3;--dark:#121510;--line:#2C3127;--line-strong:#454C3E;--muted:#B8B2A6;--fh:"Forum",Georgia,serif;--fb:"PT Sans",system-ui,sans-serif}
+body{font-size:18px}
+.strip{background:var(--acc);color:#fff;text-align:center;font-size:15px;padding:8px 16px}
+.top{position:sticky;top:0;z-index:20;background:rgba(18,21,16,.92);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;gap:32px;padding:14px 0}
+.logo img{height:42px;width:auto}
+.nav{display:flex;gap:28px;margin-left:auto;font-size:17px}
+.nav a{text-decoration:none}
+.nav a:hover{color:var(--acc)}
+.pill{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:11px 20px;font-weight:700;font-size:15px;text-decoration:none;line-height:1}
+.pill-cream{background:var(--cream);color:var(--dark)}
+.pill-cream:hover{background:#fff}
+.pill-dark{background:var(--dark);color:var(--cream)}
+.pill-dark:hover{background:var(--acc);color:#fff}
+.pill-red{background:var(--acc);color:#fff}
+.pill-red:hover{background:#CF2329}
+.top .pill{position:relative}
+.top [data-cart-count]{position:static;margin-left:2px;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:var(--acc);color:#fff;font-size:12px;text-align:center;padding:0 6px}
+@media(max-width:820px){.nav{display:none}.top .pill{margin-left:auto}}
+
+.hero-img{height:clamp(340px,64vh,620px);overflow:hidden;border-radius:10px;margin-top:20px}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 74%}
+.hero-text{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:end;padding:48px 0 84px}
+.hero h1{font-family:var(--fh);font-weight:400;text-transform:uppercase;font-size:clamp(40px,6vw,88px);line-height:.98;margin:0}
+.hero p{margin:0 0 24px;color:var(--muted);max-width:28em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){.hero-text{grid-template-columns:1fr;gap:20px;padding:32px 0 60px}}
+
+.sec{padding:72px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.sec h2{font-family:var(--fh);font-weight:400;text-transform:uppercase;font-size:clamp(36px,4.6vw,60px);line-height:1;margin:0}
+.sec .lead{margin:12px 0 0;color:var(--muted);max-width:34em}
+
+/* Хиты */
+.hits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.hit-img{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3.6}
+.hit-img img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:14px;left:14px;background:var(--cream);color:var(--dark);font-size:13px;padding:4px 12px;border-radius:999px}
+.hit-meta{display:flex;gap:18px;color:var(--muted);font-size:15px;margin:16px 0 6px}
+.hit h3{font-family:var(--fh);font-weight:400;font-size:28px;margin:0 0 16px;line-height:1.1}
+@media(max-width:860px){.hits{grid-template-columns:1fr;gap:32px}.hit-img{aspect-ratio:16/10}}
+
+/* Категории: светлые карточки с фото */
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.cat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:var(--cream);color:var(--dark);border-radius:10px;overflow:hidden;min-height:260px}
+.cat img{width:100%;height:100%;object-fit:cover}
+.cat div{display:flex;flex-direction:column;padding:26px 24px 24px}
+.cat h3{font-family:var(--fh);font-weight:400;text-transform:uppercase;font-size:30px;line-height:1.05;margin:0 0 10px}
+.cat p{margin:0 0 20px;font-size:16px;line-height:1.45;color:#4A4A40}
+.cat .pill{margin-top:auto;align-self:flex-end}
+.cat-soon{position:relative}
+.cat-soon .badge{position:absolute;top:14px;left:14px;background:var(--acc);color:#fff;font-size:13px;padding:4px 12px;border-radius:999px}
+@media(max-width:960px){.cats{grid-template-columns:1fr}}
+@media(max-width:520px){.cat{grid-template-columns:118px minmax(0,1fr);min-height:0}.cat div{padding:18px 16px}.cat h3{font-size:24px}.cat p{font-size:15px;margin-bottom:14px}.cat-soon .badge{top:8px;left:8px;font-size:12px}}
+
+/* Подбор */
+.quiz{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.quizbox{background:var(--cream);color:var(--dark);border-radius:10px;padding:30px;--line:#E2D8C6;--q-line:#D8CCB6;--q-on:var(--dark);--q-on-ink:var(--cream)}
+.quizbox .add-s{background:var(--acc);color:#fff;border:0}
+@media(max-width:860px){.quiz{grid-template-columns:1fr;gap:24px}.quizbox{padding:20px}}
+
+/* Каталог */
+.card-img{border-radius:10px}
+.card-kind{color:var(--muted);opacity:1}
+.card-name{font-family:var(--fh);font-weight:400;font-size:24px}
+.card-note{color:var(--muted);opacity:1}
+.add{background:var(--cream);color:var(--dark);border:0;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px}
+.add:hover{background:var(--acc);color:#fff}
+.chip{border-color:var(--line-strong)}
+.chip[aria-pressed="true"]{background:var(--cream);color:var(--dark);border-color:var(--cream)}
+.flabel{color:var(--muted);opacity:1}
+
+#cart .panel{background:#1A1E17}
+#cart .btn{width:100%;justify-content:center}
+
+.foot{border-top:1px solid var(--line);padding:40px 0 48px;font-size:15px;color:var(--muted)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+.foot .logo{margin-right:auto}
+.foot .logo img{height:34px}
+.foot a{text-underline-offset:3px}
+</style>
+</head>
+<body data-variant="4">
+<div class="strip">Китайский чай и посуда для чайной церемонии</div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="logo-light.png" alt="ЧАЙКИНО" width="480" height="174"></a>
+    <nav class="nav" aria-label="Разделы"><a href="#cats">Каталог</a><a href="#quiz">Подбор чая</a><a href="#catalog">Все чаи</a></nav>
+    <button class="pill pill-cream" type="button" data-cart-open>Корзина <span data-cart-count hidden>0</span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-img"><img src="img/clay-1500.webp" srcset="img/clay-600.webp 600w, img/clay-1100.webp 1100w, img/clay-1500.webp 1500w" sizes="(max-width:1248px) 100vw, 1200px" alt="Глиняный чайник и пиала на деревянной чабани" width="1500" height="1875" fetchpriority="high"></div>
+  <div class="wrap hero-text">
+    <h1>Китайский чай и всё для чаепития</h1>
+    <div>
+      <p>Улуны, пуэры, зелёный, красный и белый чай. С декабря — гайвани, чайники и пиалы.</p>
+      <div class="btns"><a class="pill pill-red" href="#cats">Перейти в каталог</a><a class="pill pill-cream" href="#quiz">Подобрать чай</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Хиты</h2></div>
+    <div class="hits">
+      <article class="hit"><div class="hit-img"><img src="tea/da-hong-pao-2-800.webp" srcset="tea/da-hong-pao-2-400.webp 400w, tea/da-hong-pao-2-800.webp 800w" sizes="(max-width:860px) 100vw, 400px" alt="Да Хун Пао сильной прожарки в пиале" loading="lazy" width="800" height="1000"><span class="tag">хит</span></div><div class="hit-meta"><span>Улун</span><span>Уишань</span><span>цена уточняется</span></div><h3>Да Хун Пао сильной прожарки</h3><button class="pill pill-cream" type="button" data-add="7">В корзину</button></article>
+      <article class="hit"><div class="hit-img"><img src="tea/devichye-vino-3-800.webp" srcset="tea/devichye-vino-3-400.webp 400w, tea/devichye-vino-3-800.webp 800w" sizes="(max-width:860px) 100vw, 400px" alt="Блин шу пуэра «Девичье вино»" loading="lazy" width="800" height="1000"><span class="tag">хит</span></div><div class="hit-meta"><span>Шу пуэр</span><span>2013</span><span>цена уточняется</span></div><h3>Шу пуэр «Девичье вино»</h3><button class="pill pill-cream" type="button" data-add="1">В корзину</button></article>
+      <article class="hit"><div class="hit-img"><img src="tea/long-jing-2-800.webp" srcset="tea/long-jing-2-400.webp 400w, tea/long-jing-2-800.webp 800w" sizes="(max-width:860px) 100vw, 400px" alt="Лист зелёного чая Лун Цзин в чахэ" loading="lazy" width="800" height="1000"><span class="tag">хит</span></div><div class="hit-meta"><span>Зелёный</span><span>Сиху</span><span>цена уточняется</span></div><h3>Лун Цзин Си Ху</h3><button class="pill pill-cream" type="button" data-add="8">В корзину</button></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cats" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head"><h2>Каталог</h2></div>
+    <div class="cats">
+      <article class="cat"><img src="tea/gaba-alishan-1-800.webp" srcset="tea/gaba-alishan-1-400.webp 400w, tea/gaba-alishan-1-800.webp 800w" sizes="(max-width:700px) 50vw, 400px" alt="" loading="lazy" width="800" height="1000"><div><h3>Улуны</h3><p>Цветочный Те Гуаньинь, тайваньский ГАБА и прожаренный Да Хун Пао.</p><a class="pill pill-dark" href="#catalog" data-go-kind="Улун">Подробнее</a></div></article>
+      <article class="cat"><img src="tea/mengku-1-800.webp" srcset="tea/mengku-1-400.webp 400w, tea/mengku-1-800.webp 800w" sizes="(max-width:700px) 50vw, 400px" alt="" loading="lazy" width="800" height="1000"><div><h3>Пуэры</h3><p>Выдержанное «Девичье вино», «Чайные головы» и шэн Мэнку Цяо Му.</p><a class="pill pill-dark" href="#catalog" data-go-kind="Пуэр">Подробнее</a></div></article>
+      <article class="cat"><img src="tea/long-jing-3-800.webp" srcset="tea/long-jing-3-400.webp 400w, tea/long-jing-3-800.webp 800w" sizes="(max-width:700px) 50vw, 400px" alt="" loading="lazy" width="800" height="1000"><div><h3>Зелёный чай</h3><p>Лун Цзин с озера Сиху: жареный каштан и весенняя зелень.</p><a class="pill pill-dark" href="#catalog" data-go-kind="Зелёный">Подробнее</a></div></article>
+      <article class="cat"><img src="tea/dian-hong-1-800.webp" srcset="tea/dian-hong-1-400.webp 400w, tea/dian-hong-1-800.webp 800w" sizes="(max-width:700px) 50vw, 400px" alt="" loading="lazy" width="800" height="1000"><div><h3>Красный и белый</h3><p>Золотой Дянь Хун, Бай Му Дань и редкий Я Бао из почек.</p><a class="pill pill-dark" href="#catalog" data-go-kind="Красный">Подробнее</a></div></article>
+      <article class="cat cat-soon"><img src="img/clay2-500.webp" alt="" loading="lazy" width="500" height="625"><span class="badge">в декабре</span><div><h3>Посуда</h3><p>Гайвани, чайники и пиалы для чайной церемонии.</p></div></article>
+      <article class="cat"><img src="img/jars-500.webp" alt="" loading="lazy" width="500" height="625"><div><h3>Подбор по вкусу</h3><p>Не знаете, что выбрать? Два вопроса — и три чая под ваш вкус.</p><a class="pill pill-dark" href="#quiz">Подобрать</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="quiz" style="padding-top:20px">
+  <div class="wrap quiz">
+    <div><h2>Подбор чая</h2><p class="lead">Выберите, насколько чай должен бодрить и какой вкус ближе. Три подходящих чая появятся сразу.</p></div>
+    <div class="quizbox" data-quiz></div>
+  </div>
+</section>
+
+<section class="sec" id="catalog" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head"><h2>Все чаи</h2><span data-count style="color:var(--muted)"></span></div>
+    <div class="filters" data-filters></div>
+    <div class="grid" data-catalog></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="logo-light.png" alt="ЧАЙКИНО" width="480" height="174"></a>
+    <a href="#">Политика конфиденциальности</a>
+    <a class="credit" href="https://ysddev.com/" target="_blank" rel="noopener">Разработан с душой студией YSD DEV</a>
+  </div>
+</footer>
+
+<div id="cart" hidden><div class="panel" role="dialog" aria-modal="true" aria-label="Корзина">
+  <h2>Корзина</h2><button class="cart-close" type="button" aria-label="Закрыть корзину">×</button>
+  <ul data-cart-list></ul>
+  <div class="total"><span>Итого</span><span data-cart-sum>0 ₽</span></div>
+  <button class="pill pill-red btn" type="button" data-checkout>Оформить заказ</button>
+</div></div>
+<script src="app.js"></script>
+</body>
+</html>
