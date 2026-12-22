@@ -158,10 +158,16 @@ summary:hover,details[open] summary {color:var(--teal)}
 .panel p {margin:0 40px 20px 0;max-width:58ch;font-size:17px}
 .panel .link {margin-bottom:24px}
 /* Калькулятор и формы */
-.calc {display:grid;grid-template-columns:1.38fr 1fr;gap:5%;border-radius:20px;border:1px solid var(--line);padding:clamp(22px,3.3vw,54px)}
-.fields {display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;min-width:0}
+.calc {display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,3vw,40px);border-radius:20px;border:1px solid var(--line);padding:clamp(22px,3.3vw,54px)}
+.fields {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px;min-width:0}
+.field.half {grid-column:span 2}
+.field.hinted {justify-content:flex-start}
 .full {grid-column:1/-1}
-.field {display:block;font-size:14px;font-weight:550;min-width:0}
+.field {display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;font-weight:550;min-width:0}
+.field small {display:block;margin-top:8px;font-size:13px;font-weight:400;line-height:1.5;color:var(--muted)}
+.field :disabled {background:#f1f0ec;color:#8f969c;cursor:not-allowed}
+.btn:disabled {opacity:.45;cursor:not-allowed;pointer-events:none}
+.calc-lead {max-width:44em;margin:-18px 0 36px;color:var(--muted)}
 .field :is(input,select,textarea) {display:block;border-radius:8px;margin-top:7px;min-height:50px;border:1px solid #b9b6ae;background:#fff;color:var(--ink);width:100%;padding:11px 14px;font-size:16px;font-weight:400}
 .field textarea {resize:vertical}
 .field select {cursor:pointer}
@@ -171,11 +177,29 @@ summary:hover,details[open] summary {color:var(--teal)}
 .switch::before {content:"";display:block;width:19px;height:19px;background:white;border-radius:50%}
 .switch:checked {background:#c08a2a}
 .switch:checked::before {transform:translateX(19px)}
-.result {display:flex;flex-direction:column;justify-content:center;align-items:start;padding:clamp(24px,3vw,48px);border-radius:var(--radius);background:#f7f0df;border:1px solid #ecdfbf}
-.result p {font-weight:550}
-.price {font-weight:600;font-size:clamp(36px,3.8vw,60px);margin:14px 0 22px;overflow-wrap:anywhere}
+.result {display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"label note actions" "price note actions";column-gap:clamp(24px,3.4vw,56px);align-items:center;padding:clamp(22px,2.4vw,36px) clamp(24px,3vw,44px);border-radius:var(--radius);background:#f7f0df;border:1px solid #ecdfbf}
+.result p {font-weight:550;grid-area:label;align-self:end}
+.result .note {grid-area:note;max-width:36em}
+.price {font-weight:600;font-size:clamp(32px,3.2vw,50px);margin:6px 0 0;grid-area:price;align-self:start;white-space:nowrap}
 .note {font-size:14px;color:var(--muted);line-height:1.55}
-.result .btn {margin-top:28px}
+.calc-actions {display:flex;gap:12px;grid-area:actions}
+.spec {min-width:0}
+.spec h3 {font-size:clamp(21px,1.7vw,26px);margin-bottom:14px}
+.spec table {width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.spec th {text-align:left;font-size:13px;font-weight:550;color:var(--muted);padding:10px 12px;border-bottom:1px solid #d6d1c5;white-space:nowrap}
+.spec td {padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.spec .num {text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.spec .n {color:var(--muted);width:2.4em;padding-left:0}
+.spec .art {white-space:nowrap;font-size:13px;color:var(--muted);padding-top:14px}
+.spec .total {font-weight:550}
+.spec tr.empty td {color:var(--muted);text-align:center;padding:22px}
+.spec tfoot td {font-weight:600;border-bottom:0;padding-top:16px;font-size:17px}
+.spec tfoot td:first-child {text-align:right}
+.pricing {margin-top:24px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr);gap:clamp(24px,4vw,64px);padding:clamp(24px,2.6vw,42px);border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.pricing p {margin:14px 0 26px;color:var(--muted)}
+.pricing ul {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px;align-content:start}
+.pricing li {display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;margin:0 !important;border-bottom:1px solid var(--line)}
+.pricing li b {white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
 /* Компания, партнёры и новости */
 .about {display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
 .about img {width:100%;height:100%;min-height:360px;object-fit:cover;border-radius:var(--radius)}
@@ -265,7 +289,11 @@ dialog h2 {font-size:30px;margin:0 35px 20px 0}
   .services {grid-template-columns:36% 1fr;gap:5%}
   .partners,.contact {gap:4%;grid-template-columns: .9fr 1fr}
   .partners .btn {padding-inline:14px;font-size:14px}
-  .calc {gap:3%;padding:24px}
+  .calc {padding:24px}
+  .fields {grid-template-columns:1fr 1fr}
+  .field.half {grid-column:1/-1}
+  .result {grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label actions" "price actions" "note note";row-gap:4px}
+  .result .note {margin-top:12px}
   .foot-grid {grid-template-columns:1fr 1.25fr 1fr}
   .foot .brand {grid-column:1/-1;margin-bottom:10px}
 }
@@ -284,8 +312,16 @@ dialog h2 {font-size:30px;margin:0 35px 20px 0}
   .filters button {font-size:15px;padding:14px;gap:14px}
   .news {gap:20px}
   .about img {max-height:360px;min-height:0}
-  .result {display:grid;grid-template-columns:1fr auto;column-gap:16px}
-  .result .btn {margin:0;grid-column:2;grid-row:1/4}
+  .pricing {grid-template-columns:1fr}
+  .spec thead {display:none}
+  .spec tbody tr,.spec tfoot tr {display:grid;grid-template-columns:auto auto 1fr;gap:4px 8px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .spec td,.spec tfoot td {padding:0;border:0}
+  .spec td.n {display:none}
+  .spec td.art,.spec td.name,.spec tr.empty td {grid-column:1/-1}
+  .spec td.qty,.spec td.cost {text-align:left;color:var(--muted)}
+  .spec td.qty::after {content:" ×"}
+  .spec tfoot tr {grid-template-columns:1fr auto;border:0}
+  .spec tfoot td:first-child {text-align:left}
   .price {margin:8px 0}
   .partners .lead,.contact .lead {max-width:54ch}
   .direct {flex-direction:row;gap:24px;margin-top:20px;font-size:17px}
@@ -338,7 +374,8 @@ dialog h2 {font-size:30px;margin:0 35px 20px 0}
   .services {gap:14px}
   .calc {padding:0;border:0;gap:24px}
   .result {display:block;padding:22px}
-  .result .btn {margin-top:20px}
+  .price {margin:6px 0 12px}
+  .calc-actions {margin-top:20px;flex-wrap:wrap}
   .news {gap:28px}
   .news article {padding-top:16px}
   .news h3 {margin-top:8px}
@@ -359,6 +396,8 @@ dialog h2 {font-size:30px;margin:0 35px 20px 0}
   .intro .actions {flex-direction:column;gap:10px}
   .intro .btn,.actions .btn,.result .btn,.contact .btn {width:100%;font-size:15px}
   .fields {grid-template-columns:1fr;gap:16px}
+  .calc-actions {flex-direction:column}
+  .pricing ul {grid-template-columns:1fr}
   .direct {flex-direction:column;gap:10px}
   .foot-grid {grid-template-columns:1fr;gap:28px}
   .foot-grid nav:first-of-type {display:grid;grid-template-columns:1fr 1fr}
@@ -510,12 +549,29 @@ dialog h2 {font-size:30px;margin:0 35px 20px 0}
       </article>
       <article class="card compact" id="mobile-bdm">
         <div><h3>МЗ АРМ «БДМ»</h3><p>Мобильное защищённое автоматизированное рабочее место.</p></div>
-        <a class="round" href="#calculator" data-solution="2" aria-label="Рассчитать стоимость МЗ АРМ «БДМ»"><svg aria-hidden="true" class="icon"><use href="#ne"/></svg></a>
+        <a class="round" href="#request" data-ask="МЗ АРМ «БДМ»" aria-label="Запросить стоимость МЗ АРМ «БДМ»"><svg aria-hidden="true" class="icon"><use href="#ne"/></svg></a>
       </article>
       <article class="card compact" id="key-bdm">
         <div><h3>СКЗИ «БДМ-АРМ-ФК»</h3><p>Автоматизированное рабочее место формирования ключей.</p></div>
-        <a class="round" href="#calculator" data-solution="3" aria-label="Рассчитать стоимость СКЗИ «БДМ-АРМ-ФК»"><svg aria-hidden="true" class="icon"><use href="#ne"/></svg></a>
+        <a class="round" href="#request" data-ask="СКЗИ «БДМ-АРМ-ФК»" aria-label="Запросить стоимость СКЗИ «БДМ-АРМ-ФК»"><svg aria-hidden="true" class="icon"><use href="#ne"/></svg></a>
       </article>
+    </div>
+    <div class="pricing" id="prices">
+      <div>
+        <h3>Цены ЗАСТАВА</h3>
+        <p>Прайс для заказчиков от 01.10.2026, цены с НДС 22%. Стандартная техподдержка на 1 год входит в цену.</p>
+        <a class="btn line" href="#calculator"><svg aria-hidden="true" class="icon"><use href="#calc-icon"/></svg> Собрать спецификацию</a>
+      </div>
+      <ul>
+        <li><span>ПО «ЗАСТАВА-Управление»</span><b>123&nbsp;000&nbsp;₽</b></li>
+        <li><span>ПО «ЗАСТАВА-Офис»</span><b>123&nbsp;000&nbsp;₽</b></li>
+        <li><span>ЗАСТАВА-150</span><b>270&nbsp;000&nbsp;₽</b></li>
+        <li><span>ЗАСТАВА-1500</span><b>от 980&nbsp;000&nbsp;₽</b></li>
+        <li><span>ЗАСТАВА-6000</span><b>от 2&nbsp;750&nbsp;000&nbsp;₽</b></li>
+        <li><span>ЗАСТАВА-10000</span><b>от 6&nbsp;120&nbsp;000&nbsp;₽</b></li>
+        <li><span>«ЗАСТАВА-Клиент», за&nbsp;рабочее место</span><b>от 5&nbsp;800&nbsp;₽</b></li>
+        <li><span>ЗАСТАВА-ТК, тонкий клиент</span><b>240&nbsp;000&nbsp;₽</b></li>
+      </ul>
     </div>
   </section>
   <section class="section soft" id="services">
@@ -596,38 +652,65 @@ dialog h2 {font-size:30px;margin:0 35px 20px 0}
   </section>
   <section id="calculator" class="section wrap">
     <h2>Калькулятор стоимости</h2>
+    <p class="calc-lead">Соберите спецификацию ЗАСТАВА по прайсу для заказчиков. Итог пересчитывается сразу, расчёт можно скачать в Excel или отправить нам.</p>
     <form id="estimate" class="calc">
       <div class="fields">
-        <label class="field full">Решение
-          <select name="solution">
-            <option value="zastava">ЗАСТАВА</option>
-            <option value="bdm">Базовый Доверенный Модуль</option>
-            <option value="mobile">МЗ АРМ «БДМ»</option>
-            <option value="keys">СКЗИ «БДМ-АРМ-ФК»</option>
+        <label class="field half hinted">Сервер управления
+          <select name="manager"></select>
+          <small id="hint-manager"></small>
+        </label>
+        <label class="field half hinted">VPN-шлюз
+          <select name="gateway"></select>
+          <small id="hint-gateway"></small>
+        </label>
+        <label class="field">VPN-шлюзов, шт.
+          <input type="number" name="gateways" min="1" max="999" step="1" required value="2" inputmode="numeric">
+        </label>
+        <label class="field">Класс VPN-клиента
+          <select name="clientClass">
+            <option value="KC1">КС1</option>
+            <option value="KC3">КС3, для Astra Linux SE</option>
           </select>
         </label>
-        <label class="field">Рабочие места
-          <input type="number" name="seats" min="1" max="99999" required value="50" inputmode="numeric">
+        <label class="field">Рабочих мест с VPN-клиентом
+          <input type="number" name="seats" min="0" max="99999" step="1" required value="50" inputmode="numeric">
         </label>
-        <label class="field">Филиалы
-          <input type="number" name="branches" min="0" max="999" required value="2" inputmode="numeric">
+        <label class="field">Тонких клиентов ЗАСТАВА-ТК
+          <input type="number" name="thin" min="0" max="9999" step="1" required value="0" inputmode="numeric">
         </label>
-        <label class="field full">Срок поддержки
+        <label class="field">USB-токенов ESMART Metal Gold
+          <input type="number" name="tokens" min="0" max="99999" step="1" required value="0" inputmode="numeric">
+        </label>
+        <label class="field">Смарт-карт ESMART Token
+          <input type="number" name="cards" min="0" max="99999" step="1" required value="0" inputmode="numeric">
+        </label>
+        <label class="field half">Техническая поддержка
           <select name="support">
-            <option value="0">Без поддержки</option>
-            <option value="1" selected>1 год</option>
-            <option value="2">2 года</option>
-            <option value="3">3 года</option>
+            <option value="0">Стандартная на 1 год — входит в цену</option>
+            <option value="t1-1">Стандартная, продлить ещё на 1 год</option>
+            <option value="t1-2">Стандартная, продлить ещё на 2 года</option>
+            <option value="et1-1">Расширенная на 2-й год</option>
+            <option value="et1-2">Расширенная на 2-й и 3-й годы</option>
           </select>
         </label>
-        <label class="check full"><input type="checkbox" class="switch" name="cert" role="switch" checked>Сертифицированное исполнение</label>
-        <label class="check full"><input type="checkbox" class="switch" name="install" role="switch">Внедрение</label>
+        <label class="check full"><input type="checkbox" class="switch" name="kits" role="switch">Установочные комплекты для ПО — 1&nbsp;850&nbsp;₽ за комплект</label>
       </div>
       <div class="result">
-        <p>Предварительная стоимость</p>
+        <p>Итого с НДС 22%</p>
         <output class="price" aria-live="polite" id="sum">—</output>
-        <div class="note" id="calc-note">Пример расчёта по условным ценам. Точную стоимость определим после уточнения задачи.</div>
-        <button class="btn" type="submit">Отправить расчёт <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+        <div class="note" id="calc-note"></div>
+        <div class="calc-actions">
+          <button class="btn" type="submit">Отправить расчёт <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+          <button class="btn line" type="button" id="xlsx">Скачать в Excel</button>
+        </div>
+      </div>
+      <div class="spec">
+        <h3>Спецификация</h3>
+        <table id="spec">
+          <thead><tr><th class="n">№</th><th>Артикул</th><th>Наименование</th><th class="num">Кол-во</th><th class="num">Цена</th><th class="num">Сумма</th></tr></thead>
+          <tbody></tbody>
+          <tfoot><tr><td colspan="5">Итого с НДС 22%</td><td class="num" id="spec-total">—</td></tr></tfoot>
+        </table>
       </div>
     </form>
   </section>
@@ -817,58 +900,299 @@ one('#more').onclick = event => {
   more.querySelector('span').textContent = opened ? 'Все новости' : 'Свернуть';
 };
 
-// Демонстрационные тарифы в рублях. В теме WordPress заменить данными из прайса.
-const rates = {
-  zastava: {base:65000, seat:2500, branch:38000},
-  bdm:     {base:15000, seat:4800, branch:12000},
-  mobile:  {base:25000, seat:9200, branch:16000},
-  keys:    {base:32000, seat:7200, branch:14000}
+// Калькулятор ЗАСТАВА по прайсу для заказчиков от 01.10.2026. Цены в рублях с НДС 22%.
+// В теме WordPress эти данные редактируются в панели управления.
+const priceDate = '01.10.2026';
+const money = new Intl.NumberFormat('ru-RU', {maximumFractionDigits:0});
+const rub = n => money.format(n) + '\u00a0₽';
+const catalog = {};
+function product(code, name, price, object, t1, et1) {
+  catalog[code] = {art:'P-ZSTV-UL-' + code, name, price, object, t1, et1};
+}
+const tpName = (level, object) => 'Сертификат на ' + (level === 'T1' ? 'стандартную' : 'расширенную') + ' техническую поддержку ' + object + ' сроком на 1 год';
+const soft = (kind, cls) => (cls === 'KC1' ? 'программного' : 'программно-аппаратного') + ' комплекса «VPN/FW «ЗАСТАВА-' + kind + '», версия 8 ' + (cls === 'KC1' ? 'КС1' : 'КС3');
+
+product('ZM-KC1', 'Лицензия на право использования программного комплекса «ЗАСТАВА-Управление», версия 8 КС1', 123000, soft('Управление','KC1'), 24600, 36900);
+product('ZM-KC3', 'Лицензия на право использования программно-аппаратного комплекса «ЗАСТАВА-Управление», версия 8 КС3', 123000, soft('Управление','KC3'), 24600, 36900);
+product('ZM-APK-1500', 'Аппаратно-программный комплекс «ЗАСТАВА-Управление 1500», версия 8 КС3', 980000, 'продукта АПК «VPN/FW ЗАСТАВА-Управление-1500»', 196000, 294000);
+product('ZM-APK-6000', 'Аппаратно-программный комплекс «ЗАСТАВА-Управление 6000», версия 8 КС3', 2650000, 'продукта АПК «VPN/FW ЗАСТАВА-Управление-6000»', 530000, 795000);
+product('ZO-KC1', 'Лицензия на право использования программного комплекса «VPN/FW «ЗАСТАВА-Офис», версия 8 КС1', 123000, soft('Офис','KC1'), 24600, 36900);
+product('ZO-KC3', 'Лицензия на право использования и управления программно-аппаратного комплекса «VPN/FW «ЗАСТАВА-Офис», версия 8 КС3', 123000, soft('Офис','KC3'), 24600, 36900);
+product('ZO-APK-150', 'Аппаратно-программный комплекс «VPN/FW ЗАСТАВА-150»', 270000, 'продукта АПК «VPN/FW ЗАСТАВА-150»', 54000, 81000);
+const series = {
+  1500: [[980000,196000,294000],[1180000,236000,354000],[1250000,250000,375000],[1305000,261000,391500],[1370000,274000,411000]],
+  6000: [[2750000,550000,825000],[2830000,566000,849000],[2910000,582000,873000],[2980000,596000,894000]],
+  10000: [[6120000,1224000,1836000],[6250000,1250000,1875000],[6580000,1316000,1974000]]
 };
+Object.entries(series).forEach(([model, sets]) => sets.forEach(([price, t1, et1], i) => {
+  product('ZO-APK-' + model + '-K' + (i + 1), 'Аппаратно-программный комплекс «VPN/FW ЗАСТАВА-' + model + '» комплектация ' + (i + 1), price,
+    'продукта АПК «VPN/FW ЗАСТАВА-' + model + '» комплектация ' + (i + 1), t1, et1);
+}));
+catalog.TK = {art:'P-ZSTV-UL-APK-TK', name:'Аппаратно-программный комплекс «VPN/FW ЗАСТАВА-ТК», версия 6', price:240000, object:'продукта АПК «VPN/FW ЗАСТАВА-ТК»', t1:48000, et1:72000, tpCode:'APK-TK'};
+// VPN-клиент: цена за место зависит от количества (1–50, 51–250, 251–500, больше 500)
+const clientTiers = [[50,'50',8300,1660,2490],[250,'250',8000,1600,2400],[500,'500',7300,1460,2190],[Infinity,'999',5800,1160,1740]];
+const clientName = cls => 'Лицензия на право использования ' + (cls === 'KC1' ? 'программного' : 'программно-аппаратного') + ' комплекса «VPN/FW «ЗАСТАВА-Клиент», версия 8 ' + (cls === 'KC1' ? 'КС1' : 'КС3');
+const extras = {
+  token: {art:'P-ZSTV-UL-ESMART-TG', name:'USB-носитель ESMART Token ГОСТ Metal Gold', price:23500},
+  card: {art:'P-ZSTV-UL-ESMART-T', name:'Смарт-карта ESMART Token ГОСТ', price:12800},
+  mount: {art:'P-ZSTV-APK-150-MK', name:'Монтажный комплект для АПК «VPN/FW «ЗАСТАВА-150»', price:7200}
+};
+const kitNames = {ZM:'«ЗАСТАВА-Управление»', ZO:'«VPN/FW «ЗАСТАВА-Офис»', ZC:'«VPN/FW «ЗАСТАВА-Клиент»'};
+const datasheet = {
+  150: ['6×1 GbE'], 1500: ['4×1 GbE, 2×1 Gb SFP','8×1 GbE, 2×1 Gb SFP','12×1 GbE, 2×1 Gb SFP','4×1 GbE, 10×1 Gb SFP','4×1 GbE, 2×1 Gb SFP, 4×10 Gb SFP+'],
+  6000: ['4×10 SFP+, 4×1 GbE','4×1 GbE, 4×1 Gb SFP, 4×10/25 Gb SFP28','8×1 GbE, 4×10/25 Gb SFP28','4×1 GbE, 8×10 Gb SFP+'],
+  10000: ['5×1 GbE, 4×10 Gb SFP+','1×1 GbE, 8×10 Gb SFP+','1×1 GbE, 4×10 Gb SFP+, 4×10/25 GbE SFP28']
+};
+const speed = {150:[590,650,500], 1500:[1170,1200,1000], 6000:[13480,24500,5000], 10000:[19950,24650,12000]};
+
 const estimate = one('#estimate');
 const fields = estimate.elements;
-const money = new Intl.NumberFormat('ru-RU', {maximumFractionDigits:0});
 const sum = one('#sum');
 const note = one('#calc-note');
-const disclaimer = note.textContent;
+const specBody = one('#spec tbody');
+const specTotal = one('#spec-total');
+const xlsxButton = one('#xlsx');
 let mode = 'consult';
-function calculate() {
-  const valid = fields.seats.validity.valid && fields.branches.validity.valid;
-  if (!valid) {
-    sum.textContent = '—';
-    note.textContent = 'Укажите целое число рабочих мест от 1 до 99 999 и филиалов от 0 до 999.';
-  } else {
-    const rate = rates[fields.solution.value];
-    const license = rate.base + rate.seat * fields.seats.valueAsNumber + rate.branch * fields.branches.valueAsNumber;
-    const support = 0.12 * Number(fields.support.value);
-    const cert = fields.cert.checked ? 0.15 : 0;
-    const install = fields.install.checked ? 30000 + 8000 * fields.branches.valueAsNumber : 0;
-    sum.textContent = money.format(license * (1 + support + cert) + install) + ' ₽';
-    note.textContent = disclaimer;
+let spec = [];
+
+function option(select, value, text, group = select) {
+  const node = new Option(text, value);
+  group.append(node);
+  return node;
+}
+option(fields.manager, '', 'Не нужен — сервер управления уже есть');
+['ZM-KC1','ZM-KC3','ZM-APK-1500','ZM-APK-6000'].forEach(code => {
+  const labels = {'ZM-KC1':'ПО «ЗАСТАВА-Управление», КС1','ZM-KC3':'ПО «ЗАСТАВА-Управление», КС3','ZM-APK-1500':'АПК «ЗАСТАВА-Управление 1500»','ZM-APK-6000':'АПК «ЗАСТАВА-Управление 6000»'};
+  option(fields.manager, code, labels[code] + ' — ' + rub(catalog[code].price));
+});
+fields.manager.value = 'ZM-KC1';
+option(fields.gateway, '', 'Без VPN-шлюза');
+function group(label) {
+  const node = document.createElement('optgroup');
+  node.label = label;
+  fields.gateway.append(node);
+  return node;
+}
+let g = group('Программные');
+option(fields.gateway, 'ZO-KC1', 'ПО «ЗАСТАВА-Офис», КС1 — ' + rub(123000), g);
+option(fields.gateway, 'ZO-KC3', 'ПО «ЗАСТАВА-Офис», КС3 — ' + rub(123000), g);
+g = group('ЗАСТАВА-150');
+option(fields.gateway, 'ZO-APK-150', 'ЗАСТАВА-150 — ' + rub(270000), g);
+option(fields.gateway, 'ZO-APK-150+MK', 'ЗАСТАВА-150 с монтажным комплектом в стойку — ' + rub(277200), g);
+Object.entries(series).forEach(([model, sets]) => {
+  g = group('ЗАСТАВА-' + model);
+  sets.forEach(([price], i) => option(fields.gateway, 'ZO-APK-' + model + '-K' + (i + 1), 'ЗАСТАВА-' + model + ', комплектация ' + (i + 1) + ' — ' + rub(price), g));
+});
+fields.gateway.value = 'ZO-APK-150';
+
+const hints = {
+  manager: one('#hint-manager'),
+  gateway: one('#hint-gateway')
+
+};
+function gatewayHint(code) {
+  if (!code) return 'Шлюз не добавлен в расчёт.';
+  if (code.startsWith('ZO-KC')) return 'Устанавливается на платформу заказчика, производительность зависит от платформы.' + (code === 'ZO-KC3' ? ' КС3 — на платформу с АПМДЗ «Соболь».' : '');
+  const [, model, set] = code.match(/APK-(\d+)(?:-K(\d))?/);
+  const [crypto, firewall, clients] = speed[model];
+  return 'Интерфейсы: ' + datasheet[model][(Number(set) || 1) - 1] + '. Шифрование до ' + money.format(crypto) + ' Мб/с, межсетевой экран до ' + money.format(firewall) + ' Мб/с, до ' + money.format(clients) + ' VPN-клиентов одновременно.';
+}
+function tier(count) {
+  return clientTiers.find(([limit]) => count <= limit);
+}
+function line(art, name, qty, price) {
+  if (qty > 0) spec.push({art, name, qty, price});
+}
+function build() {
+  spec = [];
+  const years = Number(fields.support.value.split('-')[1] || 0);
+  const level = fields.support.value.split('-')[0].toUpperCase();
+  const supported = [];
+  const kits = new Set();
+  const take = (code, qty) => {
+    const item = catalog[code];
+    line(item.art, item.name, qty, item.price);
+    if (qty > 0) supported.push([item, qty, code]);
+  };
+  if (fields.manager.value) {
+    take(fields.manager.value, 1);
+    if (/KC\d$/.test(fields.manager.value)) kits.add(fields.manager.value);
   }
+  const gateways = fields.gateways.valueAsNumber || 0;
+  const gateway = fields.gateway.value;
+  if (gateway && gateways > 0) {
+    take(gateway.replace('+MK', ''), gateways);
+    if (gateway.endsWith('+MK')) line(extras.mount.art, extras.mount.name, gateways, extras.mount.price);
+    if (/KC\d$/.test(gateway)) kits.add(gateway);
+  }
+  const seats = fields.seats.valueAsNumber || 0;
+  const cls = fields.clientClass.value;
+  const [, suffix, seatPrice, seatT1, seatET1] = tier(Math.max(seats, 1));
+  line('P-ZSTV-UL-ZC-' + cls, clientName(cls), seats, seatPrice);
+  if (seats > 0) kits.add('ZC-' + cls);
+  take('TK', fields.thin.valueAsNumber || 0);
+  line(extras.token.art, extras.token.name, fields.tokens.valueAsNumber || 0, extras.token.price);
+  line(extras.card.art, extras.card.name, fields.cards.valueAsNumber || 0, extras.card.price);
+  if (fields.kits.checked) kits.forEach(code => {
+    const [family, kc] = code.split('-');
+    line('P-ZSTV-' + family + '-' + kc + '-INST', 'Установочный комплект ' + kitNames[family] + ', версия 8 ' + (kc === 'KC1' ? 'КС1' : 'КС3'), 1, 1850);
+  });
+  if (years) {
+    supported.forEach(([item, qty, code]) => {
+      const tpCode = item.tpCode || code;
+      line('P-ZSTV-' + level + '-' + tpCode, tpName(level, item.object), qty * years, level === 'T1' ? item.t1 : item.et1);
+    });
+    line('P-ZSTV-' + level + '-ZC-' + cls + '-' + suffix, tpName(level, soft('Клиент', cls)), seats * years, level === 'T1' ? seatT1 : seatET1);
+  }
+  return spec.reduce((total, row) => total + row.qty * row.price, 0);
+}
+function cell(tag, text, className) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function calculate() {
+  const numbers = ['gateways','seats','thin','tokens','cards'];
+  fields.gateways.disabled = !fields.gateway.value;
+  const valid = numbers.every(name => fields[name].disabled || fields[name].validity.valid);
+  hints.manager.textContent = (fields.manager.value ? 'Цена: ' + rub(catalog[fields.manager.value].price) + '. ' : '') + 'Нужен при создании новой сети. АПК 1500 управляет сетью до 1 000 VPN-клиентов или 50 шлюзов, АПК 6000 — более крупной.';
+  const gw = fields.gateway.value.replace('+MK', '');
+  hints.gateway.textContent = (gw ? 'Цена: ' + rub(catalog[gw].price + (fields.gateway.value.endsWith('+MK') ? extras.mount.price : 0)) + ' за шлюз. ' : '') + gatewayHint(gw);
+  const seats = fields.seats.valueAsNumber || 0;
+
+  specBody.replaceChildren();
+  if (!valid) {
+    spec = [];
+    sum.textContent = '—';
+    note.textContent = 'Укажите количество целым числом от 0. Шлюзов — до 999, рабочих мест — до 99 999.';
+    specTotal.textContent = '—';
+  } else {
+    const total = build();
+    sum.textContent = rub(total);
+    note.textContent = spec.length ? 'Позиций в спецификации: ' + spec.length + '. Прайс для заказчиков от ' + priceDate + ', цены с НДС 22%. Стандартная техподдержка на 1 год входит в цену оборудования и лицензий.' : 'Выберите оборудование или лицензии — спецификация появится ниже.';
+    specTotal.textContent = rub(total);
+    spec.forEach((row, i) => {
+      const tr = document.createElement('tr');
+      tr.append(cell('td', String(i + 1), 'n'), cell('td', row.art, 'art'), cell('td', row.name, 'name'),
+        cell('td', money.format(row.qty), 'num qty'), cell('td', rub(row.price), 'num cost'), cell('td', rub(row.qty * row.price), 'num total'));
+      specBody.append(tr);
+    });
+  }
+  if (!spec.length) {
+    const tr = document.createElement('tr');
+    tr.className = 'empty';
+    tr.append(cell('td', valid ? 'Позиции не выбраны' : 'Проверьте количество в полях выше'));
+    tr.firstChild.colSpan = 6;
+    specBody.append(tr);
+  }
+  xlsxButton.disabled = estimate.querySelector('[type=submit]').disabled = !spec.length;
   if (mode === 'estimate') {
-    if (valid) showContext(estimateText());
+    if (spec.length) showContext(estimateText());
     else setRequest('consult');
   }
 }
 function estimateText() {
-  return [
-    fields.solution.selectedOptions[0].text,
-    'Рабочие места: ' + fields.seats.value + ', филиалы: ' + fields.branches.value,
-    'Поддержка: ' + fields.support.selectedOptions[0].text,
-    'Сертифицированное исполнение: ' + (fields.cert.checked ? 'да' : 'нет'),
-    'Внедрение: ' + (fields.install.checked ? 'да' : 'нет'),
-    'Итого по условным ценам: ' + sum.textContent
-  ].join('\n');
+  return ['Спецификация по прайсу от ' + priceDate + ', цены с НДС 22%:']
+    .concat(spec.map((row, i) => (i + 1) + '. ' + row.art + ' — ' + row.name + ' — ' + money.format(row.qty) + ' шт. × ' + rub(row.price) + ' = ' + rub(row.qty * row.price)))
+    .concat('Итого: ' + sum.textContent).join('\n');
 }
 estimate.addEventListener('input', calculate);
 estimate.addEventListener('change', calculate);
 estimate.onsubmit = event => {
   event.preventDefault();
   calculate();
+  if (!spec.length) return;
   setRequest('estimate', estimateText());
   location.hash = 'request';
   one('#request').scrollIntoView();
   one('#inquiry').elements.client.focus({preventScroll:true});
+};
+
+// Выгрузка спецификации в Excel (.xlsx) без внешних библиотек
+const crcTable = Array.from({length:256}, (_, n) => {
+  let c = n;
+  for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+  return c >>> 0;
+});
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (const b of bytes) c = crcTable[(c ^ b) & 255] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function zip(files) {
+  const encoder = new TextEncoder();
+  const parts = [], central = [];
+  let offset = 0;
+  files.forEach(([name, text]) => {
+    const nameBytes = encoder.encode(name), data = encoder.encode(text), crc = crc32(data);
+    const head = new DataView(new ArrayBuffer(30));
+    [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,0,2],[12,0x21,2],[14,crc,4],[18,data.length,4],[22,data.length,4],[26,nameBytes.length,2],[28,0,2]]
+      .forEach(([at, value, size]) => size === 4 ? head.setUint32(at, value, true) : head.setUint16(at, value, true));
+    const dir = new DataView(new ArrayBuffer(46));
+    [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,0,2],[14,0x21,2],[16,crc,4],[20,data.length,4],[24,data.length,4],[28,nameBytes.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,offset,4]]
+      .forEach(([at, value, size]) => size === 4 ? dir.setUint32(at, value, true) : dir.setUint16(at, value, true));
+    parts.push(head, nameBytes, data);
+    central.push(dir, nameBytes);
+    offset += 30 + nameBytes.length + data.length;
+  });
+  const size = central.reduce((n, part) => n + part.byteLength, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  [[0,0x06054b50,4],[4,0,2],[6,0,2],[8,files.length,2],[10,files.length,2],[12,size,4],[16,offset,4],[20,0,2]]
+    .forEach(([at, value, size4]) => size4 === 4 ? end.setUint32(at, value, true) : end.setUint16(at, value, true));
+  return new Blob([...parts, ...central, end], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const esc = text => String(text).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function workbook() {
+  const today = new Date().toLocaleDateString('ru-RU');
+  const rows = [];
+  const text = (ref, value, style = 0) => '<c r="' + ref + '" t="inlineStr" s="' + style + '"><is><t xml:space="preserve">' + esc(value) + '</t></is></c>';
+  const num = (ref, value, style = 0, formula = '') => '<c r="' + ref + '" s="' + style + '">' + (formula ? '<f>' + formula + '</f>' : '') + '<v>' + value + '</v></c>';
+  rows.push('<row r="1">' + text('A1', 'АО «ЭЛВИС-ПЛЮС» — спецификация, предварительный расчёт', 1) + '</row>');
+  rows.push('<row r="2">' + text('A2', 'Прайс для заказчиков от ' + priceDate + '. Цены в рублях, с НДС 22%. Дата расчёта: ' + today) + '</row>');
+  rows.push('<row r="4">' + ['№','Артикул','Наименование','Кол-во','Цена, ₽','Сумма, ₽'].map((h, i) => text('ABCDEF'[i] + 4, h, 2)).join('') + '</row>');
+  spec.forEach((row, i) => {
+    const r = i + 5;
+    rows.push('<row r="' + r + '">' + num('A' + r, i + 1, 5) + text('B' + r, row.art, 5) + text('C' + r, row.name, 4) + num('D' + r, row.qty, 5) +
+      num('E' + r, row.price, 3) + num('F' + r, row.qty * row.price, 3, 'D' + r + '*E' + r) + '</row>');
+  });
+  const last = spec.length + 4, totalRow = last + 1;
+  const total = spec.reduce((n, row) => n + row.qty * row.price, 0);
+  rows.push('<row r="' + totalRow + '">' + text('C' + totalRow, 'Итого с НДС 22%', 1) + num('F' + totalRow, total, 6, 'SUM(F5:F' + last + ')') + '</row>');
+  const sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+    '<cols><col min="1" max="1" width="5" customWidth="1"/><col min="2" max="2" width="29" customWidth="1"/><col min="3" max="3" width="64" customWidth="1"/><col min="4" max="4" width="9" customWidth="1"/><col min="5" max="6" width="16" customWidth="1"/></cols>' +
+    '<sheetData>' + rows.join('') + '</sheetData><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+  const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF3E7CB"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFD9D4C7"/></bottom><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
+    '<xf numFmtId="4" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="4" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  return zip([
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Спецификация" sheetId="1" r:id="rId1"/></sheets><calcPr fullCalcOnLoad="1"/></workbook>'],
+    ['xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/worksheets/sheet1.xml', sheet],
+    ['xl/styles.xml', styles]
+  ]);
+}
+xlsxButton.onclick = () => {
+  calculate();
+  if (!spec.length) return;
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(workbook());
+  link.download = 'ELVIS-PLUS-specifikaciya-' + new Date().toISOString().slice(0, 10) + '.xlsx';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
 calculate();
 
@@ -885,11 +1209,7 @@ popup.addEventListener('click', e => {
   const bounds = popup.getBoundingClientRect();
   if (e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom) popup.close();
 });
-function selectSolution(index) {
-  fields.solution.selectedIndex = Number(index);
-  calculate();
-}
-all('[data-solution]').forEach(a => a.onclick = () => selectSolution(a.dataset.solution));
+all('[data-ask]').forEach(a => a.onclick = () => setRequest('consult', 'Запрос стоимости: ' + a.dataset.ask));
 const features = [
   ['Комплексная защита устройств','Централизованное управление','Безопасный удалённый доступ','Шифрование трафика и контроль доступа'],
   ['Многофакторная аутентификация','Контроль целостности среды обработки информации','Шифрование всех данных']
@@ -901,8 +1221,11 @@ all('[data-product]').forEach(button => {
     showDialog(card.querySelector('h3').textContent,
       '<p>' + card.querySelector('p').textContent + '</p><ul>' +
       features[index].map(text => '<li>' + text + '</li>').join('') +
-      '</ul><a class="btn" href="#calculator">Рассчитать стоимость</a>');
-    detail.querySelector('a').onclick = () => {selectSolution(index); popup.close()};
+      '</ul>' + (index ? '<a class="btn" href="#request">Запросить стоимость</a>' : '<a class="btn" href="#calculator">Рассчитать стоимость</a>'));
+    detail.querySelector('a').onclick = () => {
+      if (index) setRequest('consult', 'Запрос стоимости: ' + card.querySelector('h3').textContent);
+      popup.close();
+    };
   };
 });
 
