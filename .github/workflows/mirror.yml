@@ -76,6 +76,13 @@ jobs:
           cp ../tools/404.html 404.html
           mkdir -p d && cp ../tools/404.html d/index.html  # демо клиентов: /d/<проект>/ — с сервера бота
           printf 'User-agent: *\nDisallow: /d/\nDisallow: /clients/\n' > robots.txt
+          # демо клиентов от бота (clients/<имя>-<6 знаков>) переносим из прошлой версии: сборка не должна их терять
+          if git -C .. fetch -q --depth 1 origin gh-pages 2>/dev/null; then
+            mkdir -p ../_prev clients && git -C .. archive FETCH_HEAD clients | tar -x -C ../_prev
+            for d in ../_prev/clients/*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]; do
+              if [ -d "$d" ] && [ ! -e "clients/$(basename "$d")" ]; then cp -R "$d" clients/; fi
+            done
+          fi
           python3 ../tools/moved.py .  # с 23.12 старые работы ведут на redritmo.com
           git init -q -b gh-pages
           git config user.name "ysd-mirror"
