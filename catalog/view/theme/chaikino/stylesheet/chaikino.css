@@ -213,7 +213,7 @@ body.ck{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:17
 .ck-foot h5{font-family:var(--fb);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .ck-foot a{color:var(--ink);text-decoration:none}
 .ck-foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:32px;padding-top:20px}
-.ck-foot .ck-credit a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.ck-foot .ck-credit a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.ck-foot-cols{grid-template-columns:1fr 1fr}.ck-foot-brand{grid-column:1/-1}}
 
 /* Уведомление */
