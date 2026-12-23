@@ -213,7 +213,14 @@ body.ck{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:17
 .ck-foot h5{font-family:var(--fb);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .ck-foot a{color:var(--ink);text-decoration:none}
 .ck-foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:32px;padding-top:20px}
-.ck-foot .ck-credit a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ck-foot-bottom{align-items:center}
+.ck-foot a.ck-rr{display:inline-flex;align-items:center;gap:12px;max-width:100%;padding:7px 7px 7px 18px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:14px;line-height:1.35;transition:border-color .2s}
+.ck-foot a.ck-rr:hover{border-color:var(--acc)}
+.ck-foot a.ck-rr b{color:var(--ink);font-weight:700}
+.ck-foot a.ck-rr .ck-rr-n{color:#ff6a62;white-space:nowrap}
+.ck-foot a.ck-rr i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff}
+.ck-foot a.ck-rr svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:520px){.ck-foot a.ck-rr{padding-left:14px}.ck-foot a.ck-rr .ck-rr-q{display:block}}
 @media(max-width:700px){.ck-foot-cols{grid-template-columns:1fr 1fr}.ck-foot-brand{grid-column:1/-1}}
 
 /* Уведомление */
