@@ -113,7 +113,7 @@ def cfg() -> dict:
     return {
         "slug": "design/tetrad", "brand": "Тетрадь", "favLetter": "Т",
         "layout": 'side', "header": 'float', "secHead": 'split', "resStyle": 'band', "ctaStyle": 'ac',  # layout
-        "title": "Тетрадь — дизайн приложения онлайн-школы · YSD DEV",
+        "title": "Тетрадь — дизайн приложения онлайн-школы · RedRitmo",
         "desc": "Дизайн мобильного приложения онлайн-школы: расписание, урок с материалами, домашка с пометками учителя красной ручкой, "
                 "успехи по предметам и экран родителя с абонементом; кликабельный прототип.",
         "theme": {"bg": "#f4f6fb", "ink": INK, "soft": "#3d4566", "mut": "#5b6383", "line": GRID, "line2": "#c6d0e6", "card": "#fff", "alt": "#eaeef8",

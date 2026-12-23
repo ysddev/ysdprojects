@@ -143,10 +143,9 @@ def build(bot_dir: Path) -> None:
     works = works_from_bot(bot_dir)
     n = len(works)
     cnt = Counter(w["c"] for w in works)
-    mark = re.sub(r"\s+", " ", (HOME / "ysdmk-symbol.svg").read_text(encoding="utf-8")).strip()
-    mark = mark.replace('<symbol id="ysdmk" viewBox="0 0 2346 852">', '<svg viewBox="0 0 2346 852" aria-label="YSD DEV" role="img">').replace("</symbol>", "</svg>")
-    title = f"{n} {pl(n, 'работа', 'работы', 'работ')} студии YSD DEV"
-    desc = (f"{n} живых проектов студии YSD DEV: сайты, интернет-магазины, боты, презентации и дизайн. "
+    mark = '<b style="font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1;flex:none">RedRitmo</b>'  # логотип студии текстом: рисованный знак был со старым именем
+    title = f"{n} {pl(n, 'работа', 'работы', 'работ')} студии RedRitmo"
+    desc = (f"{n} живых проектов студии RedRitmo: сайты, интернет-магазины, боты, презентации и дизайн. "
             "Каждый открывается и работает — не скриншоты.")
     chips = (f'<button type="button" data-k="all" aria-pressed="true">Все<em>{n}</em></button>'
              + "".join(f'<button type="button" data-k="{k}" aria-pressed="false">{t}<em>{cnt[k]}</em></button>' for k, t in KINDS if cnt[k]))
@@ -180,7 +179,7 @@ def build(bot_dir: Path) -> None:
 <div class="wrap"><div class="grid" id="grid">{"".join(card(w, i) for i, w in enumerate(works))}</div>
 <p class="empty" id="empty" hidden>Ничего не нашлось. Попробуйте другое слово или выберите «Все».</p></div>
 </main>
-<footer><div class="wrap"><span>© 2026 YSD DEV</span><a href="https://ysddev.com/" target="_blank" rel="noopener">Разработан с душой студией YSD DEV</a></div></footer>
+<footer><div class="wrap"><span>© 2026 RedRitmo</span><a href="https://ysddev.com/" target="_blank" rel="noopener">Разработан с душой студией RedRitmo</a></div></footer>
 <div class="cc" id="cc" role="region" aria-label="Куки"><p>Сайт использует куки и Яндекс Метрику, чтобы понимать, какие работы смотрят. Метрика включится только после согласия.
 <a href="https://ysddev.com/privacy.html#cookie" target="_blank" rel="noopener">Подробнее</a></p>
 <div><button type="button" id="ccN">Только необходимые</button><button type="button" class="y" id="ccY">Принять</button></div></div>

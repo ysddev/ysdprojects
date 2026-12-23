@@ -123,7 +123,7 @@ def cfg() -> dict:
     return {
         "slug": "design/sad", "brand": "Сад и уголь", "favLetter": "С",
         "layout": 'side', "header": 'bar', "secHead": 'center', "resStyle": 'band', "ctaStyle": 'line',  # layout
-        "title": "Сад и уголь — меню гриль-ресторана · YSD DEV",
+        "title": "Сад и уголь — меню гриль-ресторана · RedRitmo",
         "desc": "Дизайн меню гриль-ресторана: разворот на двух языках, метки аллергенов и блюд без мяса, фирменный знак и носители — "
                 "тейбл-тент, папка для счёта, барное меню, наклейка на доставку.",
         "theme": {"bg": "#efe8da", "ink": "#1f1c18", "soft": "#4c463b", "mut": "#82786a", "line": "#ddd2bd", "line2": "#c7b998",

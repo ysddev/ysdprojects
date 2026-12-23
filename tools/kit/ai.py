@@ -430,7 +430,7 @@ def build(c: dict) -> str:
 <section class="sec t0" id="faq"><div class="wrap" style="max-width:900px"><div class="reveal"><div class="kick">Вопросы</div><h2 style="margin:14px 0 24px">Частые вопросы</h2></div><div class="faq">{faq}</div></div></section>
 <section class="sec t0"><div class="wrap"><div class="cta-b reveal"><h2>{c['ctaTitle']}</h2><a class="btn" href="#demo">{e(c.get('ctaBtn', 'Попробовать ассистента'))}</a></div></div></section>
 </main>
-<footer class="wrap foot"><span>© 2026 {e(c['brand'])}</span><span>Ассистент разработан YSD DEV</span></footer>
+<footer class="wrap foot"><span>© 2026 {e(c['brand'])}</span><span>Ассистент разработан RedRitmo</span></footer>
 <script>window.AICFG={jdump(cfg)};</script>
 <script>{JS}</script>
 {('<script>' + D['js'] + '</script>') if D.get('js') else ''}

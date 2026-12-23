@@ -267,13 +267,13 @@ def build(c: dict) -> str:
 </head>
 <body class="{shc}">
 <header class="{bcls}"><div class="wrap in"><a class="bn" href="#top">{e(c['brand'])}</a><nav aria-label="Разделы кейса">{nav}</nav>
-<a class="dev" href="https://ysddev.com" rel="noopener">YSD DEV</a></div></header>
+<a class="dev" href="https://ysddev.com" rel="noopener">RedRitmo</a></div></header>
 <main>
 {hero}
 {''.join(render(s) for s in c['sections'])}
 <section class="sec"><div class="wrap"><div class="{ccls} rv"><h2>{c.get('ctaTitle', 'Нужен такой же дизайн?')}</h2><a class="btn" href="https://ysddev.com" rel="noopener">Обсудить проект</a></div></div></section>
 </main>
-<footer class="wrap foot"><span>© 2026 {e(c['brand'])}</span><a href="https://ysddev.com/" target="_blank" rel="noopener" style="color:inherit">Разработан с душой студией YSD DEV</a></footer>
+<footer class="wrap foot"><span>© 2026 {e(c['brand'])}</span><a href="https://ysddev.com/" target="_blank" rel="noopener" style="color:inherit">Разработан с душой студией RedRitmo</a></footer>
 <script>window.CASECFG={jdump(c.get('data', {}))};</script>
 <script>{JS}</script>
 {('<script>' + c['js'] + '</script>') if c.get('js') else ''}

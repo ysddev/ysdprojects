@@ -107,7 +107,7 @@ def cfg() -> dict:
     return {
         "slug": "design/klever", "brand": "Клевер", "favLetter": "К",
         "layout": 'cover', "header": 'bar', "secHead": 'stack', "resStyle": 'grid', "ctaStyle": 'ac',  # layout
-        "title": "Клевер — вывеска и наружная реклама · YSD DEV",
+        "title": "Клевер — вывеска и наружная реклама · RedRitmo",
         "desc": "Вывеска и наружная реклама цветочного магазина: фасад днём и ночью, проверка читаемости с расстояния, "
                 "кронштейн, штендер, билборд 3 × 6, оклейка витрины и указатель.",
         "theme": {"bg": "#f6f7f2", "ink": "#16241b", "soft": "#46574b", "mut": "#7b8a7f", "line": "#e1e6dd", "line2": "#c9d3c6",

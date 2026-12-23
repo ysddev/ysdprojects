@@ -260,7 +260,7 @@ p{margin:0}
  </div>
 </div></section>
 </main>
-<footer class="wrap foot"><span>© 2026 Клуб помощи «Сакура»</span><span class="dev">Разработан с душой студией <a href="https://ysddev.com/" target="_blank" rel="noopener">YSD DEV</a></span></footer>
+<footer class="wrap foot"><span>© 2026 Клуб помощи «Сакура»</span><span class="dev">Разработан с душой студией <a href="https://ysddev.com/" target="_blank" rel="noopener">RedRitmo</a></span></footer>
 <div class="toast" id="toast" role="status"><i>🔔</i><div><b id="toastT"></b><small id="toastS"></small></div><a href="#admin">Смотреть</a></div>
 
 <script>
@@ -269,7 +269,7 @@ var MAIN=[[['🔮 Консультация','konsult'],['🌙 Прогноз н�
 var MENU=[['🏠 Главное меню','menu']];
 function buy(o){o.back=o.back||'menu';o.pnode=o.pnode||'paid';return{set:o,next:'inv'}}
 var N={
- intro:{instant:1,say:[{html:"<div class='about'><b>Что умеет этот бот?</b><p>Запись на консультацию, прогноз на 2027 год, клуб помощи «Сакура», обучение Таро и Рунам.</p><p class='dev'>Разработано студией YSD DEV — ysddev.com</p></div>"}],kb:[[['Запустить','start','start',null,'/start']]]},
+ intro:{instant:1,say:[{html:"<div class='about'><b>Что умеет этот бот?</b><p>Запись на консультацию, прогноз на 2027 год, клуб помощи «Сакура», обучение Таро и Рунам.</p><p class='dev'>Разработано студией RedRitmo — ysddev.com</p></div>"}],kb:[[['Запустить','start','start',null,'/start']]]},
  start:{say:[{photo:'welcome',t:'Здравствуйте! Рада знакомству 🌸'},'Я практикую Таро и Руны и веду женский клуб помощи «Сакура». Помогаю найти ответы в отношениях, работе, деньгах и в выборе своего пути.\n\nЗдесь можно записаться на консультацию, заказать прогноз на 2027 год, вступить в клуб или пойти учиться. С чего начнём?'],kb:MAIN},
  menu:{say:['Главное меню. Выберите раздел:'],kb:MAIN},
  konsult:{say:[{photo:'konsult',t:'*Личная консультация*\n\nРазберём ваш вопрос на картах Таро и Рунах: отношения, работа, деньги, важный выбор. Онлайн, в удобное для вас время.'},'Когда вам удобнее?'],

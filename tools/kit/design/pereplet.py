@@ -96,7 +96,7 @@ def cfg() -> dict:
     return {
         "slug": "design/pereplet", "brand": "Переплёт", "favLetter": "П",
         "layout": 'split', "header": 'ink', "secHead": 'stack', "resStyle": 'line', "ctaStyle": 'block',  # layout
-        "title": "Переплёт — баннеры и соцсети книжного магазина · YSD DEV",
+        "title": "Переплёт — баннеры и соцсети книжного магазина · RedRitmo",
         "desc": "Баннеры и посты для книжного магазина: одна кампания в шести форматах — сторис, пост, квадрат, обложка сообщества, "
                 "баннер и растяжка — и шаблон, в котором меняется текст.",
         "theme": {"bg": "#f1ece2", "ink": "#1d1a16", "soft": "#57514a", "mut": "#8a8378", "line": "#ddd5c6", "line2": "#c2b9a8",

@@ -65,13 +65,13 @@ function social(w){
  buttons(['Пост','Карточка','История'],i=>{$('#canvas').dataset.i=i;$('#visual').textContent=[title,question,cta][i];$('#output').innerHTML='<h3>'+[question,title,title][i]+'</h3><p class="article">'+[main+' '+extra,main,extra][i]+'</p><b>'+cta+'</b>';$('#purpose').textContent=['Познакомить с предложением','Объяснить одну деталь','Пригласить к действию'][i]})
 }
 function detail(w){
- document.title=w.title+' · YSD DEV';
- root.innerHTML='<div class="row bar"><a href="#field-'+w.field+'">← '+areas[w.field]+'</a><a href="#dir-'+w.dir+'">'+dir[w.dir]+' ↗</a></div><section class="headline">'+k(w.sub+' / '+w.brand)+'<h1>'+w.title+'</h1></section><section id="board" class="board" style="'+palette(w.idx)+'"></section><div class="row footlink"><small>YSD DEV &nbsp; / &nbsp; '+areas[w.field]+'</small><a class="btn" href="#dir-'+w.dir+'">Другие работы →</a></div>';
+ document.title=w.title+' · RedRitmo';
+ root.innerHTML='<div class="row bar"><a href="#field-'+w.field+'">← '+areas[w.field]+'</a><a href="#dir-'+w.dir+'">'+dir[w.dir]+' ↗</a></div><section class="headline">'+k(w.sub+' / '+w.brand)+'<h1>'+w.title+'</h1></section><section id="board" class="board" style="'+palette(w.idx)+'"></section><div class="row footlink"><small>RedRitmo &nbsp; / &nbsp; '+areas[w.field]+'</small><a class="btn" href="#dir-'+w.dir+'">Другие работы →</a></div>';
  ({seo,ads,support,social})[w.dir](w)
 }
 function route(){
  const key=location.hash.slice(1).replace(/\/$/,'');
- let [mode,value]=key.split('-');document.title='Подборки по отраслям · YSD DEV';
+ let [mode,value]=key.split('-');document.title='Подборки по отраслям · RedRitmo';
  if(Object.hasOwn(items,key)&&items[key].args){detail(items[key]);window.scrollTo(0,0)}
  else {picker(mode==='dir'?'dir':'field',value);if(key) $('.chooser').scrollIntoView();else window.scrollTo(0,0)}
 }

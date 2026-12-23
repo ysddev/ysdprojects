@@ -527,7 +527,7 @@ def build(c: dict) -> str:
 <div><h5>Покупателям</h5><ul><li><a href="#catalog">Каталог</a></li><li><a href="#feat">{e(W['nav'])}</a></li><li><a href="#why">Доставка и оплата</a></li><li><a href="#faq">Возврат</a></li></ul></div>
 <div><h5>Компания</h5><ul>{''.join(f'<li><a href="#{h}">{e(t)}</a></li>' for t, h in c['nav'][:3])}<li><a href="#contacts">Контакты</a></li></ul></div>
 <div><h5>Связаться</h5><ul><li><a href="tel:+{''.join(ch for ch in ct.get('phone', '+7 (495) 000-00-00') if ch.isdigit())}">{e(ct.get('phone', '+7 (495) 000-00-00'))}</a></li><li>{e(ct['addr'])}</li><li>{e(ct['hours'])}</li></ul></div></div>
-<div class="imprint"><span>© 2026 {e(c['brand'])}</span><span>Сайт разработан YSD DEV</span></div>
+<div class="imprint"><span>© 2026 {e(c['brand'])}</span><span>Сайт разработан RedRitmo</span></div>
 </div></footer>"""
     dialogs = """
 <dialog class="drawer" id="cart" aria-labelledby="cartH"><div class="d-head"><h2 id="cartH">Корзина</h2><button class="x" type="button" data-x aria-label="Закрыть">×</button></div>

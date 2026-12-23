@@ -96,7 +96,7 @@ def cfg() -> dict:
     return {
         "slug": "design/mera", "brand": "Мера", "favLetter": "М",
         "layout": 'side', "header": 'center', "secHead": 'stack', "resStyle": 'line', "ctaStyle": 'block',  # layout
-        "title": "Мера — фирменный стиль магазина женской одежды · YSD DEV",
+        "title": "Мера — фирменный стиль магазина женской одежды · RedRitmo",
         "desc": "Фирменный стиль магазина женской одежды: логотип с сантиметровой лентой, палитра коллекций, шрифты, бирка-конструктор, "
                 "пакет, коробка, вывеска, пост, карта клиента и наклейка.",
         "theme": {"bg": CHALK, "ink": INK, "soft": "#4a4a44", "mut": "#7a796f", "line": "#dcdbd3", "line2": "#c3c2b8", "card": "#fff",

@@ -772,7 +772,7 @@ html.lock,html.lock body{overflow:hidden}
     <div class="tile t-ct" data-rv><a href="tel:+78460000000" class="nw">+7 (846) 000-00-00</a><p>Самара, ул. Ленинская, 147, первый этаж</p></div>
     <div class="tile t-word" data-rv aria-hidden="true"><span><svg><use href="#logo-i"/></svg>Ясно</span></div>
     <button class="tile t-go" type="button" data-go="ask" data-rv>Спросить Ясну<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 32h46M36 14l18 18-18 18"/></svg></button>
-    <p class="legal"><a href="https://ysddev.com">Разработан с душой студией YSD DEV</a></p>
+    <p class="legal"><a href="https://ysddev.com">Разработан с душой студией RedRitmo</a></p>
   </div>
 </footer>
 
@@ -1005,7 +1005,7 @@ if(f.dataset.m==='b')respond(()=>finalize(f.dataset.p,f.dataset.d,f.dataset.t,nm
 else respond(()=>{adminAdd({who:nm,sub:mk,what:'Вопрос администратору'+(qq?': «'+qq.slice(0,70)+(qq.length>70?'…':'')+'»':''),st:'Ждёт звонка',tone:'w',kind:'call'});S.lastQ='';save();
 return[T('Спасибо, '+nm+'! Передала вопрос администратору. Перезвоним на номер '+mk+' в рабочее время: '+HC+'.',[ADM,['Задать другой вопрос','retry','']])]})});
 function ics(id){const b=S.book[id];if(!b)return;const[y,mo,da]=b.d.split('-').map(Number),[h,mi]=b.t.split(':').map(Number),st=new Date(Date.UTC(y,mo-1,da,h-4,mi)),en=new Date(st.getTime()+30*6e4),f=x=>x.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//YSD DEV//Yasna//RU','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:yasno-'+id.replace(/\D/g,'')+'-'+Date.now()+'@ysdprojects.space','DTSTAMP:'+f(new Date()),'DTSTART:'+f(st),'DTEND:'+f(en),'SUMMARY:Приём: '+who(b.p),'LOCATION:Самара\\, ул. Ленинская\\, 147','DESCRIPTION:Клиника «Ясно»\\, запись '+id+'. Возьмите паспорт.','BEGIN:VALARM','TRIGGER:-PT24H','ACTION:DISPLAY','DESCRIPTION:Завтра приём в клинике «Ясно»','END:VALARM','END:VEVENT','END:VCALENDAR'];
+const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RedRitmo//Yasna//RU','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:yasno-'+id.replace(/\D/g,'')+'-'+Date.now()+'@ysdprojects.space','DTSTAMP:'+f(new Date()),'DTSTART:'+f(st),'DTEND:'+f(en),'SUMMARY:Приём: '+who(b.p),'LOCATION:Самара\\, ул. Ленинская\\, 147','DESCRIPTION:Клиника «Ясно»\\, запись '+id+'. Возьмите паспорт.','BEGIN:VALARM','TRIGGER:-PT24H','ACTION:DISPLAY','DESCRIPTION:Завтра приём в клинике «Ясно»','END:VALARM','END:VEVENT','END:VCALENDAR'];
 const u=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar;charset=utf-8'})),a=d.createElement('a');a.href=u;a.download='yasno-zapis.ics';d.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 
 /* composer */

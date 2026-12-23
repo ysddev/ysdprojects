@@ -108,7 +108,7 @@ def cfg() -> dict:
     return {
         "slug": "design/polosa", "brand": "Полоса", "favLetter": "П",
         "layout": 'stack', "header": 'float', "secHead": 'stack', "resStyle": 'grid', "ctaStyle": 'line',  # layout
-        "title": "Полоса — упаковка шоколада · YSD DEV",
+        "title": "Полоса — упаковка шоколада · RedRitmo",
         "desc": "Дизайн упаковки шоколада: четыре вкуса в одной системе, развёртка с линиями реза и сгиба для типографии, "
                 "оборот с составом и штрихкодом, шоубокс, подарочный набор и стикер.",
         "theme": {"bg": "#f6f2ec", "ink": "#2a1d17", "soft": "#5a4c42", "mut": "#8a7c70", "line": "#e6ddd2", "line2": "#d3c6b7",

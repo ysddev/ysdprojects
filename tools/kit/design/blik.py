@@ -129,7 +129,7 @@ def cfg() -> dict:
     return {
         "slug": "design/blik", "brand": "Блик", "favLetter": "Б",
         "layout": 'frame', "header": 'bar', "secHead": 'stack', "resStyle": 'line', "ctaStyle": 'block',  # layout
-        "title": "Блик — фирменный стиль студии маникюра · YSD DEV",
+        "title": "Блик — фирменный стиль студии маникюра · RedRitmo",
         "desc": "Фирменный стиль студии маникюра: знак-ноготь с бликом, палитра лаков, шрифты, визитка, вывеска, сторис, прайс, "
                 "карта постоянной гостьи и конструктор подарочного сертификата.",
         "theme": {"bg": PAPER, "ink": GR, "soft": "#5d4d53", "mut": "#8f7f85", "line": "#eadcdc", "line2": "#d6c2c4", "card": "#fff",

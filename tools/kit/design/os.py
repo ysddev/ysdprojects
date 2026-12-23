@@ -109,7 +109,7 @@ def cfg() -> dict:
     return {
         "slug": "design/os", "brand": "Ось", "favLetter": "О",
         "layout": 'index', "header": 'float', "secHead": 'split', "resStyle": 'band', "ctaStyle": 'line',  # layout
-        "title": "Ось — фирменный стиль студии дизайна интерьера · YSD DEV",
+        "title": "Ось — фирменный стиль студии дизайна интерьера · RedRitmo",
         "desc": "Фирменный стиль студии дизайна интерьера: знак-план, палитра из отделочных материалов, шрифты, визитки, обложка проекта, "
                 "табличка, коробка образцов, смета и чертёж со слоями.",
         "theme": {"bg": WHITE, "ink": INK, "soft": "#4c534f", "mut": "#7c827e", "line": "#e3e4df", "line2": "#c9cbc4", "card": "#fff",

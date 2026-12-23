@@ -127,7 +127,7 @@ def cfg() -> dict:
     return {
         "slug": "design/kvarc", "brand": "Кварц", "favLetter": "К",
         "layout": 'split', "header": 'float', "secHead": 'split', "resStyle": 'grid', "ctaStyle": 'ac',  # layout
-        "title": "Кварц — брендбук ИТ-компании · YSD DEV",
+        "title": "Кварц — брендбук ИТ-компании · RedRitmo",
         "desc": "Брендбук ИТ-компании: логотип и охранное поле, цвета с кодами, шкала типографики, тон голоса с примерами и шаблоны "
                 "носителей — визитка, бланк, подпись в почте, слайд, бейдж.",
         "theme": {"bg": "#f7f6fb", "ink": "#14121f", "soft": "#4f4b63", "mut": "#7c7891", "line": "#e2dfee", "line2": "#c7c2dc",

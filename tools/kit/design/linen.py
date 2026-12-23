@@ -148,7 +148,7 @@ def cfg() -> dict:
     return {
         "slug": "design/linen", "brand": "Лён и Луна", "favLetter": "Л",
         "layout": 'split', "header": 'center', "secHead": 'center', "resStyle": 'band', "ctaStyle": 'line',  # layout
-        "title": "Лён и Луна — карточки товара для маркетплейса · YSD DEV",
+        "title": "Лён и Луна — карточки товара для маркетплейса · RedRitmo",
         "desc": "Дизайн карточек товара для маркетплейса: обложка и инфографика для льняного постельного белья, единый шаблон в "
                 "четырёх цветах, было и стало.",
         "theme": {"bg": "#f6f1e9", "ink": "#2d241d", "soft": "#5c4f43", "mut": "#8c7d6f", "line": "#e5dccf", "line2": "#cbbfae",

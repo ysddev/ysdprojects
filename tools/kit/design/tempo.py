@@ -139,7 +139,7 @@ def cfg() -> dict:
     return {
         "slug": "design/tempo", "brand": "Темп", "favLetter": "Т",
         "layout": 'index', "header": 'ink', "secHead": 'stack', "resStyle": 'band', "ctaStyle": 'block',  # layout
-        "title": "Темп — дизайн мобильного приложения для бега · YSD DEV",
+        "title": "Темп — дизайн мобильного приложения для бега · RedRitmo",
         "desc": "Дизайн мобильного приложения для бега: кликабельный прототип, шесть экранов, светлая и тёмная тема, компоненты и пульсовые зоны.",
         "theme": {"bg": "#f4f4f1", "ink": "#16181d", "soft": "#4f5562", "mut": "#828896", "line": "#e2e3e0", "line2": "#c9cbc6",
                   "card": "#ffffff", "alt": "#ecebe6", "ac": "#ff4f2e", "aci": "#ffffff", "fh": '"Rubik",sans-serif', "fb": '"Rubik",sans-serif',

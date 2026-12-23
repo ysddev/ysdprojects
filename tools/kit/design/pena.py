@@ -107,7 +107,7 @@ def cfg() -> dict:
     return {
         "slug": "design/pena", "brand": "Пена", "favLetter": "П",
         "layout": 'frame', "header": 'ink', "secHead": 'center', "resStyle": 'grid', "ctaStyle": 'ac',  # layout
-        "title": "Пена — шаблоны постов и сторис для клининга · YSD DEV",
+        "title": "Пена — шаблоны постов и сторис для клининга · RedRitmo",
         "desc": "Шаблоны постов и сторис для продвижения услуг клининговой компании: лента из девяти постов, обложки актуального, "
                 "редактор шаблона прямо в браузере, три сторис и правила цвета.",
         "theme": {"bg": FOAM, "ink": INK, "soft": "#2f4a48", "mut": "#5c7472", "line": "#d6e8e3", "line2": "#b5d3cb", "card": "#fff", "alt": "#e6f3ef",

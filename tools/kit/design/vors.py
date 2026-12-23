@@ -142,7 +142,7 @@ def cfg() -> dict:
     return {
         "slug": "design/vors", "brand": "Ворс", "favLetter": "В",
         "layout": 'frame', "header": 'center', "secHead": 'split', "resStyle": 'grid', "ctaStyle": 'line',  # layout
-        "title": "Ворс — карточки маркетплейса для одежды · YSD DEV",
+        "title": "Ворс — карточки маркетплейса для одежды · RedRitmo",
         "desc": "Дизайн карточек маркетплейса для худи оверсайз: обложка и пять слайдов — ткань, посадка на двух ростах, размерная сетка, детали, уход; "
                 "четыре цвета и подбор размера по росту и обхвату груди.",
         "theme": {"bg": "#f3f0ea", "ink": INK, "soft": "#4a453e", "mut": MUT, "line": "#e0dbd1", "line2": "#c9c2b5", "card": "#fff", "alt": "#ebe6dc",

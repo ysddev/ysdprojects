@@ -472,7 +472,7 @@ def _slide(s: dict, i: int, n: int, c: dict) -> str:
     elif t == "end":
         cts = "".join(f"<div><small>{e(a)}</small><b>{e(b)}</b></div>" for a, b in s.get("contacts", []))
         credit = ('<p class="credit" data-a style="--i:4"><a href="https://ysddev.com/" target="_blank" rel="noopener" style="color:inherit">'
-                  'Разработан с душой студией YSD DEV</a></p>')
+                  'Разработан с душой студией RedRitmo</a></p>')
         body = f'<div class="in">{_head(s)}<div class="cts" data-a style="--i:3">{cts}</div>{credit}</div>'
     foot = "" if t in ("cover", "split") else f'<div class="brandm">{e(c["brand"])}</div>'
     num = "" if t == "cover" else f'<div class="num">{i + 1:02d} / {n:02d}</div>'

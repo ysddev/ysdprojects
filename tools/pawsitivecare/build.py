@@ -209,7 +209,7 @@ def footer(R):
   <div class="pc-w pc-f__bottom">
     <span>© 2026 Pawsitive Care · Anna Pikaleva</span>
     <nav aria-label="Rechtliches"><a href="{LIVE}/impressum">Impressum</a><a href="{LIVE}/datenschutz">Datenschutz</a><a href="{LIVE}/agb">AGB</a></nav>
-    <span>Mit Herz entwickelt vom Studio <a href="https://ysddev.com" target="_blank" rel="noopener">YSD DEV</a></span>
+    <span>Mit Herz entwickelt vom Studio <a href="https://ysddev.com" target="_blank" rel="noopener">RedRitmo</a></span>
   </div>
 </footer>'''
 

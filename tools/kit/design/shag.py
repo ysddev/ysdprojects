@@ -112,7 +112,7 @@ def cfg() -> dict:
     return {
         "slug": "design/shag", "brand": "Шаг", "favLetter": "Ш",
         "layout": 'cover', "header": 'float', "secHead": 'center', "resStyle": 'line', "ctaStyle": 'block',  # layout
-        "title": "Шаг — оформление сообщества ВКонтакте для студии танцев · YSD DEV",
+        "title": "Шаг — оформление сообщества ВКонтакте для студии танцев · RedRitmo",
         "desc": "Оформление сообщества ВКонтакте для студии танцев: обложка с безопасными зонами для телефона, аватар, меню из шести плиток, "
                 "шаблоны постов и сторис; переключение вида компьютер / телефон.",
         "theme": {"bg": "#f6f5ff", "ink": INK, "soft": "#3c3760", "mut": "#6b6790", "line": "#e2dff7", "line2": "#c9c4ee", "card": "#fff", "alt": LIL,

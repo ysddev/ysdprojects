@@ -122,7 +122,7 @@ def cfg() -> dict:
     return {
         "slug": "design/azimut", "brand": "Азимут", "favLetter": "А",
         "layout": 'stack', "header": 'center', "secHead": 'split', "resStyle": 'line', "ctaStyle": 'ac',  # layout
-        "title": "Азимут — логотип и знак геодезической компании · YSD DEV",
+        "title": "Азимут — логотип и знак геодезической компании · RedRitmo",
         "desc": "Логотип и знак для геодезической компании: идея, построение на сетке по шагам, версии, цвета, шрифт и носители — "
                 "визитка, каска, автомобиль, межевой знак, отчёт.",
         "theme": {"bg": "#f3f1ec", "ink": "#13202b", "soft": "#4c5761", "mut": "#7c858d", "line": "#dcd8cd", "line2": "#b9b4a7",
