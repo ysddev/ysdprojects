@@ -76,7 +76,7 @@ jobs:
           cp ../tools/404.html 404.html
           mkdir -p d && cp ../tools/404.html d/index.html  # демо клиентов: /d/<проект>/ — с сервера бота
           printf 'User-agent: *\nDisallow: /d/\nDisallow: /clients/\n' > robots.txt
-          python3 ../tools/moved.py .  # 23.12: старые работы ведут на redritmo.com
+          python3 ../tools/moved.py .  # с 23.12 старые работы ведут на redritmo.com
           git init -q -b gh-pages
           git config user.name "ysd-mirror"
           git config user.email "actions@users.noreply.github.com"
