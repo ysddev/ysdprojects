@@ -179,9 +179,9 @@ def build(bot_dir: Path) -> None:
 <div class="wrap"><div class="grid" id="grid">{"".join(card(w, i) for i, w in enumerate(works))}</div>
 <p class="empty" id="empty" hidden>Ничего не нашлось. Попробуйте другое слово или выберите «Все».</p></div>
 </main>
-<footer><div class="wrap"><span>© 2026 RedRitmo</span><a href="https://ysddev.com/" target="_blank" rel="noopener">Разработан с душой студией RedRitmo</a></div></footer>
+<footer><div class="wrap"><span>© 2026 RedRitmo</span><a href="https://redritmo.com/" target="_blank" rel="noopener">Разработан с душой студией RedRitmo</a></div></footer>
 <div class="cc" id="cc" role="region" aria-label="Куки"><p>Сайт использует куки и Яндекс Метрику, чтобы понимать, какие работы смотрят. Метрика включится только после согласия.
-<a href="https://ysddev.com/privacy.html#cookie" target="_blank" rel="noopener">Подробнее</a></p>
+<a href="https://redritmo.com/" target="_blank" rel="noopener">Подробнее</a></p>
 <div><button type="button" id="ccN">Только необходимые</button><button type="button" class="y" id="ccY">Принять</button></div></div>
 <script>{JS.replace("METRIKA_ID", METRIKA)}</script>
 </body>

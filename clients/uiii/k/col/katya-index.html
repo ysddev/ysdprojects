@@ -31,7 +31,15 @@ html,body{background:#B6DDF6;font-family:C;color:#422C21;-webkit-font-smoothing:
 .foot{margin-top:auto;padding-top:24px;display:flex;justify-content:space-between;font:500 13px C;letter-spacing:.06em;opacity:0;animation:fade 1s 3.5s forwards}
 .foot a{color:inherit;text-decoration:none;margin-right:18px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.uplain{opacity:0}.uphoto,.bar,.tt,.lab,.foot,.ttl div{opacity:1;transform:none}}
-</style></head><body><div class="w"><div class="bg"></div>
+</style><style id="rr-css">/* Плашка студии RedRitmo: шрифт и цвет текста — от подвала сайта, --rr — акцент сайта */
+a.rr{--rr:currentColor;--rr-i:#fff;all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px;max-width:100%;vertical-align:middle;cursor:pointer;padding:7px 7px 7px 18px;border-radius:999px;font:inherit;font-size:14px;line-height:1.35;letter-spacing:0;text-transform:none;text-align:left;color:inherit;opacity:1;position:relative;isolation:isolate;margin:6px 0;text-decoration:none!important;transition:transform .2s}
+a.rr::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;border:1px solid currentColor;opacity:.28;transition:opacity .2s}
+a.rr .rr-t{min-width:0}a.rr b{font-weight:700;color:inherit}a.rr .rr-n{color:var(--rr-n,var(--rr));white-space:nowrap}
+a.rr .rr-i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:var(--rr);color:var(--rr-i);transition:transform .2s}
+a.rr svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a.rr:hover::before{opacity:.7}a.rr:hover .rr-i{transform:translate(1px,-1px)}a.rr:focus-visible{outline:2px solid var(--rr);outline-offset:3px}
+@media(max-width:520px){a.rr{gap:10px;padding-left:14px}a.rr .rr-q{display:block}}@media print{a.rr{display:none}}</style>
+</head><body><div class="w"><div class="bg"></div>
 <div class="lab">До выхода<br>первой коллекции</div>
 <div class="logo"><svg viewBox="296 439 407 783.5" aria-label="UIII"><defs><clipPath id="c"><path d="M703 439H440C356.48 439 296 507.46 296 602C296 696.54 356.48 765 440 765H703Z"/></clipPath></defs>
 <g class="uphoto" clip-path="url(#c)"><rect x="296" y="439" width="407" height="326" fill="#422C21"/><image class="sl on" href="img/drop-climb.webp" x="296" y="439" width="407" height="326" preserveAspectRatio="xMidYMid slice"/><image class="sl" href="img/drop-ski.webp" x="296" y="439" width="407" height="326" preserveAspectRatio="xMidYMid slice"/><image class="sl" href="img/drop-run.webp" x="296" y="439" width="407" height="326" preserveAspectRatio="xMidYMid slice"/></g>
@@ -53,5 +61,5 @@ tick();setInterval(tick,1000);
 const sl=[...document.querySelectorAll('.sl')];let i=0;
 setTimeout(()=>setInterval(()=>{sl[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on')},3800),2000);
 }</script>
-<div class="ysd-line" style="text-align:center;padding:18px 16px 26px;font-size:14px;line-height:1.4">Разработан с душой студией <a class="ysd-credit" href="https://ysddev.com/" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">RedRitmo</a></div>
+<div class="ysd-line" style="text-align:center;padding:18px 16px 26px;font-size:14px;line-height:1.4"><a class="rr" style="--rr:#b6ddf6;--rr-i:#111" href="https://redritmo.com/?utm_source=client_site&amp;utm_medium=badge&amp;utm_campaign=uiii" target="_blank" rel="noopener"><span class="rr-t"><b class="rr-q">Нравится этот сайт?</b> Создадим и ваш — <b class="rr-n">RedRitmo</b></span><span class="rr-i" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></a></div>
 </body></html>

@@ -610,7 +610,7 @@ a{color:inherit}
     <a href="#features">Возможности</a>
     <a href="#price">Стоимость</a>
   </nav>
-  <a class="btn hd-cta" href="https://ysddev.com" target="_blank" rel="noopener">Обсудить проект</a>
+  <a class="btn hd-cta" href="https://redritmo.com/" target="_blank" rel="noopener">Обсудить проект</a>
 </header>
 
 <main id="top">
@@ -761,7 +761,7 @@ a{color:inherit}
     <h2 class="h2 rv" id="priceH">Секретарь за&nbsp;14&nbsp;дней <span class="pb">от 55&nbsp;000&nbsp;₽</span></h2>
     <div class="price-ft">
       <p class="rv" style="--d:.08s">Бот на&nbsp;ваших документах и&nbsp;в&nbsp;вашем тоне, утренняя сводка, панель руководителя с&nbsp;журналом и&nbsp;лимитами, роли сотрудников, YandexGPT или GigaChat на&nbsp;выбор.</p>
-      <div class="price-a rv" style="--d:.14s"><a class="btn btn-c" href="https://ysddev.com" target="_blank" rel="noopener">Обсудить проект</a><a class="tl" href="#try">Сначала попробовать в&nbsp;чате</a></div>
+      <div class="price-a rv" style="--d:.14s"><a class="btn btn-c" href="https://redritmo.com/" target="_blank" rel="noopener">Обсудить проект</a><a class="tl" href="#try">Сначала попробовать в&nbsp;чате</a></div>
     </div>
   </div>
 </section>
@@ -770,15 +770,15 @@ a{color:inherit}
 <footer class="ft" data-ch="cobalt">
   <div class="wrap">
     <div class="ft-g">
-      <div class="ft-i rv"><h2>Нужен такой же секретарь?</h2><a class="btn btn-hl" href="https://ysddev.com" target="_blank" rel="noopener">Написать в RedRitmo</a></div>
+      <div class="ft-i rv"><h2>Нужен такой же секретарь?</h2><a class="btn btn-hl" href="https://redritmo.com/" target="_blank" rel="noopener">Написать в RedRitmo</a></div>
       <ul class="ft-l rv" style="--d:.08s">
         <li><a href="#try">Попробовать бота</a></li>
         <li><a href="#panel">Панель руководителя</a></li>
         <li><a href="#features">Возможности</a></li>
-        <li><a href="https://ysddev.com" target="_blank" rel="noopener">ysddev.com</a></li>
+        <li><a href="https://redritmo.com/" target="_blank" rel="noopener">redritmo.com</a></li>
       </ul>
     </div>
-    <div class="ft-legal"><span><a href="https://ysddev.com" target="_blank" rel="noopener" style="color:inherit">Разработан с душой студией RedRitmo</a></span><span>2026</span></div>
+    <div class="ft-legal"><span><a href="https://redritmo.com/" target="_blank" rel="noopener" style="color:inherit">Разработан с душой студией RedRitmo</a></span><span>2026</span></div>
   </div>
   <span class="ft-name" aria-hidden="true">Секретарь</span>
 </footer>
@@ -1194,7 +1194,7 @@ function payFlow(){
   later(()=>{closeSheet();S.paid=1;S.limit=4000;renderLimit();log({type:'Оплата',q:'Пакет «+1 000 запросов» · 1 490 ₽',cost:0});
    run(async()=>{sysSay('Платёж 1 490 ₽ прошёл');await botSay({delay:500,html:'Готово — лимит на октябрь увеличен до <b>4 000 запросов</b>. Осталось '+nf(S.limit-S.used)+': хватит до конца месяца с запасом.'})})},RM?50:1100)})}
 async function finale(){const n=S.done.length;
- await botSay({delay:700,html:'<b>Вы закрыли '+n+' '+plural(n,'дело','дела','дел')+' из 6.</b> В октябре команда «Сорок зёрен» отправила Секретарю '+nf(S.used)+' '+plural(S.used,'запрос','запроса','запросов')+'.<br><br>Такого же ассистента можно собрать для вашей компании за две недели — на ваших документах и в вашем тоне.',kb:[[{t:'Обсудить проект в RedRitmo',url:'https://ysddev.com'}],[{t:'Продолжить',a:'more'}]]});
+ await botSay({delay:700,html:'<b>Вы закрыли '+n+' '+plural(n,'дело','дела','дел')+' из 6.</b> В октябре команда «Сорок зёрен» отправила Секретарю '+nf(S.used)+' '+plural(S.used,'запрос','запроса','запросов')+'.<br><br>Такого же ассистента можно собрать для вашей компании за две недели — на ваших документах и в вашем тоне.',kb:[[{t:'Обсудить проект в RedRitmo',url:'https://redritmo.com'}],[{t:'Продолжить',a:'more'}]]});
  if(!S.hint||S.hint==='more')setHint(null)}
 
 /* ---------- reminders, tasks, voice ---------- */

@@ -177,6 +177,14 @@ footer .bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wra
   footer .cols{grid-template-columns:1fr}
 }
 </style>
+<style id="rr-css">/* Плашка студии RedRitmo: шрифт и цвет текста — от подвала сайта, --rr — акцент сайта */
+a.rr{--rr:currentColor;--rr-i:#fff;all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px;max-width:100%;vertical-align:middle;cursor:pointer;padding:7px 7px 7px 18px;border-radius:0px;font:inherit;font-size:14px;line-height:1.35;letter-spacing:0;text-transform:none;text-align:left;color:inherit;opacity:1;position:relative;isolation:isolate;margin:6px 0;text-decoration:none!important;transition:transform .2s}
+a.rr::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;border:1px solid currentColor;opacity:.28;transition:opacity .2s}
+a.rr .rr-t{min-width:0}a.rr b{font-weight:700;color:inherit}a.rr .rr-n{color:var(--rr-n,var(--rr));white-space:nowrap}
+a.rr .rr-i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:0px;background:var(--rr);color:var(--rr-i);transition:transform .2s}
+a.rr svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a.rr:hover::before{opacity:.7}a.rr:hover .rr-i{transform:translate(1px,-1px)}a.rr:focus-visible{outline:2px solid var(--rr);outline-offset:3px}
+@media(max-width:520px){a.rr{gap:10px;padding-left:14px}a.rr .rr-q{display:block}}@media print{a.rr{display:none}}</style>
 </head>
 <body>
 <header class="top" id="top">
@@ -310,7 +318,7 @@ footer .bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wra
       <div><h4>Адрес</h4><p>Смоленская область, г. Вязьма</p><p style="margin-top:8px">Трансфер из Москвы и Смоленска по запросу</p></div>
       <div><h4>Разделы</h4><p><a href="#rooms">Номера</a><br><a href="#spa">Спа</a><br><a href="#houses">Домики в саду</a><br><a href="#book">Бронирование</a></p></div>
     </div>
-    <div class="bottom"><span>© 2026 Кантри Лаунж. Спа-отель</span><a href="https://ysddev.com/" target="_blank" rel="noopener" class="ysd-credit" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">Разработан с душой студией RedRitmo</a></div>
+    <div class="bottom"><span>© 2026 Кантри Лаунж. Спа-отель</span><a class="rr" style="--rr:#efe8da;--rr-i:#111" href="https://redritmo.com/?utm_source=client_site&amp;utm_medium=badge&amp;utm_campaign=country-lounge" target="_blank" rel="noopener"><span class="rr-t"><b class="rr-q">Нравится этот сайт?</b> Создадим и ваш — <b class="rr-n">RedRitmo</b></span><span class="rr-i" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></a></div>
   </div>
 </footer>
 

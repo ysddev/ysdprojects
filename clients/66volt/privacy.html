@@ -7,7 +7,15 @@ header{background:var(--d);color:#fff}header div{max-width:860px;margin:0 auto;p
 main{max-width:860px;margin:0 auto;padding:36px 20px 60px}article{background:#fff;border-radius:20px;padding:32px}h1{font-family:Unbounded,sans-serif;font-size:clamp(24px,4vw,32px);line-height:1.15;letter-spacing:-.02em;margin-bottom:6px}
 .upd{color:var(--m);font-size:14px;margin-bottom:24px}h2{font-size:18px;margin:26px 0 8px}p,li{margin-bottom:8px}ul{padding-left:22px}.req{background:var(--l);border-radius:14px;padding:16px 18px;margin:18px 0}
 .draft{background:#FFF3DC;color:#6B4300;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:20px}nav{margin-top:22px;display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav a{color:var(--t)}
-@media(max-width:520px){article{padding:20px}}</style></head><body>
+@media(max-width:520px){article{padding:20px}}</style><style id="rr-css">/* Плашка студии RedRitmo: шрифт и цвет текста — от подвала сайта, --rr — акцент сайта */
+a.rr{--rr:currentColor;--rr-i:#fff;all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px;max-width:100%;vertical-align:middle;cursor:pointer;padding:7px 7px 7px 18px;border-radius:12px;font:inherit;font-size:14px;line-height:1.35;letter-spacing:0;text-transform:none;text-align:left;color:inherit;opacity:1;position:relative;isolation:isolate;margin:6px 0;text-decoration:none!important;transition:transform .2s}
+a.rr::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;border:1px solid currentColor;opacity:.28;transition:opacity .2s}
+a.rr .rr-t{min-width:0}a.rr b{font-weight:700;color:inherit}a.rr .rr-n{color:var(--rr-n,var(--rr));white-space:nowrap}
+a.rr .rr-i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:12px;background:var(--rr);color:var(--rr-i);transition:transform .2s}
+a.rr svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a.rr:hover::before{opacity:.7}a.rr:hover .rr-i{transform:translate(1px,-1px)}a.rr:focus-visible{outline:2px solid var(--rr);outline-offset:3px}
+@media(max-width:520px){a.rr{gap:10px;padding-left:14px}a.rr .rr-q{display:block}}@media print{a.rr{display:none}}</style>
+</head><body>
 <header><div><a href="./"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#F5A524"/><path d="M36 8 17 36h12l-4 20 22-30H35z" fill="#16181D"/></svg><span>66 <b>Вольт</b></span></a></div></header>
 <main><article><p class="draft">Черновик документа для согласования. Перед запуском сайта проверьте текст с юристом и заполните поля в квадратных скобках.</p><h1>Политика обработки персональных данных</h1><p class="upd">Редакция от [дата публикации]</p>
 
@@ -20,5 +28,5 @@ main{max-width:860px;margin:0 auto;padding:36px 20px 60px}article{background:#ff
 <h2>5. Хранение</h2><p>Данные хранятся на серверах, расположенных в Российской Федерации, не дольше, чем этого требуют цели обработки, либо до отзыва согласия. [Срок хранения заявок и заказов — указать.]</p>
 <h2>6. Права пользователя</h2><p>Пользователь вправе получить сведения об обработке своих данных, потребовать их уточнения или удаления, отозвать согласие. Для этого напишите на akb66volt@mail.ru или позвоните по телефону +7 (343) 271-36-66, +7 (982) 717-36-66. Ответ направим в срок, установленный законом.</p>
 <h2>7. Защита данных</h2><p>Оператор принимает организационные и технические меры для защиты данных от неправомерного доступа, изменения и распространения. Передача данных с сайта выполняется по защищённому протоколу HTTPS.</p></article><nav><a href="./">← В магазин</a><a href="oferta.html">Публичная оферта</a><a href="privacy.html">Политика конфиденциальности</a><a href="delivery.html">Доставка и возврат</a></nav></main>
-<div class="ysd-line" style="text-align:center;padding:18px 16px 26px;font-size:14px;line-height:1.4">Разработан с душой студией <a class="ysd-credit" href="https://ysddev.com/" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">RedRitmo</a></div>
+<div class="ysd-line" style="text-align:center;padding:18px 16px 26px;font-size:14px;line-height:1.4"><a class="rr" style="--rr:#f5a524;--rr-i:#111" href="https://redritmo.com/?utm_source=client_site&amp;utm_medium=badge&amp;utm_campaign=66volt" target="_blank" rel="noopener"><span class="rr-t"><b class="rr-q">Нравится этот сайт?</b> Создадим и ваш — <b class="rr-n">RedRitmo</b></span><span class="rr-i" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></a></div>
 </body></html>

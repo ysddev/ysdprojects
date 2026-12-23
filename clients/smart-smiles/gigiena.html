@@ -15,6 +15,14 @@
 <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23C9471A'/%3E%3Cpath d='M10 13c0-3 2-4 3.5-4 1.2 0 1.8.6 2.5.6S17.3 9 18.5 9C20 9 22 10 22 13c0 4-1.5 10-3 10-1.2 0-1.3-4-3-4s-1.8 4-3 4c-1.5 0-3-6-3-10z' fill='%23fff'/%3E%3C/svg%3E">
+<style id="rr-css">/* Плашка студии RedRitmo: шрифт и цвет текста — от подвала сайта, --rr — акцент сайта */
+a.rr{--rr:currentColor;--rr-i:#fff;all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px;max-width:100%;vertical-align:middle;cursor:pointer;padding:7px 7px 7px 18px;border-radius:14px;font:inherit;font-size:14px;line-height:1.35;letter-spacing:0;text-transform:none;text-align:left;color:inherit;opacity:1;position:relative;isolation:isolate;margin:6px 0;text-decoration:none!important;transition:transform .2s}
+a.rr::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;border:1px solid currentColor;opacity:.28;transition:opacity .2s}
+a.rr .rr-t{min-width:0}a.rr b{font-weight:700;color:inherit}a.rr .rr-n{color:var(--rr-n,var(--rr));white-space:nowrap}
+a.rr .rr-i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:14px;background:var(--rr);color:var(--rr-i);transition:transform .2s}
+a.rr svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a.rr:hover::before{opacity:.7}a.rr:hover .rr-i{transform:translate(1px,-1px)}a.rr:focus-visible{outline:2px solid var(--rr);outline-offset:3px}
+@media(max-width:520px){a.rr{gap:10px;padding-left:14px}a.rr .rr-q{display:block}}@media print{a.rr{display:none}}</style>
 </head>
 <body>
 <a href="#main" class="small" style="position:absolute;left:-9999px">К содержимому</a>
@@ -57,7 +65,7 @@
 <div class="ft-bot"><p>ООО «Смарт Смайлс» · ОГРН 0000000000000 · ИНН 0000000000 · Лицензия на медицинскую деятельность № Л041-00000-77/00000000 от 01.02.2024. Информация на сайте носит справочный характер. Цены совпадают с прейскурантом клиники.</p>
 <p><a href="politika.html">Политика обработки персональных данных</a> · <a href="soglasie.html">Согласие на обработку данных</a></p></div>
 </div></footer>
-<div class="ysd-line" style="text-align:center;padding:18px 16px 26px;font-size:14px;line-height:1.4">Разработан с душой студией <a class="ysd-credit" href="https://ysddev.com/" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">RedRitmo</a></div>
+<div class="ysd-line" style="text-align:center;padding:18px 16px 26px;font-size:14px;line-height:1.4"><a class="rr" style="--rr:#c9471a;--rr-i:#fff;--rr-n:#d67351" href="https://redritmo.com/?utm_source=client_site&amp;utm_medium=badge&amp;utm_campaign=smart-smiles" target="_blank" rel="noopener"><span class="rr-t"><b class="rr-q">Нравится этот сайт?</b> Создадим и ваш — <b class="rr-n">RedRitmo</b></span><span class="rr-i" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></a></div>
 
 <div class="cookie" id="cookie" hidden><span>Мы используем cookie и Яндекс Метрику, чтобы сайт работал и становился удобнее. Подробнее в <a href="politika.html#cookies">политике</a>.</span><button class="btn" type="button">Хорошо</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

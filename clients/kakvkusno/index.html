@@ -22,7 +22,15 @@ a{color:inherit}img{max-width:100%;display:block}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .lead{color:var(--mute);font-size:clamp(17px,1.6vw,19px);max-width:620px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style></head><body>
+</style><style id="rr-css">/* Плашка студии RedRitmo: шрифт и цвет текста — от подвала сайта, --rr — акцент сайта */
+a.rr{--rr:currentColor;--rr-i:#fff;all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px;max-width:100%;vertical-align:middle;cursor:pointer;padding:7px 7px 7px 18px;border-radius:14px;font:inherit;font-size:14px;line-height:1.35;letter-spacing:0;text-transform:none;text-align:left;color:inherit;opacity:1;position:relative;isolation:isolate;margin:6px 0;text-decoration:none!important;transition:transform .2s}
+a.rr::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;border:1px solid currentColor;opacity:.28;transition:opacity .2s}
+a.rr .rr-t{min-width:0}a.rr b{font-weight:700;color:inherit}a.rr .rr-n{color:var(--rr-n,var(--rr));white-space:nowrap}
+a.rr .rr-i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:14px;background:var(--rr);color:var(--rr-i);transition:transform .2s}
+a.rr svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a.rr:hover::before{opacity:.7}a.rr:hover .rr-i{transform:translate(1px,-1px)}a.rr:focus-visible{outline:2px solid var(--rr);outline-offset:3px}
+@media(max-width:520px){a.rr{gap:10px;padding-left:14px}a.rr .rr-q{display:block}}@media print{a.rr{display:none}}</style>
+</head><body>
 
 <style>
 .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -229,7 +237,7 @@ footer h3{font-size:15px;color:var(--mute);font-weight:500;margin-bottom:8px}foo
 <div><h3>Связаться</h3><p><a class="tel" href="tel:+78124491337">8 (812) 449-13-37</a></p><p><a href="mailto:zakaz@kakvkusno.ru">zakaz@kakvkusno.ru</a></p><p><a href="https://t.me/+78124491337">Написать в Telegram</a></p></div>
 <div><h3>Часы работы</h3><p>Пн–Пт, 9:00–18:00</p></div>
 </div>
-<div class="made"><a href="policy.docx" style="text-decoration:none">Политика конфиденциальности</a><span>Разработан с душой студией <a class="ysd-credit" href="https://ysddev.com/" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">RedRitmo</a></span></div>
+<div class="made"><a href="policy.docx" style="text-decoration:none">Политика конфиденциальности</a><span><a class="rr" style="--rr:#e4581a;--rr-i:#fff" href="https://redritmo.com/?utm_source=client_site&amp;utm_medium=badge&amp;utm_campaign=kakvkusno" target="_blank" rel="noopener"><span class="rr-t"><b class="rr-q">Нравится этот сайт?</b> Создадим и ваш — <b class="rr-n">RedRitmo</b></span><span class="rr-i" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></a></span></div>
 </div></footer>
 
 <script>{

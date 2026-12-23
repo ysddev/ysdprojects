@@ -37,6 +37,14 @@ a{color:var(--ac)}
 @media (max-width:600px){.wrap{padding:32px 16px 64px}h2{font-size:22px;margin-top:36px}table{font-size:14px}th,td{padding:8px 6px}}
 @media print{.wrap{padding:0}h2{break-after:avoid}table,.box{break-inside:avoid}}
 </style>
+<style id="rr-css">/* Плашка студии RedRitmo: шрифт и цвет текста — от подвала сайта, --rr — акцент сайта */
+a.rr{--rr:currentColor;--rr-i:#fff;all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px;max-width:100%;vertical-align:middle;cursor:pointer;padding:7px 7px 7px 18px;border-radius:0;font:inherit;font-size:14px;line-height:1.35;letter-spacing:0;text-transform:none;text-align:left;color:inherit;opacity:1;position:relative;isolation:isolate;margin:6px 0;text-decoration:none!important;transition:transform .2s}
+a.rr::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;border:1px solid currentColor;opacity:.28;transition:opacity .2s}
+a.rr .rr-t{min-width:0}a.rr b{font-weight:700;color:inherit}a.rr .rr-n{color:var(--rr-n,var(--rr));white-space:nowrap}
+a.rr .rr-i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:0;background:var(--rr);color:var(--rr-i);transition:transform .2s}
+a.rr svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a.rr:hover::before{opacity:.7}a.rr:hover .rr-i{transform:translate(1px,-1px)}a.rr:focus-visible{outline:2px solid var(--rr);outline-offset:3px}
+@media(max-width:520px){a.rr{gap:10px;padding-left:14px}a.rr .rr-q{display:block}}@media print{a.rr{display:none}}</style>
 </head>
 <body><div class="wrap">
 
@@ -177,6 +185,6 @@ a{color:var(--ac)}
 <div class="foot">RedRitmo · ТЗ по заказу № 95959067 на Профи.ру</div>
 
 </div>
-<div class="ysd-line" style="text-align:center;padding:18px 16px 26px;font-size:14px;line-height:1.4">Разработан с душой студией <a class="ysd-credit" href="https://ysddev.com/" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">RedRitmo</a></div>
+<div class="ysd-line" style="text-align:center;padding:18px 16px 26px;font-size:14px;line-height:1.4"><a class="rr" style="--rr:#3a8f35;--rr-i:#fff;--rr-n:#61a55d" href="https://redritmo.com/?utm_source=client_site&amp;utm_medium=badge&amp;utm_campaign=niipbss" target="_blank" rel="noopener"><span class="rr-t"><b class="rr-q">Нравится этот сайт?</b> Создадим и ваш — <b class="rr-n">RedRitmo</b></span><span class="rr-i" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></a></div>
 </body>
 </html>

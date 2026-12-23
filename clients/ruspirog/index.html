@@ -389,6 +389,14 @@ dialog::backdrop{background:rgba(10,10,12,.5);backdrop-filter:blur(3px)}
 .kt-main{grid-row:span 2}.kt-wide{grid-column:span 2}.kt-ph{font-size:clamp(22px,2.2vw,28px);font-weight:600;color:var(--ink);text-decoration:none}
 @media (max-width:860px){.kt{grid-template-columns:1fr}.kt-main{grid-row:auto}.kt-wide{grid-column:auto}}
 </style>
+<style id="rr-css">/* Плашка студии RedRitmo: шрифт и цвет текста — от подвала сайта, --rr — акцент сайта */
+a.rr{--rr:currentColor;--rr-i:#fff;all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px;max-width:100%;vertical-align:middle;cursor:pointer;padding:7px 7px 7px 18px;border-radius:12px;font:inherit;font-size:14px;line-height:1.35;letter-spacing:0;text-transform:none;text-align:left;color:inherit;opacity:1;position:relative;isolation:isolate;margin:6px 0;text-decoration:none!important;transition:transform .2s}
+a.rr::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;border:1px solid currentColor;opacity:.28;transition:opacity .2s}
+a.rr .rr-t{min-width:0}a.rr b{font-weight:700;color:inherit}a.rr .rr-n{color:var(--rr-n,var(--rr));white-space:nowrap}
+a.rr .rr-i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:12px;background:var(--rr);color:var(--rr-i);transition:transform .2s}
+a.rr svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a.rr:hover::before{opacity:.7}a.rr:hover .rr-i{transform:translate(1px,-1px)}a.rr:focus-visible{outline:2px solid var(--rr);outline-offset:3px}
+@media(max-width:520px){a.rr{gap:10px;padding-left:14px}a.rr .rr-q{display:block}}@media print{a.rr{display:none}}</style>
 </head>
 <body class="v-mega">
 <div class="strip">Доставка <b>бесплатно от 1 500 ₽</b> в пределах 10 км · постное меню в любой пост · скидка 10% в день рождения</div>
@@ -495,7 +503,7 @@ dialog::backdrop{background:rgba(10,10,12,.5);backdrop-filter:blur(3px)}
 <div><h5>Покупателям</h5><ul><li><a href="#catalog">Каталог</a></li><li><a href="#feat">Рассчитать</a></li><li><a href="#dostavka">Доставка и оплата</a></li><li><a href="#faq">Возврат</a></li></ul></div>
 <div><h5>Компания</h5><ul><li><a href="#catalog">Меню</a></li><li><a href="#feat">Рассчитать</a></li><li><a href="#dostavka">Доставка</a></li><li><a href="#kontakty">Контакты</a></li></ul></div>
 <div><h5>Связаться</h5><ul><li><a href="tel:+74959661245">+7 (495) 966-12-45</a></li><li>Зеленоград, кафе-пекарня «Руспирог»</li><li>Заказы на сайте и по телефону</li></ul></div></div>
-<div class="imprint"><span>© 2026 Руспирог · ИП Милов Алексей Владимирович, ИНН 505003726330, ОГРНИП 326774600141688</span><span><a href="oferta/" style="color:inherit">Публичная оферта</a> · <a href="politika/" style="color:inherit">Политика конфиденциальности</a> · <a class="ysd-credit" href="https://ysddev.com/" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">Разработан с душой студией RedRitmo</a></span></div>
+<div class="imprint"><span>© 2026 Руспирог · ИП Милов Алексей Владимирович, ИНН 505003726330, ОГРНИП 326774600141688</span><span><a href="oferta/" style="color:inherit">Публичная оферта</a> · <a href="politika/" style="color:inherit">Политика конфиденциальности</a> <a class="rr" style="--rr:#ffd23c;--rr-i:#111" href="https://redritmo.com/?utm_source=client_site&amp;utm_medium=badge&amp;utm_campaign=ruspirog" target="_blank" rel="noopener"><span class="rr-t"><b class="rr-q">Нравится этот сайт?</b> Создадим и ваш — <b class="rr-n">RedRitmo</b></span><span class="rr-i" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></a></span></div>
 </div></footer>
 <dialog class="drawer" id="cart" aria-labelledby="cartH"><div class="d-head"><h2 id="cartH">Корзина</h2><button class="x" type="button" data-x aria-label="Закрыть">×</button></div>
 <div class="d-body" id="cartBody"></div><div class="d-foot" id="cartFoot"></div></dialog>

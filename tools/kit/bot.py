@@ -521,7 +521,7 @@ def build(c: dict) -> str:
 <main>
 {body}
 </main>
-<footer class="wrap foot"><span>© 2026 {e(c['brand'])}</span><a href="https://ysddev.com/" target="_blank" rel="noopener" style="color:inherit">Разработан с душой студией RedRitmo</a></footer>
+<footer class="wrap foot"><span>© 2026 {e(c['brand'])}</span><a href="https://redritmo.com/" target="_blank" rel="noopener" style="color:inherit">Разработан с душой студией RedRitmo</a></footer>
 <script>window.BOTCFG={jdump(cfg)};</script>
 <script>{JS}</script>
 </body>

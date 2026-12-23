@@ -124,7 +124,7 @@ def shell(file, title, desc, css, body, current):
     <div class="ftr-c"><a href="{TG}" target="_blank" rel="noopener">Telegram @UIII_online</a><a href="tel:+79939639843">+7&nbsp;993&nbsp;963-98-43</a><a href="mailto:uiiimail@mail.ru">uiiimail@mail.ru</a><a href="https://www.instagram.com/uiii.sport" target="_blank" rel="noopener">Instagram</a></div>
     <span>© UIII, 2026</span>
     <nav class="ftr-nav" aria-label="Разделы в подвале">{fnav}</nav>
-    <small><a href="https://ysddev.com/" target="_blank" rel="noopener">Разработан с душой студией RedRitmo</a></small>
+    <small><a href="https://redritmo.com/" target="_blank" rel="noopener">Разработан с душой студией RedRitmo</a></small>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

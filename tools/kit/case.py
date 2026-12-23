@@ -222,7 +222,7 @@ def build(c: dict) -> str:
     h1 = f"<h1>{H['h1']}</h1>"
     lead = f'<p class="lead">{H["lead"]}</p>'
     acts = (f'<div class="acts"><a class="btn" href="#{H.get("go", c["sections"][0]["id"])}">{e(H.get("cta", "Смотреть работу"))}</a>'
-            '<a class="btn g" href="https://ysddev.com" rel="noopener">Обсудить проект</a></div>')
+            '<a class="btn g" href="https://redritmo.com/" rel="noopener">Обсудить проект</a></div>')
     art = f'<div class="art rv">{H["art"]}</div>'
     if L == "cover":
         hero = (f'<section class="hero h-cover" id="top"><div class="wrap">{art}<div class="cv rv"><div>{kick}{h1}</div><div>{lead}{acts}</div></div>'
@@ -267,13 +267,13 @@ def build(c: dict) -> str:
 </head>
 <body class="{shc}">
 <header class="{bcls}"><div class="wrap in"><a class="bn" href="#top">{e(c['brand'])}</a><nav aria-label="Разделы кейса">{nav}</nav>
-<a class="dev" href="https://ysddev.com" rel="noopener">RedRitmo</a></div></header>
+<a class="dev" href="https://redritmo.com/" rel="noopener">RedRitmo</a></div></header>
 <main>
 {hero}
 {''.join(render(s) for s in c['sections'])}
-<section class="sec"><div class="wrap"><div class="{ccls} rv"><h2>{c.get('ctaTitle', 'Нужен такой же дизайн?')}</h2><a class="btn" href="https://ysddev.com" rel="noopener">Обсудить проект</a></div></div></section>
+<section class="sec"><div class="wrap"><div class="{ccls} rv"><h2>{c.get('ctaTitle', 'Нужен такой же дизайн?')}</h2><a class="btn" href="https://redritmo.com/" rel="noopener">Обсудить проект</a></div></div></section>
 </main>
-<footer class="wrap foot"><span>© 2026 {e(c['brand'])}</span><a href="https://ysddev.com/" target="_blank" rel="noopener" style="color:inherit">Разработан с душой студией RedRitmo</a></footer>
+<footer class="wrap foot"><span>© 2026 {e(c['brand'])}</span><a href="https://redritmo.com/" target="_blank" rel="noopener" style="color:inherit">Разработан с душой студией RedRitmo</a></footer>
 <script>window.CASECFG={jdump(c.get('data', {}))};</script>
 <script>{JS}</script>
 {('<script>' + c['js'] + '</script>') if c.get('js') else ''}
