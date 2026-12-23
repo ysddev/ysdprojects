@@ -14,6 +14,8 @@ import re
 import sys
 import urllib.request
 
+from rebrand import rebrand
+
 BASE = "https://demo.ysdprojects.space"
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{2,79}")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -45,6 +47,7 @@ def main(out: str) -> int:
             continue
         if b"<html" not in html[:2000].lower() and b"<!doctype" not in html[:200].lower():
             continue
+        html = rebrand(html.decode("utf-8", "replace")).encode("utf-8")  # 23.12: студия — RedRitmo
         folder = os.path.join(out, "clients", slug)
         os.makedirs(os.path.join(folder, "img"), exist_ok=True)
         page = os.path.join(folder, "index.html")

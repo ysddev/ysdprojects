@@ -2,7 +2,7 @@ name: mirror
 on:
   workflow_dispatch:
   push:
-    paths: ['tools/mirror.py', 'tools/404.html', 'home/**', '.github/workflows/mirror.yml', 'clients/**', 'works/**']
+    paths: ['tools/mirror.py', 'tools/rebrand.py', 'tools/404.html', 'home/**', '.github/workflows/mirror.yml', 'clients/**', 'works/**']
 permissions:
   contents: write
 concurrency: { group: mirror, cancel-in-progress: false }
@@ -83,6 +83,7 @@ jobs:
               if [ -d "$d" ] && [ ! -e "clients/$(basename "$d")" ]; then cp -R "$d" clients/; fi
             done
           fi
+          python3 ../tools/rebrand.py .  # старые подписи и имя студии → RedRitmo
           python3 ../tools/moved.py .  # с 23.12 старые работы ведут на redritmo.com
           git init -q -b gh-pages
           git config user.name "ysd-mirror"
