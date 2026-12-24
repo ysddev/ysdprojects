@@ -1,1319 +1,385 @@
-<!doctype html>
-<html lang="ru">
+<!DOCTYPE html>
+<html lang="ru" data-base="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://ysdprojects.space/clients/elvis-c/">
-<meta property="og:title" content="ЭЛВИС-ПЛЮС — светлый вариант главной страницы в фирменных цветах">
-<meta property="og:description" content="Оборудование ЗАСТАВА, технология БДМ и расчёт стоимости решения. Интерактивный макет для согласования.">
-<meta property="og:image" content="https://ysdprojects.space/clients/elvis-c/img/zastava-device.png">
-<title>ЭЛВИС-ПЛЮС — технологии безопасности для вашего бизнеса</title>
-<meta name="description" content="Российские средства защиты информации ЗАСТАВА и БДМ. Услуги информационной безопасности для госсектора и бизнеса.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&amp;display=swap">
-<style>
-:root {
-  --navy:#1e262c; --ink:#1b2228; --brand:#d69c33; --teal:#8a5f10;
-  --gold:linear-gradient(180deg,#f3d272,#d9a13a 62%,#cf9128); --gold-hi:linear-gradient(180deg,#f8df86,#e4b450 62%,#d69c33);
-  --muted:#555f68; --line:#e3e0d9; --ice:#f5f4f1; --radius:16px;
-  --space:clamp(64px,7.2vw,112px);
-}
-* {box-sizing:border-box}
-html {scroll-padding-top:20px}
-body {margin:0;color:var(--ink);font:400 16px/1.55 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-body:has(dialog[open]) {overflow:hidden}
-h1,h2,h3,p,ol,ul,figure,fieldset {margin:0}
-h1,h2,h3,.price,.stat strong {letter-spacing:-.042em;line-height:1.1;font-weight:600}
-h2 {font-size:clamp(36px,3.55vw,56px);margin-bottom:40px}
-h3 {font-size:clamp(23px,2vw,32px);line-height:1.2;letter-spacing:-.03em}
-button,input,select,textarea {font:inherit;color:inherit}
-button,a,summary {cursor:pointer;touch-action:manipulation}
-button,a {white-space:nowrap}
-a {color:inherit;text-decoration:none}
-button,fieldset {border:0;background:none;padding:0}
-button {line-height:1.25}
-img,svg {display:block;max-width:100%}
-:focus-visible {outline:3px solid #8a5f10;outline-offset:4px}
-.dark :focus-visible {outline-color:#f1ce6a}
-.sub a:focus-visible {outline-color:#8a5f10;outline-offset:0}
-[hidden] {display:none!important}
-.wrap {width:min(89%,1344px);margin-inline:auto}
-.section {padding-block:var(--space)}
-.dark {background:var(--navy);color:#fff}
-.soft {background:var(--ice)}
-.icon {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.flex,.btn,.link,.round,.top a,.menu a,.brand,.stat,.check {display:flex;align-items:center}
-.between {justify-content:space-between;gap:20px}
-.btn,.link,.round {justify-content:center;font-weight:600;gap:10px;font-size:15px;transition:background .16s,color .16s,border-color .16s}
-.btn {min-height:54px;padding:0 23px;background:var(--brand) var(--gold);border:1px solid #c58a24;border-radius:9px;color:#1b2228;width:fit-content;box-shadow:inset 0 1px 0 #fff4c466}
-.btn:hover {background:var(--brand) var(--gold-hi)}
-.btn.line {border-color:#8f969c;background:transparent;color:var(--ink);box-shadow:none}
-.btn.line:hover,.round:hover {background:#f7efdc;border-color:var(--teal)}
-.link {color:var(--teal);width:fit-content}
-.link:hover {color:var(--ink)}
-.actions {display:flex;gap:14px;flex-wrap:wrap}
-.round {width:44px;height:44px;border-radius:50%;border:1px solid #a9aeb2;color:var(--ink);background:#ffffff8c}
-.round .icon {width:22px;height:22px}
-.eyebrow {display:flex;align-items:center;gap:12px;color:var(--teal);font-size:15px;font-weight:600;line-height:1.4}
-.eyebrow::before {content:"";width:32px;height:2px;background:linear-gradient(90deg,#f1ce6a,#c47c12);flex-shrink:0}
-.head {margin-bottom:40px;align-items:baseline}
-.head h2 {margin:0}
-.lead {color:var(--muted);font-size:clamp(17px,1.35vw,20px);max-width:54ch}
-.site-head {background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:6}
-.top {border-bottom:1px solid var(--line);font-size:14px;color:var(--muted);background:var(--ice)}
-.top>.wrap {height:43px}
-.top a {gap:9px}
-.top .icon {color:#c08a2a;width:17px;height:17px}
-.top .flex {gap:28px}
-.top .login {border-left:1px solid var(--line);padding-left:26px;color:var(--ink)}
-.top .tel {font-weight:550;color:var(--ink)}
-.top a:hover,.menu a:hover {color:var(--teal)}
-.foot a:hover {color:#f1ce6a}
-.mainbar {height:84px;position:relative;gap:clamp(18px,3vw,54px)}
-.brand {width:clamp(162px,13.4vw,203px);flex-shrink:0}
-.brand img {width:100%;height:auto}
-.menu {display:flex;align-items:center;justify-content:space-evenly;gap:18px;flex:1;font-weight:500;font-size:clamp(14px,1.1vw,16px)}
-.menu a {gap:6px;padding:13px 0}
-.menu .icon {width:14px;height:14px;color:#8f969c}
-.navitem {position:relative}
-.sub {position:absolute;left:-20px;top:100%;background:#fff;border:1px solid var(--line);box-shadow:0 12px 28px #1e262c18;padding:10px;border-radius:12px;z-index:4;color:var(--ink);display:none}
-.sub a {padding:10px 14px;border-radius:6px}
-.sub a:hover {background:var(--ice);color:var(--teal)}
-@media(min-width:1061px){
-  .navitem:not(.closed):is(:hover,:focus-within) .sub {display:block}
-}
-.mainbar .btn {min-height:44px;font-size:15px;padding:0 19px}
-.only-mobile,.menu .only-mobile {display:none}
-/* Витрина оборудования */
-.hero {background:radial-gradient(ellipse 40% 80% at 76% 56%,#f6e2ad 0%,#f4ecd9 42%,#f4efe600 100%),linear-gradient(110deg,#fcfbf9,#f3f1ec 62%,#ebe8e1);overflow:hidden}
-.hero-inner {display:grid;grid-template-columns:51.5% 48.5%;position:relative}
-.intro {padding:clamp(62px,5.15vw,88px) 0 clamp(66px,5.5vw,90px);position:relative;z-index:1}
-h1 {font-size:clamp(48px,4.64vw,71px);font-weight:650;letter-spacing:-.052em;line-height:1.055;margin:25px 0 23px}
-h1 span {color:inherit}
-.intro p {font-size:clamp(17px,1.39vw,21px);line-height:1.52;letter-spacing:-.012em;max-width:27em;color:#4a545d}
-.intro .actions {margin-top:34px}
-.stage {position:relative;isolation:isolate;min-width:0}
-.stage::before {content:"";position:absolute;z-index:-2;inset:0 -50vw 0 -16%;background:radial-gradient(#8f8a7f66 .9px,transparent 1px) center / 22px 22px;mask-image:linear-gradient(to right,transparent,#0008 28%,#0007 65%,transparent)}
-.dial {width:94%;aspect-ratio:1;position:absolute;left:52%;top:50%;transform:translate(-50%,-50%);border:1px solid #c9963a59;border-radius:50%;z-index:-1}
-.dial::before,.dial::after,.ticks {content:"";position:absolute;border-radius:50%}
-.dial::before {inset:9%;border:1px dashed #c08a2a66}
-.dial::after {inset:18%;border:1px solid #ffffffcc;box-shadow:0 0 0 10px #ffffff33}
-.ticks {inset:-3%;background:repeating-conic-gradient(#b07a1e66 0deg .2deg,transparent .2deg 3deg);mask-image:radial-gradient(closest-side,transparent 96.5%,black 97%)}
-.pin {width:9px;height:9px;background:#e9c057;box-shadow:0 0 0 5px #e9c05733,0 0 14px 3px #f1ce6a99;position:absolute;border-radius:50%}
-.pin:first-of-type {top:14%;left:14%}
-.pin:last-of-type {bottom:23%;right:6.25%}
-.cert {display:flex;align-items:center;gap:13px;position:absolute;right:0;top:10%;background:#ffffffed;border:1px solid #fff;border-radius:12px;padding:9px 17px 9px 11px;font-size:14px;line-height:1.35;letter-spacing:-.01em;font-weight:550;box-shadow:0 6px 22px #3b2f1a12;z-index:3}
-.badges img {width:47px;height:47px;object-fit:contain;border:1px solid #e6e2da;border-radius:50%;background:#fff}
-.badges img+img {margin-left:-8px}
-.machine {position:absolute;top:50%;left:51%;transform:translate(-50%,-50%);width:104%;filter:drop-shadow(0 22px 13px #1e262c38)}
-.machine img {width:100%}
-.rack {width:96%}
-.rack img {clip-path:polygon(2.3% 41%,7.5% 40%,7.5% 39%,24% 17.5%,75.6% 17.5%,91.8% 38.4%,92.1% 40%,96.5% 39.8%,95.6% 63.6%,3.5% 64.4%);transform:translateY(9%)}
-.stage-foot {position:absolute;bottom:10%;left:7%;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.caption {padding-left:20px;position:relative}
-.caption::before {content:"";position:absolute;background:#d69c33;border-radius:50%;width:9px;height:9px;top:.55em;left:0}
-.orbits {position:absolute;left:51%;top:50%;width:140%;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
-.orbits.back {z-index:-1}
-.orbits.front {z-index:2}
-.stage-foot {z-index:3}
-.caption strong {font-size:18px;font-weight:650;letter-spacing:-.02em}
-.caption p {font-size:14px;line-height:1.45;color:#4a545d;margin-top:4px;max-width:315px}
-.controls {display:flex;gap:10px}
-.facts {border-block:1px solid var(--line)}
-.facts .wrap {display:grid;grid-template-columns:1.05fr 1fr .91fr;padding-block:clamp(30px,3.2vw,52px)}
-.stat {gap:clamp(16px,1.55vw,28px);padding-right:2vw}
-.stat+.stat {border-left:1px solid var(--line);padding-left:clamp(28px,3.3vw,60px)}
-.stat:last-child {padding-right:0}
-.stat strong {font-size:clamp(44px,3.85vw,60px);white-space:nowrap}
-.stat strong span {color:var(--teal)}
-.stat p {color:#4a545d;line-height:1.45;font-size:clamp(14px,1.11vw,17px);max-width:15em;text-wrap:balance}
-/* Продукты */
-.products,.two {display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.card {background:var(--ice);border-radius:var(--radius);padding:clamp(24px,2.6vw,42px);display:flex;flex-direction:column;align-items:start}
-.card.zastava {background:#f2f5ef;--teal:#526245}
-.card img {height:72px;object-fit:contain;margin-bottom:32px}
-.zastava img {height:64px;margin-block:4px 36px}
-.card p,.detail p,.panel p,.step p {margin:14px 0 28px;color:var(--muted)}
-.card .link {margin-top:auto}
-.card.compact {border:1px solid var(--line);background:white;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
-.compact h3 {font-size:22px}
-.compact p {margin:8px 0 0}
-.compact .round {color:var(--teal);border-color:var(--line)}
-.zastava .link {border-bottom:2px solid #7b8769;padding-bottom:4px}
-/* Услуги */
-.services {display:grid;grid-template-columns:34% 1fr;gap:7%}
-.filters {display:flex;flex-direction:column;align-items:stretch;gap:6px}
-.filters button {display:flex;align-items:center;justify-content:space-between;gap:6px;padding:19px 20px;border-radius:9px;text-align:left;font-size:17px;font-weight:550}
-.filters button:hover {background:#fff}
-.filters [aria-pressed=true],.filters [aria-pressed=true]:hover {color:#fff;background:var(--navy)}
-.filters span {font-weight:500;font-size:14px;color:#6b737a}
-.filters [aria-pressed=true] span {color:#f1ce6a}
-details {border-bottom:1px solid #dcd8cf}
-summary {display:flex;justify-content:space-between;align-items:center;gap:18px;padding-block:22px;font-size:clamp(19px,1.55vw,25px);font-weight:550;line-height:1.35;letter-spacing:-.025em;list-style:none}
-summary::-webkit-details-marker {display:none}
-summary::after {content:"+";font:400 28px/1 Arial;color:var(--teal)}
-details[open] summary::after {content:"−"}
-summary:hover,details[open] summary {color:var(--teal)}
-.panel p {margin:0 40px 20px 0;max-width:58ch;font-size:17px}
-.panel .link {margin-bottom:24px}
-/* Калькулятор и формы */
-.calc {display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,3vw,40px);border-radius:20px;border:1px solid var(--line);padding:clamp(22px,3.3vw,54px)}
-.fields {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px;min-width:0}
-.field.half {grid-column:span 2}
-.field.hinted {justify-content:flex-start}
-.full {grid-column:1/-1}
-.field {display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;font-weight:550;min-width:0}
-.field small {display:block;margin-top:8px;font-size:13px;font-weight:400;line-height:1.5;color:var(--muted)}
-.field :disabled {background:#f1f0ec;color:#8f969c;cursor:not-allowed}
-.btn:disabled {opacity:.45;cursor:not-allowed;pointer-events:none}
-.calc-lead {max-width:44em;margin:-18px 0 36px;color:var(--muted)}
-.field :is(input,select,textarea) {display:block;border-radius:8px;margin-top:7px;min-height:50px;border:1px solid #b9b6ae;background:#fff;color:var(--ink);width:100%;padding:11px 14px;font-size:16px;font-weight:400}
-.field textarea {resize:vertical}
-.field select {cursor:pointer}
-.check {gap:12px;cursor:pointer}
-.check input {margin:0;flex-shrink:0;accent-color:var(--brand);width:19px;height:19px;cursor:pointer}
-.check .switch {appearance:none;width:44px;height:25px;border-radius:18px;background:#8f969c;padding:3px}
-.switch::before {content:"";display:block;width:19px;height:19px;background:white;border-radius:50%}
-.switch:checked {background:#c08a2a}
-.switch:checked::before {transform:translateX(19px)}
-.result {display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"label note actions" "price note actions";column-gap:clamp(24px,3.4vw,56px);align-items:center;padding:clamp(22px,2.4vw,36px) clamp(24px,3vw,44px);border-radius:var(--radius);background:#f7f0df;border:1px solid #ecdfbf}
-.result p {font-weight:550;grid-area:label;align-self:end}
-.result .note {grid-area:note;max-width:36em}
-.price {font-weight:600;font-size:clamp(32px,3.2vw,50px);margin:6px 0 0;grid-area:price;align-self:start;white-space:nowrap}
-.note {font-size:14px;color:var(--muted);line-height:1.55}
-.calc-actions {display:flex;gap:12px;grid-area:actions}
-.spec {min-width:0}
-.spec h3 {font-size:clamp(21px,1.7vw,26px);margin-bottom:14px}
-.spec table {width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
-.spec th {text-align:left;font-size:13px;font-weight:550;color:var(--muted);padding:10px 12px;border-bottom:1px solid #d6d1c5;white-space:nowrap}
-.spec td {padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
-.spec .num {text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.spec .n {color:var(--muted);width:2.4em;padding-left:0}
-.spec .art {white-space:nowrap;font-size:13px;color:var(--muted);padding-top:14px}
-.spec .total {font-weight:550}
-.spec tr.empty td {color:var(--muted);text-align:center;padding:22px}
-.spec tfoot td {font-weight:600;border-bottom:0;padding-top:16px;font-size:17px}
-.spec tfoot td:first-child {text-align:right}
-.pricing {margin-top:24px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr);gap:clamp(24px,4vw,64px);padding:clamp(24px,2.6vw,42px);border:1px solid var(--line);border-radius:var(--radius);background:#fff}
-.pricing p {margin:14px 0 26px;color:var(--muted)}
-.pricing ul {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px;align-content:start}
-.pricing li {display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;margin:0 !important;border-bottom:1px solid var(--line)}
-.pricing li b {white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
-/* Компания, партнёры и новости */
-.about {display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
-.about img {width:100%;height:100%;min-height:360px;object-fit:cover;border-radius:var(--radius)}
-.about h2 {margin:18px 0 24px}
-.about .lead {margin-bottom:20px}
-.docs {margin-top:44px;border-top:1px solid var(--line)}
-.docs ul,.detail ul {padding:0 0 24px 20px;color:var(--muted)}
-li+li {margin-top:9px}
-li::marker {color:var(--teal)}
-.partners {display:grid;grid-template-columns:.98fr 1fr;gap:8%;padding-bottom:var(--space);border-bottom:1px solid var(--line)}
-.partners h2 {margin-bottom:22px}
-.partners .lead {max-width:44ch}
-.partners .actions {margin-top:30px}
-.steps {list-style:none;padding:0}
-.step {display:flex;gap:20px;position:relative}
-.step+.step {margin-top:25px}
-.step b {background:#f7efdc;color:var(--teal);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;font-size:18px}
-.step strong {font-size:20px;font-weight:600;letter-spacing:-.025em}
-.step p {margin:4px 0 0}
-.news {display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.news article {padding-top:24px;border-top:2px solid #d69c33}
-.news time {font-size:15px;color:var(--muted)}
-.news h3 {font-size:clamp(19px,1.55vw,24px);font-weight:550;line-height:1.4;margin-top:14px;letter-spacing:-.02em}
-/* Контакты */
-.contact {display:grid;grid-template-columns: .83fr 1fr;gap:7%}
-.contact h2 {margin-bottom:22px}
-.contact .lead,.dark .note,.foot {color:#c5c9cc}
-.contact .lead {max-width:39ch}
-.direct {display:flex;flex-direction:column;align-items:start;gap:12px;margin-top:36px;font-weight:500;font-size:21px}
-.direct a {display:flex;align-items:center;gap:12px}
-.direct .icon {color:#e9c057}
-.contact .check {font-size:14px;align-items:flex-start}
-.contact .check input {margin-top:2px}
-.contact .check a,.foot .legal a,.detail a:not(.btn) {white-space:normal;text-decoration:underline;text-underline-offset:3px}
-.contact .check a {color:#f1ce6a}
-#context {background:#2b343b;padding:15px 18px;border-radius:9px;font-size:14px;white-space:pre-line}
-.trap {position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.foot {background:#161c21;font-size:14px;padding-block:55px 28px}
-.foot-grid {display:grid;grid-template-columns:1fr .83fr 1.2fr 1.15fr;gap:30px}
-.foot nav,.foot address {display:flex;flex-direction:column;gap:10px;align-items:start;font-style:normal}
-.foot strong {color:white;font-weight:600;font-size:16px;margin-bottom:6px}
-.foot .brand {align-self:start}
-.legal {border-top:1px solid #ffffff25;padding-top:26px;margin-top:45px;display:flex;gap:18px 32px;flex-wrap:wrap;color:#b3b8bc;font-size:13px}
-.legal span {margin-right:auto} .ysd-credit {margin:20px 0 0;color:#fff;font-size:14px;opacity:1} .ysd-credit a {color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-dialog {width:min(92%,570px);max-height:89dvh;color:var(--ink);border:0;border-radius:18px;padding:32px}
-dialog::backdrop {background:#161c2199}
-dialog h2 {font-size:30px;margin:0 35px 20px 0}
-.close {position:absolute;right:18px;top:20px;width:36px;height:36px;font-size:23px;font-weight:400}
-.detail textarea {width:100%;padding:12px;resize:vertical;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;margin-bottom:16px}
-.detail .btn {min-height:46px}
-
-@media(max-width:1250px){
-  .wrap {width:92%}
-  .intro .btn {padding-inline:16px;font-size:14px;gap:8px}
-  .mainbar {gap:20px}
-  .menu {gap:14px}
-  .caption p {max-width:286px}
-  .intro p {max-width:94%}
-  .filters button {font-size:16px;padding-inline:14px}
-  .foot-grid {grid-template-columns:.8fr .8fr 1.1fr 1fr;gap:22px}
-}
-@media(max-width:1060px){
-  .only-mobile,.menu .only-mobile {display:flex}
-  .top .desktop,.menu .icon {display:none}
-  .mainbar {height:74px}
-  .mainbar .btn {margin-left:auto}
-  .burger {width:44px;height:44px;align-items:center;justify-content:center;border:1px solid #cfccc4;border-radius:8px;color:var(--ink)}
-  .burger .icon {width:24px;height:24px}
-  .menu {display:none;position:absolute;top:100%;left:-4.35%;right:-4.35%;padding:10px 4.35% 22px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px #1e262c14;z-index:5;max-height:calc(100dvh - 115px);overflow:auto;font-size:16px}
-  .menu.open {display:block}
-  .menu a {border-top:1px solid var(--line)}
-  .hero-inner {grid-template-columns:55% 45%}
-  h1 {font-size:4.92vw}
-  .intro p {max-width:92%}
-  .intro .actions {gap:9px}
-  .intro .btn {font-size:14px;padding-inline:12px;min-height:50px}
-  .intro .btn:first-child .icon {display:none}
-  .caption {padding-left:0}
-  .caption::before {display:none}
-  .caption p {font-size:13px}
-  .stage-foot {left:2%}
-  .controls {gap:6px}
-  .round {width:40px;height:40px}
-  .stat {flex-direction:column;gap:8px;align-items:start}
-  .stat p {max-width:16em}
-  .facts .wrap {grid-template-columns:repeat(3,1fr)}
-  .services {grid-template-columns:36% 1fr;gap:5%}
-  .partners,.contact {gap:4%;grid-template-columns: .9fr 1fr}
-  .partners .btn {padding-inline:14px;font-size:14px}
-  .calc {padding:24px}
-  .fields {grid-template-columns:1fr 1fr}
-  .field.half {grid-column:1/-1}
-  .result {grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label actions" "price actions" "note note";row-gap:4px}
-  .result .note {margin-top:12px}
-  .foot-grid {grid-template-columns:1fr 1.25fr 1fr}
-  .foot .brand {grid-column:1/-1;margin-bottom:10px}
-}
-@media(max-width:890px){
-  .intro {padding-block:48px}
-  .intro .actions {flex-direction:column;margin-top:22px}
-  .intro .btn {width:245px}
-  .intro .btn:first-child .icon {display:block}
-  .eyebrow {font-size:13px;gap:8px}
-  .cert {top:9%;font-size:13px}
-  .stage-foot {bottom:9%;gap:10px}
-  .caption p {max-width:21em}
-  .filters button {font-size:14px;padding-inline:10px}
-  .partners,.contact,.calc,.about,.services {grid-template-columns:1fr;gap:36px}
-  .filters {flex-direction:row;flex-wrap:wrap}
-  .filters button {font-size:15px;padding:14px;gap:14px}
-  .news {gap:20px}
-  .about img {max-height:360px;min-height:0}
-  .pricing {grid-template-columns:1fr}
-  .spec thead {display:none}
-  .spec tbody tr,.spec tfoot tr {display:grid;grid-template-columns:auto auto 1fr;gap:4px 8px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .spec td,.spec tfoot td {padding:0;border:0}
-  .spec td.n {display:none}
-  .spec td.art,.spec td.name,.spec tr.empty td {grid-column:1/-1}
-  .spec td.qty,.spec td.cost {text-align:left;color:var(--muted)}
-  .spec td.qty::after {content:" ×"}
-  .spec tfoot tr {grid-template-columns:1fr auto;border:0}
-  .spec tfoot td:first-child {text-align:left}
-  .price {margin:8px 0}
-  .partners .lead,.contact .lead {max-width:54ch}
-  .direct {flex-direction:row;gap:24px;margin-top:20px;font-size:17px}
-  .products {gap:14px}
-  .compact h3 {font-size:19px}
-  .card.compact {padding:20px}
-}
-@media(max-width:740px){
-  .wrap {width:90%}
-  .top>.wrap {height:40px}
-  .top .mail,.top .tel .icon {display:none}
-  .top .login {border:0;padding:0;gap:6px}
-  .top {font-size:13px}
-  .mainbar {gap:12px;height:68px}
-  .brand {width:144px}
-  .mainbar .btn {font-size:13px;min-height:38px;padding-inline:12px}
-  .mainbar .btn .icon {display:none}
-  .menu {left:-5.56%;right:-5.56%;padding-inline:5.56%}
-  .burger {height:40px;width:40px}
-  .hero {background:radial-gradient(ellipse 90% 36% at 54% 78%,#f4e1b0,transparent),linear-gradient(#fcfbf9,#efece6)}
-  .hero-inner {display:block}
-  .intro {padding:40px 0 0}
-  h1 {font-size:clamp(32px,8.9vw,54px);margin:18px 0;line-height:1.08}
-  .intro p {font-size:16px;max-width:30em}
-  .intro .actions {flex-direction:row;gap:12px}
-  .intro .btn {width:auto;padding-inline:17px}
-  .stage {height:clamp(386px,94vw,485px);max-width:510px;margin:auto}
-  .stage::before {inset:0 -40% -20% -40%;mask-image:linear-gradient(transparent,#0006 35%)}
-  .machine {width:100%;left:50%;top:49%}
-  .rack {width:94%}
-  .dial {width:90%;left:50%;top:49%}
-  .cert {right:0;top:7%;padding:6px 12px 6px 8px;gap:9px;font-size:12px;border-radius:9px}
-  .badges img {width:39px;height:39px}
-  .stage-foot {left:0;bottom:7%}
-  .caption strong {font-size:16px}
-  .caption p {font-size:12px;margin-top:2px}
-  .facts .wrap {display:flex;flex-direction:column;padding-block:8px}
-  .stat,.stat+.stat {border:0;flex-direction:row;align-items:center;gap:20px;padding:20px 0}
-  .stat+.stat {border-top:1px solid var(--line)}
-  .stat strong {font-size:36px;min-width:112px}
-  .stat p {max-width:18em}
-  h2 {font-size:clamp(31px,6.6vw,42px);margin-bottom:24px}
-  .products,.news {grid-template-columns:1fr}
-  .card img {height:56px;margin-bottom:20px}
-  .card p {margin-bottom:20px}
-  .compact p {margin:6px 0 0}
-  .head {margin-bottom:25px}
-  .filters {flex-direction:column}
-  .filters button {padding-inline:16px}
-  .services {gap:14px}
-  .calc {padding:0;border:0;gap:24px}
-  .result {display:block;padding:22px}
-  .price {margin:6px 0 12px}
-  .calc-actions {margin-top:20px;flex-wrap:wrap}
-  .news {gap:28px}
-  .news article {padding-top:16px}
-  .news h3 {margin-top:8px}
-  .foot-grid {grid-template-columns:1fr 1fr;row-gap:28px}
-  .foot-grid nav:nth-child(3),.foot address {grid-column:1/-1}
-  .foot-grid nav:nth-child(3) {grid-row:3}
-  .foot .brand {margin:0}
-  .legal {flex-direction:column;align-items:start;gap:14px;margin-top:28px}
-}
-@media(max-width:540px){
-  .mainbar .btn {padding-inline:10px;min-height:36px;font-size:12px}
-  .mainbar {gap:8px}
-  .brand {width:clamp(127px,36vw,150px)}
-  .top .between {gap:4px}
-  .top {font-size:12px}
-  .eyebrow::before {width:20px}
-  .eyebrow {font-size:clamp(12px,3.3vw,13px)}
-  .intro .actions {flex-direction:column;gap:10px}
-  .intro .btn,.actions .btn,.result .btn,.contact .btn {width:100%;font-size:15px}
-  .fields {grid-template-columns:1fr;gap:16px}
-  .calc-actions {flex-direction:column}
-  .pricing ul {grid-template-columns:1fr}
-  .direct {flex-direction:column;gap:10px}
-  .foot-grid {grid-template-columns:1fr;gap:28px}
-  .foot-grid nav:first-of-type {display:grid;grid-template-columns:1fr 1fr}
-  .foot-grid nav strong {grid-column:1/-1}
-  .head .link {font-size:14px;gap:5px}
-  .step {gap:14px}
-  .step b {width:36px;height:36px}
-  dialog {padding:24px 20px}
-}
-</style>
+<title>ЭЛВИС-ПЛЮС — российский разработчик средств защиты информации</title>
+<meta name="description" content="ЗАСТАВА и ОПЛОТ — российские решения для защиты корпоративных сетей и рабочих мест. Калькулятор, партнёрская программа, новости.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="site.css?v=2612240342">
 <style id="rr-css">/* Подпись студии RedRitmo: знак красный, шрифт и цвет букв от самого сайта */a.rrS.rrS.rrS{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;gap:11px;max-width:100%;margin:8px 0;color:inherit;font:inherit;letter-spacing:normal;text-transform:none;text-align:left;white-space:nowrap;cursor:pointer;vertical-align:middle;justify-self:start;-webkit-tap-highlight-color:transparent}a.rrS.rrS.rrS .k{all:unset;flex:none;display:block;width:40px;height:40px;border-radius:50%;background:#d31f37;position:relative;transition:transform .4s cubic-bezier(.2,.9,.3,1.25)}a.rrS.rrS.rrS .k::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px #d31f37;opacity:0}a.rrS.rrS.rrS .k svg{all:unset;position:absolute;inset:0;display:block;width:40px;height:40px;fill:#fff}a.rrS.rrS.rrS .t{all:unset;display:grid;gap:2px;min-width:0;line-height:1.2}a.rrS.rrS.rrS .t i{all:unset;display:block;font-size:14px;font-weight:400;opacity:.86}a.rrS.rrS.rrS .t b{all:unset;display:block;font-size:17px;font-weight:700}a.rrS.rrS.rrS:focus-visible{outline:2px solid currentColor;outline-offset:6px;border-radius:12px}@media(hover:hover){a.rrS.rrS.rrS:hover .k{transform:scale(1.06)}a.rrS.rrS.rrS:hover .k::before{animation:rrBeat 1.15s ease-out infinite}}@keyframes rrBeat{0%{opacity:.75;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.5)}}@media(prefers-reduced-motion:reduce){a.rrS.rrS.rrS :is(.k,.k::before){transition:none;animation:none!important}}@media print{a.rrS.rrS.rrS{display:none}}</style>
+<style>
+/* Главная */
+.hero {position:relative;background:var(--graphite);color:#fff;overflow:hidden}
+.slides {position:relative;display:grid}
+.slide {grid-area:1/1;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);min-height:clamp(470px,38vw,560px);opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+.slide.on {opacity:1;visibility:visible;transition:opacity .9s ease}
+.slide .slide-text {opacity:0;transition:opacity .25s ease}
+.slide.on .slide-text {opacity:1;transition:opacity .5s ease .4s}
+.slide-text {display:flex;flex-direction:column;justify-content:center;padding:56px clamp(24px,4vw,56px) 96px max(var(--gutter),calc((100vw - var(--wrap))/2))}
+.eyebrow {display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.eyebrow::before {content:"";width:28px;height:2px;background:var(--amber)}
+.product-name {margin-top:22px;font-size:18px;font-weight:700;color:var(--amber)}
+.slide h2,.hero h1.slide-title {margin-top:8px;font-size:clamp(34px,3.5vw,52px);line-height:1.08;letter-spacing:-.025em;max-width:12em}
+.slide p {margin-top:18px;max-width:30em;color:var(--on-dark);font-size:clamp(16px,1.2vw,18px)}
+.slide .actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.slide-visual {position:relative;min-height:100%}
+.slide-visual.tone img {position:absolute;inset:0}
+.slide-visual::after {background:linear-gradient(90deg,#202c33 0%,#202c3300 30%),linear-gradient(115deg,#202c33aa 0%,#202c3322 50%,#e5a05230 100%)}
+.stage {background:radial-gradient(70% 80% at 62% 56%,#3a3f3a 0%,#25323a 46%,#202c33 80%)}
+.stage::before {content:"";position:absolute;inset:0;background:radial-gradient(#ffffff17 1px,transparent 1.2px) 0 0/22px 22px;mask:radial-gradient(70% 70% at 60% 50%,#000 30%,transparent 75%)}
+.stage .device {position:absolute;left:50%;top:54%;width:min(78%,560px);transform:translate(-50%,-50%);filter:drop-shadow(0 34px 28px #0009);z-index:2}
+.orbits {position:absolute;left:52%;top:55%;width:118%;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
+.orbits.back {z-index:1}
+.orbits.front {z-index:3}
+.hero-ui {position:absolute;left:0;right:0;bottom:30px;z-index:5;pointer-events:none}
+.hero-ui .wrap {display:flex;align-items:center;gap:18px}
+.dots {display:flex;gap:8px;pointer-events:auto}
+.dots button {width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before {content:"";width:28px;height:3px;border-radius:2px;background:#ffffff4d;transition:background .3s}
+.dots button[aria-current=true]::before {background:var(--amber)}
+.counter {font-size:14px;color:var(--on-dark);font-variant-numeric:tabular-nums}
+.arrows {display:flex;gap:10px;margin-left:auto;pointer-events:auto}
+.arrows button {display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff59;background:#202c3366;color:#fff;cursor:pointer}
+.arrows button:hover {border-color:var(--amber);color:var(--amber)}
+.arrows .icon {width:18px;height:18px}
+
+.facts {background:var(--mist)}
+.facts .wrap {display:grid;grid-template-columns:1.25fr repeat(3,1fr);align-items:center}
+.facts .lead-in {padding:34px 32px 34px 0;font-size:17px;font-weight:700;line-height:1.45}
+.fact {padding:30px 0 30px clamp(20px,2.6vw,36px);border-left:1px solid #cfd7da}
+.fact b {display:block;font-size:clamp(34px,3vw,44px);line-height:1;letter-spacing:-.02em}
+.fact span {display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+
+.products {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pcard {position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);min-height:260px;border-radius:var(--radius);overflow:hidden;background:var(--graphite);color:#fff;text-decoration:none;isolation:isolate;transition:transform .25s ease,box-shadow .25s ease}
+.pcard:hover {transform:translateY(-3px);box-shadow:0 18px 40px #202c3333}
+.pcard .text {display:flex;flex-direction:column;padding:clamp(22px,2.4vw,32px)}
+.pcard .mark {width:44px;height:44px;border-radius:8px;background:#fff;padding:5px;object-fit:contain}
+.pcard h3 {margin-top:18px;font-size:clamp(26px,2.2vw,32px);letter-spacing:-.01em}
+.pcard p {margin-top:10px;color:var(--on-dark);font-size:16px}
+.pcard .more {margin-top:auto;padding-top:22px}
+.pcard .pic {position:relative}
+.pcard .pic img {position:absolute;inset:0}
+.pcard .pic.stage img {position:absolute;inset:auto;left:50%;top:52%;width:auto;height:auto;max-width:88%;max-height:80%;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 20px 18px #0008)}
+.pcard .pic::after {background:linear-gradient(90deg,#202c33 0%,#202c3300 34%),linear-gradient(115deg,#202c3399,#e5a05230)}
+.pcard .pic.stage::after {content:none}
+.calc-band {margin-top:20px}
+.calc-band .btn {flex:none}
+
+.cards2 {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.icard {display:flex;gap:20px;padding:clamp(22px,2.4vw,30px);border:1px solid var(--line);border-radius:var(--radius);background:#fff;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.icard:hover {border-color:#c9d1d5;box-shadow:0 12px 30px #202c3314}
+.icard h3 {font-size:clamp(20px,1.6vw,23px)}
+.icard p {margin-top:6px;color:var(--muted);font-size:15px}
+.icard .more {margin-top:14px}
+
+.partners h2 {color:#fff}
+.pp {position:relative;display:flex;align-items:center;gap:20px;padding:clamp(24px,2.6vw,34px);border-radius:var(--radius);background:var(--graphite-2);text-decoration:none;color:#fff;border:1px solid #ffffff14;transition:border-color .2s;text-align:left;width:100%;cursor:pointer}
+.pp.warm {background:var(--graphite-warm)}
+.pp:hover {border-color:#e5a05280}
+.pp .text {flex:1;min-width:0}
+.pp h3 {font-size:clamp(21px,1.7vw,25px)}
+.pp p {margin-top:6px;font-size:15px}
+.pp .go {display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;border:1px solid #ffffff59;color:#fff}
+.pp.warm .go {background:var(--amber);border-color:var(--amber);color:var(--graphite)}
+
+.ncard {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;text-decoration:none;min-height:230px;transition:box-shadow .2s}
+.ncard:hover {box-shadow:0 12px 30px #202c3314}
+.ncard .pic img {position:absolute;inset:0}
+.ncard .text {display:flex;flex-direction:column;padding:clamp(20px,2.2vw,28px)}
+.ncard .kind {font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink)}
+.ncard h3 {margin-top:10px;font-size:clamp(18px,1.4vw,21px);line-height:1.3}
+.ncard time,.ncard p {margin-top:8px;font-size:14px;color:var(--muted)}
+.ncard .more {margin-top:auto;padding-top:18px}
+.contact-band {margin-top:20px}
+
+@media(max-width:1100px){
+  .facts .wrap {grid-template-columns:repeat(3,1fr)}
+  .facts .lead-in {grid-column:1/-1;padding:28px 0 6px}
+  .fact:first-of-type {border-left:0;padding-left:0}
+  .pcard {grid-template-columns:1fr;grid-template-rows:auto 200px}
+  .pcard .pic {order:2}
+  .pcard .pic::after {background:linear-gradient(180deg,#202c33 0%,#202c3300 30%),linear-gradient(115deg,#202c3399,#e5a05230)}
+}
+@media(max-width:860px){
+  .slide {grid-template-columns:1fr;grid-template-rows:clamp(220px,52vw,380px) auto;min-height:0}
+  .slide-visual {grid-row:1}
+  .slide-visual::after {background:linear-gradient(0deg,#202c33 0%,#202c3300 40%),linear-gradient(115deg,#202c33aa 0%,#202c3322 50%,#e5a05230 100%)}
+  .slide-text {padding:8px var(--gutter) 100px}
+  .stage .device {width:min(72%,420px)}
+  .orbits {width:110%}
+  .products,.cards2 {grid-template-columns:1fr}
+  .ncard {grid-template-columns:1fr;grid-template-rows:180px auto}
+}
+@media(max-width:640px){
+  .fact {padding:14px 0 22px 14px}
+  .fact b {font-size:30px}
+  .fact span {font-size:13px}
+  .slide h2,.hero h1.slide-title {font-size:clamp(30px,8.4vw,38px)}
+  .slide .actions .btn {flex:1 1 100%}
+  .icard {flex-direction:column;gap:14px}
+  .arrows button {width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){.slide {transition:none}}
+</style>
 </head>
-<body id="top">
-<!-- Служебные значки интерфейса -->
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
-  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-  <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
-  <symbol id="call" viewBox="0 0 24 24"><path d="M6.5 3h-2A2 2 0 0 0 2.6 5C3.8 14.2 10 20.4 19 21.5a2 2 0 0 0 2-2v-3c0-1-.6-1.6-1.6-1.9l-3-.7a2 2 0 0 0-1.9.6L13 16a16 16 0 0 1-5-5l1.5-1.5a2 2 0 0 0 .5-2L9 4.6C8.7 3.5 8.1 3 6.5 3Z"/></symbol>
-  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
-  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="calc-icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6.5h8M8 11h.2m3.7 0h.2m3.7 0h.2M8 14.5h.2m3.7 0h.2m3.7 0h.2M8 18h.2m3.7 0h.2m3.7 0h.2"/></symbol>
-  <symbol id="bars" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+  <symbol id="nodes" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M10.9 6.9 6.1 16m6.9-9.1 4.9 9.1M7.2 18h9.6"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></symbol>
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6m-6 4h4"/></symbol>
 </svg>
-<header class="site-head">
-  <div class="top">
-    <div class="wrap flex between">
-      <div class="flex">
-        <a href="tel:+74952760211" class="tel"><svg aria-hidden="true" class="icon"><use href="#call"/></svg> +7 (495) 276-02-11</a>
-        <a href="mailto:info@elvis.ru" class="mail"><svg aria-hidden="true" class="icon"><use href="#mail"/></svg> info@elvis.ru</a>
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href=""><img src="img/logo-color.svg" width="2812" height="642" alt="ЭЛВИС-ПЛЮС — Защита без границ"></a>
+    <nav class="nav" aria-label="Основное меню">
+      <ul>
+        <li class="nav-item"><button class="nav-link" type="button" aria-expanded="false" aria-controls="m-products">Продукты<svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+          <div class="drop mega" id="m-products">
+            <a href="#products"><img src="img/zastava-icon.png" alt=""><b>ЗАСТАВА</b><span>Защита корпоративных сетей: VPN-шлюзы, межсетевые экраны, управление</span></a>
+            <a href="#products"><img src="img/bdm-icon.png" alt=""><b>ОПЛОТ</b><span>Базовый доверенный модуль для защищённых рабочих мест</span></a>
+          </div></li>
+        <li class="nav-item"><button class="nav-link" type="button" aria-expanded="false" aria-controls="m-expertise">Экспертиза<svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+          <div class="drop" id="m-expertise"><a href="#expertise">Наши компетенции</a><a href="#expertise">Реализованные проекты</a></div></li>
+        <li class="nav-item"><button class="nav-link" type="button" aria-expanded="false" aria-controls="m-partners">Партнёрам<svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+          <div class="drop" id="m-partners"><a href="#partners">Стать партнёром</a><a href="#partners">Найти партнёра</a></div></li>
+        <li class="nav-item"><a class="nav-link" href="#support">Поддержка</a></li>
+        <li class="nav-item"><button class="nav-link" type="button" aria-expanded="false" aria-controls="m-press">Пресс-центр<svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+          <div class="drop" id="m-press"><a href="#press">Новости</a><a href="#press">Мероприятия</a><a href="#press">Материалы для СМИ</a></div></li>
+        <li class="nav-item"><a class="nav-link" href="#contacts">О компании</a></li>
+      </ul>
+      <div class="mobile-only">
+        <button class="btn btn-line" type="button" data-modal="login"><svg class="icon" aria-hidden="true"><use href="#user"/></svg>Партнёрский кабинет</button>
+        <button class="btn btn-amber" type="button" data-modal="contact">Связаться с нами</button>
       </div>
-      <div class="flex">
-        <a class="desktop" href="#documents">Документы</a>
-        <a class="desktop" href="#contacts">Контакты</a>
-        <a class="login" href="partners/login/" data-preview="Кабинет партнёра"><svg aria-hidden="true" class="icon"><use href="#person"/></svg> Вход для партнёров</a>
-      </div>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn search-toggle" type="button" aria-label="Поиск по сайту"><svg class="icon" aria-hidden="true"><use href="#search"/></svg></button>
+      <button class="btn btn-line cabinet" type="button" data-modal="login" aria-label="Партнёрский кабинет" title="Партнёрский кабинет"><svg class="icon" aria-hidden="true"><use href="#user"/></svg>Кабинет</button>
+      <button class="btn btn-amber contact-btn" type="button" data-modal="contact">Связаться с нами</button>
+      <button class="icon-btn burger" type="button" aria-label="Меню" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#bars"/></svg></button>
     </div>
   </div>
-  <div class="wrap flex mainbar">
-    <a class="brand" href="#top"><img src="img/logo-color.svg" width="2812" height="642" alt="ЭЛВИС-ПЛЮС — Защита без границ"></a>
-    <nav id="menu" class="menu" aria-label="Основное меню">
-      <div class="navitem">
-        <a href="#products">Продукты <svg aria-hidden="true" class="icon"><use href="#down"/></svg></a>
-        <div class="sub">
-          <a href="#zastava">Семейство ЗАСТАВА</a>
-          <a href="#bdm">Базовый Доверенный Модуль</a>
-          <a href="#mobile-bdm">МЗ АРМ «БДМ»</a>
-          <a href="#key-bdm">СКЗИ «БДМ-АРМ-ФК»</a>
-        </div>
-      </div>
-      <div class="navitem">
-        <a href="#services">Услуги <svg aria-hidden="true" class="icon"><use href="#down"/></svg></a>
-        <div class="sub">
-          <a href="#services" data-group="0">Защита инфраструктуры</a>
-          <a href="#services" data-group="1">ГИС и АСУ ТП</a>
-          <a href="#services" data-group="2">Управление и аудит</a>
-        </div>
-      </div>
-      <a href="#calculator">Калькулятор</a>
-      <a href="#partners">Партнёрам</a>
-      <a href="#about">О компании</a>
-      <a href="#news">Новости</a>
-      <a class="only-mobile" href="#documents">Документы</a>
-      <a class="only-mobile" href="#contacts">Контакты</a>
-    </nav>
-    <a class="btn" href="#request" data-request="consult">Консультация <svg aria-hidden="true" class="icon"><use href="#ne"/></svg></a>
-    <button type="button" class="burger only-mobile" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true" class="icon"><use href="#bars"/></svg></button>
+  <div class="search-panel">
+    <div class="wrap">
+      <form class="search-field" role="search"><label class="visually-hidden" for="search-q">Поиск по сайту</label><input id="search-q" type="search" placeholder="Продукт, артикул, новость" autocomplete="off"><button class="btn btn-dark" type="submit">Найти</button></form>
+      <ul class="search-results"></ul>
+      <p class="search-empty" hidden>Ничего не нашли. Попробуйте другое слово, например «ЗАСТАВА» или «партнёр».</p>
+    </div>
   </div>
 </header>
 <main>
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-inner">
-      <div class="intro">
-        <div class="eyebrow">Информационная безопасность с 1991 года</div>
-        <h1 id="hero-title">Технологии<br><span>безопасности</span><br>для вашего бизнеса</h1>
-        <p>Разрабатываем и внедряем российские средства защиты информации для госсектора и бизнеса.</p>
-        <div class="actions">
-          <a class="btn" href="#request" data-request="consult">Получить консультацию <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
-          <a class="btn line" href="#calculator"><svg aria-hidden="true" class="icon"><use href="#calc-icon"/></svg> Рассчитать стоимость</a>
+  <section class="hero" aria-roledescription="карусель" aria-label="Главные продукты и партнёрская программа">
+    <div class="slides">
+      <article class="slide on" aria-roledescription="слайд" aria-label="1 из 3">
+        <div class="slide-text">
+          <span class="eyebrow">Флагманский продукт</span>
+          <span class="product-name">ЗАСТАВА</span>
+          <h1 class="slide-title">Технологии, которым доверяют</h1>
+          <p>Российские решения для сетевой безопасности: VPN-шлюзы, межсетевые экраны и централизованное управление.</p>
+          <div class="actions"><a class="btn btn-amber" href="#products">Подробнее о продукте <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn btn-ghost" href="calculator/">Рассчитать стоимость</a></div>
         </div>
-      </div>
-      <figure class="stage" aria-label="Оборудование ЗАСТАВА" aria-roledescription="Карусель">
-        <div class="dial" aria-hidden="true"><div class="ticks"></div><i class="pin"></i><i class="pin"></i></div>
-        <svg class="orbits back" viewBox="0 0 800 800" aria-hidden="true">
+        <div class="slide-visual stage" aria-hidden="true">
+          <svg class="orbits back" viewBox="0 0 800 800" aria-hidden="true">
           <defs>
-            <linearGradient id="orbit-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="800" y2="0">
-              <stop offset="0" stop-color="#e5b952" stop-opacity=".25"/><stop offset=".26" stop-color="#fae07e"/>
-              <stop offset=".58" stop-color="#e9c057"/><stop offset=".9" stop-color="#c47c12" stop-opacity=".45"/><stop offset="1" stop-color="#c47c12" stop-opacity=".1"/>
+            <linearGradient id="orbit-amber" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="800" y2="0">
+              <stop offset="0" stop-color="#e5a052" stop-opacity=".2"/><stop offset=".28" stop-color="#f6c98c"/>
+              <stop offset=".6" stop-color="#e5a052"/><stop offset=".92" stop-color="#c27420" stop-opacity=".4"/><stop offset="1" stop-color="#c27420" stop-opacity=".08"/>
             </linearGradient>
             <filter id="orbit-glow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
           </defs>
           <g transform="rotate(-11 400 400)" fill="none">
-            <ellipse cx="400" cy="400" rx="388" ry="150" stroke="url(#orbit-gold)" stroke-width="16" opacity=".42" filter="url(#orbit-glow)"/>
-            <ellipse cx="400" cy="400" rx="388" ry="150" stroke="url(#orbit-gold)" stroke-width="2.4"/>
-            <ellipse cx="400" cy="430" rx="318" ry="104" stroke="url(#orbit-gold)" stroke-width="9" opacity=".3" filter="url(#orbit-glow)"/>
-            <ellipse cx="400" cy="430" rx="318" ry="104" stroke="url(#orbit-gold)" stroke-width="1.3" opacity=".75"/>
+            <ellipse cx="400" cy="400" rx="388" ry="150" stroke="url(#orbit-amber)" stroke-width="16" opacity=".4" filter="url(#orbit-glow)"/>
+            <ellipse cx="400" cy="400" rx="388" ry="150" stroke="url(#orbit-amber)" stroke-width="2.4"/>
+            <ellipse cx="400" cy="430" rx="318" ry="104" stroke="url(#orbit-amber)" stroke-width="9" opacity=".28" filter="url(#orbit-glow)"/>
+            <ellipse cx="400" cy="430" rx="318" ry="104" stroke="url(#orbit-amber)" stroke-width="1.3" opacity=".75"/>
           </g>
         </svg>
-        <div class="cert">
-          <div class="badges flex"><img src="img/badge-fstek.png" alt=""><img src="img/badge-fsb.png" alt=""></div>
-          <span>Сертифицировано<br>ФСТЭК и ФСБ России</span>
-        </div>
-        <div class="machine"><img src="img/zastava-device.png" alt="Компактный шлюз ЗАСТАВА-150" fetchpriority="high"></div>
-        <div class="machine rack" hidden><img src="img/zastava-6000.jpg" alt="Стоечное оборудование ЗАСТАВА-6000"></div>
-        <svg class="orbits front" viewBox="0 0 800 800" aria-hidden="true">
+          <img class="device" src="img/zastava-device.png" alt="" width="1000" height="452">
+          <svg class="orbits front" viewBox="0 0 800 800" aria-hidden="true">
           <g transform="rotate(-11 400 400)" fill="none">
             <clipPath id="orbit-near-a"><rect x="-40" y="400" width="880" height="200"/></clipPath>
             <clipPath id="orbit-near-b"><rect x="-40" y="430" width="880" height="200"/></clipPath>
-            <ellipse cx="400" cy="400" rx="388" ry="150" stroke="url(#orbit-gold)" stroke-width="16" opacity=".42" filter="url(#orbit-glow)" clip-path="url(#orbit-near-a)"/>
-            <ellipse cx="400" cy="400" rx="388" ry="150" stroke="url(#orbit-gold)" stroke-width="2.4" clip-path="url(#orbit-near-a)"/>
-            <ellipse cx="400" cy="430" rx="318" ry="104" stroke="url(#orbit-gold)" stroke-width="9" opacity=".3" filter="url(#orbit-glow)" clip-path="url(#orbit-near-b)"/>
-            <ellipse cx="400" cy="430" rx="318" ry="104" stroke="url(#orbit-gold)" stroke-width="1.3" opacity=".75" clip-path="url(#orbit-near-b)"/>
+            <ellipse cx="400" cy="400" rx="388" ry="150" stroke="url(#orbit-amber)" stroke-width="16" opacity=".4" filter="url(#orbit-glow)" clip-path="url(#orbit-near-a)"/>
+            <ellipse cx="400" cy="400" rx="388" ry="150" stroke="url(#orbit-amber)" stroke-width="2.4" clip-path="url(#orbit-near-a)"/>
+            <ellipse cx="400" cy="430" rx="318" ry="104" stroke="url(#orbit-amber)" stroke-width="9" opacity=".28" filter="url(#orbit-glow)" clip-path="url(#orbit-near-b)"/>
+            <ellipse cx="400" cy="430" rx="318" ry="104" stroke="url(#orbit-amber)" stroke-width="1.3" opacity=".75" clip-path="url(#orbit-near-b)"/>
           </g>
         </svg>
-        <figcaption class="stage-foot">
-          <div class="caption" aria-live="polite" aria-atomic="true">
-            <strong>ЗАСТАВА-150</strong>
-            <p>Программно-аппаратный комплекс межсетевого экранирования и VPN</p>
-          </div>
-          <div class="controls">
-            <button class="round" type="button" aria-label="Предыдущая модель"><svg aria-hidden="true" class="icon"><use href="#back"/></svg></button>
-            <button class="round" type="button" aria-label="Следующая модель"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
-          </div>
-        </figcaption>
-      </figure>
+        </div>
+      </article>
+      <article class="slide" aria-roledescription="слайд" aria-label="2 из 3">
+        <div class="slide-text">
+          <span class="eyebrow">Доверенная среда</span>
+          <span class="product-name">ОПЛОТ</span>
+          <h2>Базовый доверенный модуль</h2>
+          <p>Создаёт доверенную вычислительную среду на устройствах Intel x64 без аппаратных модулей безопасности.</p>
+          <div class="actions"><a class="btn btn-amber" href="#products" tabindex="-1">Подробнее о продукте <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </div>
+        <div class="slide-visual tone"><img src="img/bdm-laptop.jpg" alt="" width="1200" height="800" loading="lazy"></div>
+      </article>
+      <article class="slide" aria-roledescription="слайд" aria-label="3 из 3">
+        <div class="slide-text">
+          <span class="eyebrow">Партнёрская программа</span>
+          <h2 style="margin-top:22px">Развиваем бизнес вместе</h2>
+          <p>Для дистрибьюторов и интеграторов: регистрация проектов, прайс-лист и материалы в партнёрском кабинете.</p>
+          <div class="actions"><button class="btn btn-amber" type="button" data-modal="partner" tabindex="-1">Стать партнёром <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><a class="btn btn-ghost" href="#partners" tabindex="-1">Найти партнёра</a></div>
+        </div>
+        <div class="slide-visual tone"><img src="img/soc.jpg" alt="" width="1400" height="788" loading="lazy"></div>
+      </article>
+    </div>
+    <div class="hero-ui">
+      <div class="wrap">
+        <div class="dots" role="group" aria-label="Выбор слайда"><button type="button" aria-label="Слайд 1: ЗАСТАВА" aria-current="true"></button><button type="button" aria-label="Слайд 2: ОПЛОТ"></button><button type="button" aria-label="Слайд 3: партнёрская программа"></button></div>
+        <span class="counter" aria-hidden="true">01 / 03</span>
+        <div class="arrows"><button type="button" class="prev" aria-label="Предыдущий слайд"><svg class="icon" aria-hidden="true"><use href="#left"/></svg></button><button type="button" class="next" aria-label="Следующий слайд"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+      </div>
     </div>
   </section>
+
   <section class="facts" aria-label="Компания в цифрах">
     <div class="wrap">
-      <div class="stat"><strong>35 лет</strong><p>в сфере информационной безопасности</p></div>
-      <div class="stat"><strong>100<span>+</span></strong><p>проектов по внедрению комплексных решений</p></div>
-      <div class="stat"><strong>10<span>+</span></strong><p>сертифицированных специалистов</p></div>
+      <p class="lead-in">ЭЛВИС-ПЛЮС — российский разработчик решений в сфере информационной безопасности.</p>
+      <div class="fact"><b>35</b><span>лет на рынке</span></div>
+      <div class="fact"><b>100+</b><span>реализованных проектов</span></div>
+      <div class="fact"><b>XX+</b><span>защищённых устройств</span></div>
     </div>
   </section>
-  <section id="products" class="section wrap">
-    <h2>Продукты собственной разработки</h2>
-    <div class="products">
-      <article class="card zastava" id="zastava">
-        <img src="img/zastava-icon.png" alt="" loading="lazy">
-        <h3>Семейство ЗАСТАВА</h3>
-        <p>Российские VPN-шлюзы, межсетевые экраны и системы управления для защиты корпоративных сетей, удалённых рабочих мест и мобильных устройств.</p>
-        <button class="link" data-product="0">Подробнее о ЗАСТАВА <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
-      </article>
-      <article class="card" id="bdm">
-        <img src="img/bdm-icon.png" alt="" loading="lazy">
-        <h3>Базовый Доверенный Модуль</h3>
-        <p>Технология БДМ создаёт доверенную вычислительную среду на устройствах с архитектурой Intel x64 без аппаратных модулей безопасности.</p>
-        <button class="link" data-product="1">Подробнее о БДМ <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
-      </article>
-      <article class="card compact" id="mobile-bdm">
-        <div><h3>МЗ АРМ «БДМ»</h3><p>Мобильное защищённое автоматизированное рабочее место.</p></div>
-        <a class="round" href="#request" data-ask="МЗ АРМ «БДМ»" aria-label="Запросить стоимость МЗ АРМ «БДМ»"><svg aria-hidden="true" class="icon"><use href="#ne"/></svg></a>
-      </article>
-      <article class="card compact" id="key-bdm">
-        <div><h3>СКЗИ «БДМ-АРМ-ФК»</h3><p>Автоматизированное рабочее место формирования ключей.</p></div>
-        <a class="round" href="#request" data-ask="СКЗИ «БДМ-АРМ-ФК»" aria-label="Запросить стоимость СКЗИ «БДМ-АРМ-ФК»"><svg aria-hidden="true" class="icon"><use href="#ne"/></svg></a>
-      </article>
-    </div>
-    <div class="pricing" id="prices">
-      <div>
-        <h3>Цены ЗАСТАВА</h3>
-        <p>Прайс для заказчиков от 01.10.2026, цены с НДС 22%. Стандартная техподдержка на 1 год входит в цену.</p>
-        <a class="btn line" href="#calculator"><svg aria-hidden="true" class="icon"><use href="#calc-icon"/></svg> Собрать спецификацию</a>
-      </div>
-      <ul>
-        <li><span>ПО «ЗАСТАВА-Управление»</span><b>123&nbsp;000&nbsp;₽</b></li>
-        <li><span>ПО «ЗАСТАВА-Офис»</span><b>123&nbsp;000&nbsp;₽</b></li>
-        <li><span>ЗАСТАВА-150</span><b>270&nbsp;000&nbsp;₽</b></li>
-        <li><span>ЗАСТАВА-1500</span><b>от 980&nbsp;000&nbsp;₽</b></li>
-        <li><span>ЗАСТАВА-6000</span><b>от 2&nbsp;750&nbsp;000&nbsp;₽</b></li>
-        <li><span>ЗАСТАВА-10000</span><b>от 6&nbsp;120&nbsp;000&nbsp;₽</b></li>
-        <li><span>«ЗАСТАВА-Клиент», за&nbsp;рабочее место</span><b>от 5&nbsp;800&nbsp;₽</b></li>
-        <li><span>ЗАСТАВА-ТК, тонкий клиент</span><b>240&nbsp;000&nbsp;₽</b></li>
-      </ul>
-    </div>
-  </section>
-  <section class="section soft" id="services">
-    <div class="wrap">
-      <h2>Услуги информационной безопасности</h2>
-      <div class="services">
-        <div class="filters" role="group" aria-label="Направление услуг">
-          <button data-group="0" aria-pressed="true">Защита инфраструктуры <span>5</span></button>
-          <button data-group="1" aria-pressed="false">ГИС и АСУ ТП <span>2</span></button>
-          <button data-group="2" aria-pressed="false">Управление и аудит <span>4</span></button>
-        </div>
-        <div class="panels">
 
-          <div class="panel">
-            <details name="services-0" open>
-              <summary>Сетевая безопасность</summary>
-              <p>Межсетевое экранирование, VPN и сегментация корпоративной сети.</p>
-              <a href="#request" class="link" data-request="service">Обсудить задачу <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
-            </details>
-            <details name="services-0">
-              <summary>Защита от вредоносного ПО</summary>
-              <p>Многоуровневая антивирусная защита рабочих станций, серверов и сетевой инфраструктуры.</p>
-              <a href="#request" class="link" data-request="service">Обсудить задачу <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
-            </details>
-            <details name="services-0">
-              <summary>Защита приложений</summary>
-              <p>Защита критичной информации в ключевых бизнес-приложениях организации.</p>
-              <a href="#request" class="link" data-request="service">Обсудить задачу <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
-            </details>
-            <details name="services-0">
-              <summary>Управление доступом</summary>
-              <p>Контроль учётных записей и автоматизация доступа к информационным системам организации.</p>
-              <a href="#request" class="link" data-request="service">Обсудить задачу <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
-            </details>
-            <details name="services-0">
-              <summary>Облака и виртуализация</summary>
-              <p>Оптимизация ИТ-инфраструктуры с помощью облачных технологий и снижение сопутствующих рисков.</p>
-              <a href="#request" class="link" data-request="service">Обсудить задачу <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
-            </details>
-          </div>
-          <div class="panel" hidden>
-            <details name="services-1" open>
-              <summary>Защита ГИС</summary>
-              <p>Приведение государственных информационных систем в соответствие с требованиями законодательства.</p>
-              <a href="#request" class="link" data-request="service">Обсудить задачу <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
-            </details>
-            <details name="services-1">
-              <summary>Защита АСУ ТП</summary>
-              <p>Комплексная защита автоматизированных систем управления технологическими процессами и связанных объектов.</p>
-              <a href="#request" class="link" data-request="service">Обсудить задачу <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
-            </details>
-          </div>
-          <div class="panel" hidden>
-            <details name="services-2" open>
-              <summary>Управление ИБ</summary>
-              <p>Построение процессов информационной безопасности в организации.</p>
-              <a href="#request" class="link" data-request="service">Обсудить задачу <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
-            </details>
-            <details name="services-2">
-              <summary>Аудит ИБ</summary>
-              <p>Оценка защищённости информационных активов и выявление уязвимостей в информационных системах.</p>
-              <a href="#request" class="link" data-request="service">Обсудить задачу <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
-            </details>
-            <details name="services-2">
-              <summary>Соответствие требованиям</summary>
-              <p>Экспертиза и оценка информационных систем на соответствие нормативам и лучшим практикам.</p>
-              <a href="#request" class="link" data-request="service">Обсудить задачу <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
-            </details>
-            <details name="services-2">
-              <summary>Поддержка и аутсорсинг</summary>
-              <p>Сопровождение и обновление систем ИБ без необходимости содержать штатных специалистов.</p>
-              <a href="#request" class="link" data-request="service">Обсудить задачу <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
-            </details>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="calculator" class="section wrap">
-    <h2>Калькулятор стоимости</h2>
-    <p class="calc-lead">Соберите спецификацию ЗАСТАВА по прайсу для заказчиков. Итог пересчитывается сразу, расчёт можно скачать в Excel или отправить нам.</p>
-    <form id="estimate" class="calc">
-      <div class="fields">
-        <label class="field half hinted">Сервер управления
-          <select name="manager"></select>
-          <small id="hint-manager"></small>
-        </label>
-        <label class="field half hinted">VPN-шлюз
-          <select name="gateway"></select>
-          <small id="hint-gateway"></small>
-        </label>
-        <label class="field">VPN-шлюзов, шт.
-          <input type="number" name="gateways" min="1" max="999" step="1" required value="2" inputmode="numeric">
-        </label>
-        <label class="field">Класс VPN-клиента
-          <select name="clientClass">
-            <option value="KC1">КС1</option>
-            <option value="KC3">КС3, для Astra Linux SE</option>
-          </select>
-        </label>
-        <label class="field">Рабочих мест с VPN-клиентом
-          <input type="number" name="seats" min="0" max="99999" step="1" required value="50" inputmode="numeric">
-        </label>
-        <label class="field">Тонких клиентов ЗАСТАВА-ТК
-          <input type="number" name="thin" min="0" max="9999" step="1" required value="0" inputmode="numeric">
-        </label>
-        <label class="field">USB-токенов ESMART Metal Gold
-          <input type="number" name="tokens" min="0" max="99999" step="1" required value="0" inputmode="numeric">
-        </label>
-        <label class="field">Смарт-карт ESMART Token
-          <input type="number" name="cards" min="0" max="99999" step="1" required value="0" inputmode="numeric">
-        </label>
-        <label class="field half">Техническая поддержка
-          <select name="support">
-            <option value="0">Стандартная на 1 год — входит в цену</option>
-            <option value="t1-1">Стандартная, продлить ещё на 1 год</option>
-            <option value="t1-2">Стандартная, продлить ещё на 2 года</option>
-            <option value="et1-1">Расширенная на 2-й год</option>
-            <option value="et1-2">Расширенная на 2-й и 3-й годы</option>
-          </select>
-        </label>
-        <label class="check full"><input type="checkbox" class="switch" name="kits" role="switch">Установочные комплекты для ПО — 1&nbsp;850&nbsp;₽ за комплект</label>
-      </div>
-      <div class="result">
-        <p>Итого с НДС 22%</p>
-        <output class="price" aria-live="polite" id="sum">—</output>
-        <div class="note" id="calc-note"></div>
-        <div class="calc-actions">
-          <button class="btn" type="submit">Отправить расчёт <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
-          <button class="btn line" type="button" id="xlsx">Скачать в Excel</button>
-        </div>
-      </div>
-      <div class="spec">
-        <h3>Спецификация</h3>
-        <table id="spec">
-          <thead><tr><th class="n">№</th><th>Артикул</th><th>Наименование</th><th class="num">Кол-во</th><th class="num">Цена</th><th class="num">Сумма</th></tr></thead>
-          <tbody></tbody>
-          <tfoot><tr><td colspan="5">Итого с НДС 22%</td><td class="num" id="spec-total">—</td></tr></tfoot>
-        </table>
-      </div>
-    </form>
-  </section>
-  <section id="about" class="section soft">
+  <section class="section" id="products">
     <div class="wrap">
-      <div class="about">
-        <img src="img/soc.jpg" alt="Рабочие места специалистов по информационной безопасности" loading="lazy">
-        <div>
-          <div class="eyebrow">О компании</div>
-          <h2>АО «ЭЛВИС-ПЛЮС»</h2>
-          <p class="lead">С 1991 года мы разрабатываем и внедряем российские средства защиты информации для государственных организаций и бизнеса.</p>
-          <p class="lead">Объединяем опыт в ИТ, производстве электроники и инженерии. Создаём собственные продукты ЗАСТАВА и БДМ, проводим аудит и сопровождаем системы защиты.</p>
-          <a class="link" href="#documents">Сертификаты и реестры <svg aria-hidden="true" class="icon"><use href="#down"/></svg></a>
-        </div>
+      <div class="section-head"><h2>Наши продукты</h2></div>
+      <div class="products">
+        <a class="pcard" href="#products">
+          <div class="text"><img class="mark" src="img/zastava-icon.png" alt="" width="64" height="64"><h3>ЗАСТАВА</h3><p>Решения для защиты корпоративных сетей.</p><span class="more">Подробнее о продукте <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div>
+          <div class="pic tone stage"><img src="img/zastava-device.png" alt="Аппаратно-программный комплекс ЗАСТАВА" width="1000" height="452" loading="lazy"></div>
+        </a>
+        <a class="pcard" href="#products">
+          <div class="text"><img class="mark" src="img/bdm-icon.png" alt="" width="64" height="64"><h3>ОПЛОТ</h3><p>Базовый доверенный модуль.</p><span class="more">Подробнее о продукте <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div>
+          <div class="pic tone"><img src="img/bdm-laptop.jpg" alt="" width="1200" height="800" loading="lazy"></div>
+        </a>
       </div>
-      <details id="documents" class="docs">
-        <summary>Документы и сертификаты</summary>
-        <ul>
-          <li>Сертификаты соответствия ФСБ России на продукты ЗАСТАВА версий 6 и 8.</li>
-          <li>Сертификаты ФСБ России на МЗ АРМ «Базовый Доверенный Модуль».</li>
-          <li>Программные продукты ЗАСТАВА версии 8 включены в реестр российского ПО.</li>
-          <li>ЗАСТАВА-1500, ЗАСТАВА-6000 и ЗАСТАВА-10000 внесены в реестр РЭП Минпромторга.</li>
-          <li>Сертификат соответствия системы менеджмента качества требованиям ГОСТ Р ИСО 9001.</li>
-        </ul>
-      </details>
+      <div class="band calc-band">
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#calc-icon"/></svg></span>
+        <div class="text"><h3>Подберите подходящие продукты</h3><p>Сформируйте спецификацию и рассчитайте её стоимость.</p></div>
+        <a class="btn btn-dark" href="calculator/">Перейти к расчёту <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
     </div>
   </section>
-  <section id="partners" class="section wrap" style="padding-bottom:0">
-    <div class="partners">
-      <div>
-        <h2>Партнёрам</h2>
-        <p class="lead">В кабинете партнёра доступны прайсы, документы и новости. Здесь можно подать заявку на защиту сделки и отслеживать её статус.</p>
-        <div class="actions">
-          <a class="btn" href="partners/login/" data-preview="Кабинет партнёра">Войти в кабинет <svg aria-hidden="true" class="icon"><use href="#ne"/></svg></a>
-          <a class="btn line" href="#request" data-request="partner">Стать партнёром</a>
-        </div>
+
+  <section class="section" id="expertise" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><h2>Экспертиза</h2></div>
+      <div class="cards2">
+        <a class="icard" href="#expertise"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#nodes"/></svg></span><div><h3>Наши компетенции</h3><p>Технологическая экспертиза в сфере информационной безопасности.</p><span class="more">Подробнее <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div></a>
+        <a class="icard" href="#expertise"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg></span><div><h3>Реализованные проекты</h3><p>Опыт защиты инфраструктуры организаций.</p><span class="more">Подробнее <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div></a>
       </div>
-      <ol class="steps" aria-label="Как защитить сделку">
-        <li class="step"><b>1</b><div><strong>Подайте заявку</strong><p>Укажите компанию, ИНН клиента и сумму сделки.</p></div></li>
-        <li class="step"><b>2</b><div><strong>Проверка пересечений по ИНН</strong><p>Администратор проверит, есть ли другие заявки по этому клиенту.</p></div></li>
-        <li class="step"><b>3</b><div><strong>Закрепление сделки</strong><p>После одобрения заявки сделка закрепляется за вами. Статус доступен в кабинете.</p></div></li>
-      </ol>
     </div>
   </section>
-  <section id="news" class="section wrap">
-    <div class="flex between head">
-      <h2>Новости</h2>
-      <a href="#all-news" class="link" id="more" aria-expanded="false" aria-controls="all-news"><span>Все новости</span> <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
-    </div>
-    <div class="news" id="all-news">
-      <article><time datetime="2026-12-11">11 декабря 2026</time><h3>ЭЛВИС-ПЛЮС и SafeTech Lab подтвердили совместимость решений «ЗАСТАВА» с корпоративным центром сертификации SafeTech CA</h3></article>
-      <article><time datetime="2026-12-01">1 декабря 2026</time><h3>Генеральный директор «ЭЛВИС-ПЛЮС» выступил в эфире ОТР в качестве эксперта по кибербезопасности</h3></article>
-      <article><time datetime="2026-11-21">21 ноября 2026</time><h3>ЭЛВИС-ПЛЮС в эфире «Москва FM» о будущем платёжных систем в России</h3></article>
-      <article hidden><time datetime="2026-10-19">19 октября 2026</time><h3>ЭЛВИС-ПЛЮС представил новую версию «ЗАСТАВА 9» для организаций любого масштаба — от небольшого офиса до ЦОД</h3></article>
-      <article hidden><time datetime="2026-10-08">8 октября 2026</time><h3>АО «ЭЛВИС-ПЛЮС» и PROWAY заключили партнёрское соглашение</h3></article>
+
+  <section class="section dark partners" id="partners">
+    <div class="wrap">
+      <div class="section-head"><h2>Партнёрская программа</h2></div>
+      <div class="cards2">
+        <button class="pp warm" type="button" data-modal="partner"><div class="text"><h3>Стать партнёром</h3><p>Развивайте бизнес вместе с ЭЛВИС-ПЛЮС.</p></div><span class="go"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></button>
+        <a class="pp" href="#partners"><div class="text"><h3>Найти партнёра</h3><p>Выберите партнёра или дистрибьютора в вашем регионе.</p></div><span class="go"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+      </div>
     </div>
   </section>
-  <section id="request" class="section dark">
-    <div class="wrap contact">
-      <div>
-        <h2 id="request-title">Получить консультацию</h2>
-        <p class="lead" id="request-text">Заполните форму, и мы свяжемся с вами, чтобы подобрать подходящие меры безопасности.</p>
-        <div class="direct">
-          <a href="tel:+74952760211"> <svg aria-hidden="true" class="icon"><use href="#call"/></svg> +7 (495) 276-02-11</a>
-          <a href="mailto:info@elvis.ru"> <svg aria-hidden="true" class="icon"><use href="#mail"/></svg> info@elvis.ru</a>
-        </div>
+
+  <section class="section" id="press">
+    <div class="wrap">
+      <div class="section-head"><h2>Новости и мероприятия</h2></div>
+      <div class="cards2">
+        <a class="ncard" href="#press">
+          <div class="pic tone"><img src="img/network-icons.jpg" alt="" width="1400" height="933" loading="lazy"></div>
+          <div class="text"><span class="kind">Новости</span><h3>ЭЛВИС-ПЛЮС и SafeTech Lab подтвердили совместимость «ЗАСТАВА» с центром сертификации SafeTech CA</h3><time datetime="2026-12-11">11 декабря 2026</time><span class="more">Все новости <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div>
+        </a>
+        <a class="ncard" href="#press">
+          <div class="pic tone"><img src="img/cybersecurity.jpg" alt="" width="1400" height="958" loading="lazy"></div>
+          <div class="text"><span class="kind">Мероприятия</span><h3>Встречи и профессиональные события</h3><p>Здесь появится ближайшее мероприятие с датой и регистрацией.</p><span class="more">Все мероприятия <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div>
+        </a>
       </div>
-      <form class="fields" id="inquiry" aria-labelledby="request-title" method="post">
-        <div id="context" class="full" hidden></div>
-        <label class="field">Имя<input name="client" required autocomplete="name" maxlength="80" pattern=".*\S.*"></label>
-        <label class="field">Компания<input name="company" required autocomplete="organization" maxlength="120" pattern=".*\S.*"></label>
-        <label class="field">Телефон<input type="tel" name="phone" autocomplete="tel" required maxlength="25" placeholder="+7 (___) ___-__-__"></label>
-        <label class="field">E-mail<input type="email" name="email" autocomplete="email" required maxlength="120" placeholder="name@company.ru"></label>
-        <label class="field full">Описание задачи<textarea name="task" rows="3" maxlength="1200" placeholder="Что нужно защитить?" required></textarea></label>
-        <label class="trap" aria-hidden="true">Оставьте пустым<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-        <label class="check full"><input name="consent" type="checkbox" required><span>Я даю <a href="consent/" data-preview="Согласие на обработку персональных данных">согласие на обработку персональных данных</a> и принимаю <a href="privacy/" data-preview="Политика обработки персональных данных">политику обработки ПД</a>.</span></label>
-        <label class="check full"><input name="agreement" type="checkbox" required><span>Я согласен с условиями <a href="terms/" data-preview="Пользовательское соглашение">пользовательского соглашения</a>.</span></label>
-        <button type="submit" class="btn full">Отправить заявку <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
-        <p class="note full">Демонстрационная форма подготовит письмо для проверки и отправки через вашу почту.</p>
-      </form>
+      <div class="band contact-band" id="support">
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg></span>
+        <div class="text"><h3>Свяжитесь с нами</h3><p>Ответим на вопросы о продуктах, поддержке и сотрудничестве.</p></div>
+        <button class="btn btn-amber" type="button" data-modal="contact">Связаться с нами <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
     </div>
   </section>
 </main>
-<footer class="foot dark" id="contacts">
+<footer class="foot" id="contacts">
   <div class="wrap">
-    <div class="foot-grid">
-      <a class="brand" href="#top"><img src="img/logo-light.svg" width="2812" height="642" loading="lazy" alt="ЭЛВИС-ПЛЮС — в начало страницы"></a>
-      <nav aria-label="Меню в подвале">
-        <strong>Меню</strong>
-        <a href="#products">Продукты</a><a href="#services">Услуги</a>
-        <a href="#calculator">Калькулятор</a><a href="#partners">Партнёрам</a>
-        <a href="#about">О компании</a><a href="#news">Новости</a>
-        <a href="#documents">Документы</a><a href="#contacts">Контакты</a>
-      </nav>
-      <nav aria-label="Продукты в подвале">
-        <strong>Продукты</strong>
-        <a href="#zastava">Семейство ЗАСТАВА</a>
-        <a href="#bdm">Базовый Доверенный Модуль</a>
-        <a href="#mobile-bdm">МЗ АРМ «БДМ»</a>
-        <a href="#key-bdm">СКЗИ «БДМ-АРМ-ФК»</a>
-      </nav>
-      <address>
-        <strong>Контакты</strong>
-        <a href="tel:+74952760211">+7 (495) 276-02-11</a>
-        <a href="mailto:info@elvis.ru">info@elvis.ru</a>
-        <span>Пн–Пт с 9:00 до 18:00</span>
-        <span>Москва, Зеленоград, Солнечная аллея, д. 6, помещение VI, офис 7</span>
-      </address>
+    <nav class="foot-nav" aria-label="Разделы сайта"><a href="#products">Продукты</a><a href="#expertise">Экспертиза</a><a href="#partners">Партнёрам</a><a href="#support">Поддержка</a><a href="#press">Пресс-центр</a><a href="#contacts">О компании</a></nav>
+    <div class="foot-cols">
+      <div><img class="logo" src="img/logo-light.svg" width="2812" height="642" alt="ЭЛВИС-ПЛЮС"><p>Российский разработчик средств защиты информации с 1991 года.</p></div>
+      <div><h4>Телефон</h4><ul><li><a href="tel:+74952760211">+7 (495) 276-02-11</a></li><li>Пн–Пт, 9:00–18:00</li></ul></div>
+      <div><h4>Электронная почта</h4><ul><li><a href="mailto:info@elvis.ru">info@elvis.ru</a> — общие вопросы</li><li><a href="mailto:partners@elvis.ru">partners@elvis.ru</a> — партнёрам</li></ul></div>
+      <div><h4>Адрес</h4><p>Москва, Зеленоград, Солнечная аллея, д.&nbsp;6, помещение VI, офис&nbsp;7</p><button class="btn btn-ghost" type="button" data-modal="subscribe" style="margin-top:16px">Подписаться на рассылку</button></div>
     </div>
-    <div class="legal">
-      <span>© АО «ЭЛВИС-ПЛЮС», 1991–2026</span>
-      <a href="privacy/" data-preview="Политика обработки персональных данных">Политика обработки персональных данных</a>
-      <a href="consent/" data-preview="Согласие на обработку персональных данных">Согласие на обработку персональных данных</a>
-      <a href="terms/" data-preview="Пользовательское соглашение">Пользовательское соглашение</a>
-    </div><p class="ysd-credit"><a class="rrS" href="https://redritmo.com/?utm_source=client_site&amp;utm_medium=badge&amp;utm_campaign=elvis-c" target="_blank" rel="noopener"><span class="k"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" transform="matrix(.65 0 -.0569 .65 22.94 17.5)" d="M4 7H60C80.5 7 92 18.5 92 34.3C92 49.2 83 58.9 69.5 61.8L99 93H62L33 62.5V93H4V56L57 38H4Z"/></svg></span><span class="t"><i>Сделано в</i><b>RedRitmo</b></span></a></p>
+    <div class="foot-legal">
+      <a href="#" data-doc>Политика обработки персональных данных</a><a href="#" data-doc>Согласие на обработку данных</a><a href="#" data-doc>Условия использования</a>
+      <span class="copy">© АО «ЭЛВИС-ПЛЮС», 1991–2026</span>
+      <a class="rrS" href="https://redritmo.com/?utm_source=client_site&amp;utm_medium=badge&amp;utm_campaign=elvis-plus" target="_blank" rel="noopener"><span class="k"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" transform="matrix(.65 0 -.0569 .65 22.94 17.5)" d="M4 7H60C80.5 7 92 18.5 92 34.3C92 49.2 83 58.9 69.5 61.8L99 93H62L33 62.5V93H4V56L57 38H4Z"/></svg></span><span class="t"><i>Сделано в</i><b>RedRitmo</b></span></a>
+    </div>
   </div>
 </footer>
-<dialog aria-labelledby="dialog-title" id="popup">
-  <button class="round close" aria-label="Закрыть" type="button">×</button>
-  <h2 id="dialog-title"></h2>
-  <div class="detail"></div>
-</dialog>
+<script src="site.js?v=2612240342"></script>
 <script>
-'use strict';
-const one = selector => document.querySelector(selector);
-const all = selector => [...document.querySelectorAll(selector)];
-const menu = one('#menu');
-const burger = one('.burger');
-
-function toggleMenu(open) {
-  menu.classList.toggle('open', open);
-  burger.setAttribute('aria-expanded', String(open));
-  if (open) menu.querySelector('a').focus({preventScroll:true});
-}
-menu.addEventListener('focusout', e => {
-  if (e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== burger) toggleMenu(false);
-});
-burger.onclick = () => toggleMenu(!menu.classList.contains('open'));
-document.addEventListener('click', event => {
-  if (!burger.contains(event.target)) toggleMenu(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  if (menu.classList.contains('open')) {
-    toggleMenu(false);
-    burger.focus();
-  }
-  const item = document.activeElement.closest('.navitem');
-  if (item) {
-    item.classList.add('closed');
-    item.querySelector('a').focus();
-  }
-});
-all('.navitem').forEach(item => {
-  item.onmouseleave = () => item.classList.remove('closed');
-  item.onfocusout = e => {
-    if (!item.contains(e.relatedTarget)) item.classList.remove('closed');
-  };
-});
-all('a[href="#documents"]').forEach(a => a.onclick = () => {one('#documents').open = true});
-if (location.hash === '#documents') one('#documents').open = true;
-
-const machines = all('.machine');
-const models = ['ЗАСТАВА-150','ЗАСТАВА-6000'];
-let current = 0;
-all('.controls button').forEach((button, index) => {
-  button.onclick = () => {
-    current = (current + (index ? 1 : -1) + machines.length) % machines.length;
-    machines.forEach((node, i) => {node.hidden = i !== current});
-    one('.caption strong').textContent = models[current];
-  };
-});
-
-all('[data-group]').forEach(control => {
-  control.onclick = () => {
-    const index = Number(control.dataset.group);
-    all('.filters button').forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    all('.panel').forEach((panel, i) => {panel.hidden = i !== index});
-  };
-});
-one('#more').onclick = event => {
-  event.preventDefault();
-  const more = event.currentTarget;
-  const opened = more.getAttribute('aria-expanded') === 'true';
-  all('.news article').slice(3).forEach(article => {article.hidden = opened});
-  more.setAttribute('aria-expanded', String(!opened));
-  more.querySelector('span').textContent = opened ? 'Все новости' : 'Свернуть';
-};
-
-// Калькулятор ЗАСТАВА по прайсу для заказчиков от 01.10.2026. Цены в рублях с НДС 22%.
-// В теме WordPress эти данные редактируются в панели управления.
-const priceDate = '01.10.2026';
-const money = new Intl.NumberFormat('ru-RU', {maximumFractionDigits:0});
-const rub = n => money.format(n) + '\u00a0₽';
-const catalog = {};
-function product(code, name, price, object, t1, et1) {
-  catalog[code] = {art:'P-ZSTV-UL-' + code, name, price, object, t1, et1};
-}
-const tpName = (level, object) => 'Сертификат на ' + (level === 'T1' ? 'стандартную' : 'расширенную') + ' техническую поддержку ' + object + ' сроком на 1 год';
-const soft = (kind, cls) => (cls === 'KC1' ? 'программного' : 'программно-аппаратного') + ' комплекса «VPN/FW «ЗАСТАВА-' + kind + '», версия 8 ' + (cls === 'KC1' ? 'КС1' : 'КС3');
-
-product('ZM-KC1', 'Лицензия на право использования программного комплекса «ЗАСТАВА-Управление», версия 8 КС1', 123000, soft('Управление','KC1'), 24600, 36900);
-product('ZM-KC3', 'Лицензия на право использования программно-аппаратного комплекса «ЗАСТАВА-Управление», версия 8 КС3', 123000, soft('Управление','KC3'), 24600, 36900);
-product('ZM-APK-1500', 'Аппаратно-программный комплекс «ЗАСТАВА-Управление 1500», версия 8 КС3', 980000, 'продукта АПК «VPN/FW ЗАСТАВА-Управление-1500»', 196000, 294000);
-product('ZM-APK-6000', 'Аппаратно-программный комплекс «ЗАСТАВА-Управление 6000», версия 8 КС3', 2650000, 'продукта АПК «VPN/FW ЗАСТАВА-Управление-6000»', 530000, 795000);
-product('ZO-KC1', 'Лицензия на право использования программного комплекса «VPN/FW «ЗАСТАВА-Офис», версия 8 КС1', 123000, soft('Офис','KC1'), 24600, 36900);
-product('ZO-KC3', 'Лицензия на право использования и управления программно-аппаратного комплекса «VPN/FW «ЗАСТАВА-Офис», версия 8 КС3', 123000, soft('Офис','KC3'), 24600, 36900);
-product('ZO-APK-150', 'Аппаратно-программный комплекс «VPN/FW ЗАСТАВА-150»', 270000, 'продукта АПК «VPN/FW ЗАСТАВА-150»', 54000, 81000);
-const series = {
-  1500: [[980000,196000,294000],[1180000,236000,354000],[1250000,250000,375000],[1305000,261000,391500],[1370000,274000,411000]],
-  6000: [[2750000,550000,825000],[2830000,566000,849000],[2910000,582000,873000],[2980000,596000,894000]],
-  10000: [[6120000,1224000,1836000],[6250000,1250000,1875000],[6580000,1316000,1974000]]
-};
-Object.entries(series).forEach(([model, sets]) => sets.forEach(([price, t1, et1], i) => {
-  product('ZO-APK-' + model + '-K' + (i + 1), 'Аппаратно-программный комплекс «VPN/FW ЗАСТАВА-' + model + '» комплектация ' + (i + 1), price,
-    'продукта АПК «VPN/FW ЗАСТАВА-' + model + '» комплектация ' + (i + 1), t1, et1);
-}));
-catalog.TK = {art:'P-ZSTV-UL-APK-TK', name:'Аппаратно-программный комплекс «VPN/FW ЗАСТАВА-ТК», версия 6', price:240000, object:'продукта АПК «VPN/FW ЗАСТАВА-ТК»', t1:48000, et1:72000, tpCode:'APK-TK'};
-// VPN-клиент: цена за место зависит от количества (1–50, 51–250, 251–500, больше 500)
-const clientTiers = [[50,'50',8300,1660,2490],[250,'250',8000,1600,2400],[500,'500',7300,1460,2190],[Infinity,'999',5800,1160,1740]];
-const clientName = cls => 'Лицензия на право использования ' + (cls === 'KC1' ? 'программного' : 'программно-аппаратного') + ' комплекса «VPN/FW «ЗАСТАВА-Клиент», версия 8 ' + (cls === 'KC1' ? 'КС1' : 'КС3');
-const extras = {
-  token: {art:'P-ZSTV-UL-ESMART-TG', name:'USB-носитель ESMART Token ГОСТ Metal Gold', price:23500},
-  card: {art:'P-ZSTV-UL-ESMART-T', name:'Смарт-карта ESMART Token ГОСТ', price:12800},
-  mount: {art:'P-ZSTV-APK-150-MK', name:'Монтажный комплект для АПК «VPN/FW «ЗАСТАВА-150»', price:7200}
-};
-const kitNames = {ZM:'«ЗАСТАВА-Управление»', ZO:'«VPN/FW «ЗАСТАВА-Офис»', ZC:'«VPN/FW «ЗАСТАВА-Клиент»'};
-const datasheet = {
-  150: ['6×1 GbE'], 1500: ['4×1 GbE, 2×1 Gb SFP','8×1 GbE, 2×1 Gb SFP','12×1 GbE, 2×1 Gb SFP','4×1 GbE, 10×1 Gb SFP','4×1 GbE, 2×1 Gb SFP, 4×10 Gb SFP+'],
-  6000: ['4×10 SFP+, 4×1 GbE','4×1 GbE, 4×1 Gb SFP, 4×10/25 Gb SFP28','8×1 GbE, 4×10/25 Gb SFP28','4×1 GbE, 8×10 Gb SFP+'],
-  10000: ['5×1 GbE, 4×10 Gb SFP+','1×1 GbE, 8×10 Gb SFP+','1×1 GbE, 4×10 Gb SFP+, 4×10/25 GbE SFP28']
-};
-const speed = {150:[590,650,500], 1500:[1170,1200,1000], 6000:[13480,24500,5000], 10000:[19950,24650,12000]};
-
-const estimate = one('#estimate');
-const fields = estimate.elements;
-const sum = one('#sum');
-const note = one('#calc-note');
-const specBody = one('#spec tbody');
-const specTotal = one('#spec-total');
-const xlsxButton = one('#xlsx');
-let mode = 'consult';
-let spec = [];
-
-function option(select, value, text, group = select) {
-  const node = new Option(text, value);
-  group.append(node);
-  return node;
-}
-option(fields.manager, '', 'Не нужен — сервер управления уже есть');
-['ZM-KC1','ZM-KC3','ZM-APK-1500','ZM-APK-6000'].forEach(code => {
-  const labels = {'ZM-KC1':'ПО «ЗАСТАВА-Управление», КС1','ZM-KC3':'ПО «ЗАСТАВА-Управление», КС3','ZM-APK-1500':'АПК «ЗАСТАВА-Управление 1500»','ZM-APK-6000':'АПК «ЗАСТАВА-Управление 6000»'};
-  option(fields.manager, code, labels[code] + ' — ' + rub(catalog[code].price));
-});
-fields.manager.value = 'ZM-KC1';
-option(fields.gateway, '', 'Без VPN-шлюза');
-function group(label) {
-  const node = document.createElement('optgroup');
-  node.label = label;
-  fields.gateway.append(node);
-  return node;
-}
-let g = group('Программные');
-option(fields.gateway, 'ZO-KC1', 'ПО «ЗАСТАВА-Офис», КС1 — ' + rub(123000), g);
-option(fields.gateway, 'ZO-KC3', 'ПО «ЗАСТАВА-Офис», КС3 — ' + rub(123000), g);
-g = group('ЗАСТАВА-150');
-option(fields.gateway, 'ZO-APK-150', 'ЗАСТАВА-150 — ' + rub(270000), g);
-option(fields.gateway, 'ZO-APK-150+MK', 'ЗАСТАВА-150 с монтажным комплектом в стойку — ' + rub(277200), g);
-Object.entries(series).forEach(([model, sets]) => {
-  g = group('ЗАСТАВА-' + model);
-  sets.forEach(([price], i) => option(fields.gateway, 'ZO-APK-' + model + '-K' + (i + 1), 'ЗАСТАВА-' + model + ', комплектация ' + (i + 1) + ' — ' + rub(price), g));
-});
-fields.gateway.value = 'ZO-APK-150';
-
-const hints = {
-  manager: one('#hint-manager'),
-  gateway: one('#hint-gateway')
-
-};
-function gatewayHint(code) {
-  if (!code) return 'Шлюз не добавлен в расчёт.';
-  if (code.startsWith('ZO-KC')) return 'Устанавливается на платформу заказчика, производительность зависит от платформы.' + (code === 'ZO-KC3' ? ' КС3 — на платформу с АПМДЗ «Соболь».' : '');
-  const [, model, set] = code.match(/APK-(\d+)(?:-K(\d))?/);
-  const [crypto, firewall, clients] = speed[model];
-  return 'Интерфейсы: ' + datasheet[model][(Number(set) || 1) - 1] + '. Шифрование до ' + money.format(crypto) + ' Мб/с, межсетевой экран до ' + money.format(firewall) + ' Мб/с, до ' + money.format(clients) + ' VPN-клиентов одновременно.';
-}
-function tier(count) {
-  return clientTiers.find(([limit]) => count <= limit);
-}
-function line(art, name, qty, price) {
-  if (qty > 0) spec.push({art, name, qty, price});
-}
-function build() {
-  spec = [];
-  const years = Number(fields.support.value.split('-')[1] || 0);
-  const level = fields.support.value.split('-')[0].toUpperCase();
-  const supported = [];
-  const kits = new Set();
-  const take = (code, qty) => {
-    const item = catalog[code];
-    line(item.art, item.name, qty, item.price);
-    if (qty > 0) supported.push([item, qty, code]);
-  };
-  if (fields.manager.value) {
-    take(fields.manager.value, 1);
-    if (/KC\d$/.test(fields.manager.value)) kits.add(fields.manager.value);
-  }
-  const gateways = fields.gateways.valueAsNumber || 0;
-  const gateway = fields.gateway.value;
-  if (gateway && gateways > 0) {
-    take(gateway.replace('+MK', ''), gateways);
-    if (gateway.endsWith('+MK')) line(extras.mount.art, extras.mount.name, gateways, extras.mount.price);
-    if (/KC\d$/.test(gateway)) kits.add(gateway);
-  }
-  const seats = fields.seats.valueAsNumber || 0;
-  const cls = fields.clientClass.value;
-  const [, suffix, seatPrice, seatT1, seatET1] = tier(Math.max(seats, 1));
-  line('P-ZSTV-UL-ZC-' + cls, clientName(cls), seats, seatPrice);
-  if (seats > 0) kits.add('ZC-' + cls);
-  take('TK', fields.thin.valueAsNumber || 0);
-  line(extras.token.art, extras.token.name, fields.tokens.valueAsNumber || 0, extras.token.price);
-  line(extras.card.art, extras.card.name, fields.cards.valueAsNumber || 0, extras.card.price);
-  if (fields.kits.checked) kits.forEach(code => {
-    const [family, kc] = code.split('-');
-    line('P-ZSTV-' + family + '-' + kc + '-INST', 'Установочный комплект ' + kitNames[family] + ', версия 8 ' + (kc === 'KC1' ? 'КС1' : 'КС3'), 1, 1850);
-  });
-  if (years) {
-    supported.forEach(([item, qty, code]) => {
-      const tpCode = item.tpCode || code;
-      line('P-ZSTV-' + level + '-' + tpCode, tpName(level, item.object), qty * years, level === 'T1' ? item.t1 : item.et1);
+// Первый экран: три слайда, смена каждые 7 секунд; при наведении и фокусе — пауза; без анимации, если она выключена в системе
+(() => {
+  const hero = document.querySelector('.hero');
+  const slides = [...hero.querySelectorAll('.slide')];
+  const dots = [...hero.querySelectorAll('.dots button')];
+  const counter = hero.querySelector('.counter');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0, timer = null, paused = false;
+  function show(i) {
+    current = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => {
+      const on = n === current;
+      s.classList.toggle('on', on);
+      s.setAttribute('aria-hidden', String(!on));
+      s.querySelectorAll('a,button').forEach(el => el.tabIndex = on ? 0 : -1);
     });
-    line('P-ZSTV-' + level + '-ZC-' + cls + '-' + suffix, tpName(level, soft('Клиент', cls)), seats * years, level === 'T1' ? seatT1 : seatET1);
+    dots.forEach((d, n) => d.setAttribute('aria-current', String(n === current)));
+    counter.textContent = String(current + 1).padStart(2, '0') + ' / 03';
   }
-  return spec.reduce((total, row) => total + row.qty * row.price, 0);
-}
-function cell(tag, text, className) {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  if (className) node.className = className;
-  return node;
-}
-function calculate() {
-  const numbers = ['gateways','seats','thin','tokens','cards'];
-  fields.gateways.disabled = !fields.gateway.value;
-  const valid = numbers.every(name => fields[name].disabled || fields[name].validity.valid);
-  hints.manager.textContent = (fields.manager.value ? 'Цена: ' + rub(catalog[fields.manager.value].price) + '. ' : '') + 'Нужен при создании новой сети. АПК 1500 управляет сетью до 1 000 VPN-клиентов или 50 шлюзов, АПК 6000 — более крупной.';
-  const gw = fields.gateway.value.replace('+MK', '');
-  hints.gateway.textContent = (gw ? 'Цена: ' + rub(catalog[gw].price + (fields.gateway.value.endsWith('+MK') ? extras.mount.price : 0)) + ' за шлюз. ' : '') + gatewayHint(gw);
-  const seats = fields.seats.valueAsNumber || 0;
-
-  specBody.replaceChildren();
-  if (!valid) {
-    spec = [];
-    sum.textContent = '—';
-    note.textContent = 'Укажите количество целым числом от 0. Шлюзов — до 999, рабочих мест — до 99 999.';
-    specTotal.textContent = '—';
-  } else {
-    const total = build();
-    sum.textContent = rub(total);
-    note.textContent = spec.length ? 'Позиций в спецификации: ' + spec.length + '. Прайс для заказчиков от ' + priceDate + ', цены с НДС 22%. Стандартная техподдержка на 1 год входит в цену оборудования и лицензий.' : 'Выберите оборудование или лицензии — спецификация появится ниже.';
-    specTotal.textContent = rub(total);
-    spec.forEach((row, i) => {
-      const tr = document.createElement('tr');
-      tr.append(cell('td', String(i + 1), 'n'), cell('td', row.art, 'art'), cell('td', row.name, 'name'),
-        cell('td', money.format(row.qty), 'num qty'), cell('td', rub(row.price), 'num cost'), cell('td', rub(row.qty * row.price), 'num total'));
-      specBody.append(tr);
-    });
+  function plan() {
+    clearTimeout(timer);
+    if (!still && !paused && !document.hidden) timer = setTimeout(() => { show(current + 1); plan(); }, 7000);
   }
-  if (!spec.length) {
-    const tr = document.createElement('tr');
-    tr.className = 'empty';
-    tr.append(cell('td', valid ? 'Позиции не выбраны' : 'Проверьте количество в полях выше'));
-    tr.firstChild.colSpan = 6;
-    specBody.append(tr);
-  }
-  xlsxButton.disabled = estimate.querySelector('[type=submit]').disabled = !spec.length;
-  if (mode === 'estimate') {
-    if (spec.length) showContext(estimateText());
-    else setRequest('consult');
-  }
-}
-function estimateText() {
-  return ['Спецификация по прайсу от ' + priceDate + ', цены с НДС 22%:']
-    .concat(spec.map((row, i) => (i + 1) + '. ' + row.art + ' — ' + row.name + ' — ' + money.format(row.qty) + ' шт. × ' + rub(row.price) + ' = ' + rub(row.qty * row.price)))
-    .concat('Итого: ' + sum.textContent).join('\n');
-}
-estimate.addEventListener('input', calculate);
-estimate.addEventListener('change', calculate);
-estimate.onsubmit = event => {
-  event.preventDefault();
-  calculate();
-  if (!spec.length) return;
-  setRequest('estimate', estimateText());
-  location.hash = 'request';
-  one('#request').scrollIntoView();
-  one('#inquiry').elements.client.focus({preventScroll:true});
-};
-
-// Выгрузка спецификации в Excel (.xlsx) без внешних библиотек
-const crcTable = Array.from({length:256}, (_, n) => {
-  let c = n;
-  for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
-  return c >>> 0;
-});
-function crc32(bytes) {
-  let c = 0xFFFFFFFF;
-  for (const b of bytes) c = crcTable[(c ^ b) & 255] ^ (c >>> 8);
-  return (c ^ 0xFFFFFFFF) >>> 0;
-}
-function zip(files) {
-  const encoder = new TextEncoder();
-  const parts = [], central = [];
-  let offset = 0;
-  files.forEach(([name, text]) => {
-    const nameBytes = encoder.encode(name), data = encoder.encode(text), crc = crc32(data);
-    const head = new DataView(new ArrayBuffer(30));
-    [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,0,2],[12,0x21,2],[14,crc,4],[18,data.length,4],[22,data.length,4],[26,nameBytes.length,2],[28,0,2]]
-      .forEach(([at, value, size]) => size === 4 ? head.setUint32(at, value, true) : head.setUint16(at, value, true));
-    const dir = new DataView(new ArrayBuffer(46));
-    [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,0,2],[14,0x21,2],[16,crc,4],[20,data.length,4],[24,data.length,4],[28,nameBytes.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,offset,4]]
-      .forEach(([at, value, size]) => size === 4 ? dir.setUint32(at, value, true) : dir.setUint16(at, value, true));
-    parts.push(head, nameBytes, data);
-    central.push(dir, nameBytes);
-    offset += 30 + nameBytes.length + data.length;
+  dots.forEach((d, n) => d.addEventListener('click', () => { show(n); plan(); }));
+  hero.querySelector('.prev').addEventListener('click', () => { show(current - 1); plan(); });
+  hero.querySelector('.next').addEventListener('click', () => { show(current + 1); plan(); });
+  hero.addEventListener('mouseenter', () => { paused = true; plan(); });
+  hero.addEventListener('mouseleave', () => { paused = false; plan(); });
+  hero.addEventListener('focusin', () => { paused = true; plan(); });
+  hero.addEventListener('focusout', e => { if (!hero.contains(e.relatedTarget)) { paused = false; plan(); } });
+  document.addEventListener('visibilitychange', plan);
+  let x0 = null;
+  hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive:true});
+  hero.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) { show(current + (dx < 0 ? 1 : -1)); plan(); }
+    x0 = null;
   });
-  const size = central.reduce((n, part) => n + part.byteLength, 0);
-  const end = new DataView(new ArrayBuffer(22));
-  [[0,0x06054b50,4],[4,0,2],[6,0,2],[8,files.length,2],[10,files.length,2],[12,size,4],[16,offset,4],[20,0,2]]
-    .forEach(([at, value, size4]) => size4 === 4 ? end.setUint32(at, value, true) : end.setUint16(at, value, true));
-  return new Blob([...parts, ...central, end], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-}
-const esc = text => String(text).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function workbook() {
-  const today = new Date().toLocaleDateString('ru-RU');
-  const rows = [];
-  const text = (ref, value, style = 0) => '<c r="' + ref + '" t="inlineStr" s="' + style + '"><is><t xml:space="preserve">' + esc(value) + '</t></is></c>';
-  const num = (ref, value, style = 0, formula = '') => '<c r="' + ref + '" s="' + style + '">' + (formula ? '<f>' + formula + '</f>' : '') + '<v>' + value + '</v></c>';
-  rows.push('<row r="1">' + text('A1', 'АО «ЭЛВИС-ПЛЮС» — спецификация, предварительный расчёт', 1) + '</row>');
-  rows.push('<row r="2">' + text('A2', 'Прайс для заказчиков от ' + priceDate + '. Цены в рублях, с НДС 22%. Дата расчёта: ' + today) + '</row>');
-  rows.push('<row r="4">' + ['№','Артикул','Наименование','Кол-во','Цена, ₽','Сумма, ₽'].map((h, i) => text('ABCDEF'[i] + 4, h, 2)).join('') + '</row>');
-  spec.forEach((row, i) => {
-    const r = i + 5;
-    rows.push('<row r="' + r + '">' + num('A' + r, i + 1, 5) + text('B' + r, row.art, 5) + text('C' + r, row.name, 4) + num('D' + r, row.qty, 5) +
-      num('E' + r, row.price, 3) + num('F' + r, row.qty * row.price, 3, 'D' + r + '*E' + r) + '</row>');
-  });
-  const last = spec.length + 4, totalRow = last + 1;
-  const total = spec.reduce((n, row) => n + row.qty * row.price, 0);
-  rows.push('<row r="' + totalRow + '">' + text('C' + totalRow, 'Итого с НДС 22%', 1) + num('F' + totalRow, total, 6, 'SUM(F5:F' + last + ')') + '</row>');
-  const sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
-    '<cols><col min="1" max="1" width="5" customWidth="1"/><col min="2" max="2" width="29" customWidth="1"/><col min="3" max="3" width="64" customWidth="1"/><col min="4" max="4" width="9" customWidth="1"/><col min="5" max="6" width="16" customWidth="1"/></cols>' +
-    '<sheetData>' + rows.join('') + '</sheetData><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
-  const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
-    '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
-    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF3E7CB"/><bgColor indexed="64"/></patternFill></fill></fills>' +
-    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFD9D4C7"/></bottom><diagonal/></border></borders>' +
-    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7">' +
-    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
-    '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
-    '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
-    '<xf numFmtId="4" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
-    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
-    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
-    '<xf numFmtId="4" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
-  return zip([
-    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
-    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
-    ['xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Спецификация" sheetId="1" r:id="rId1"/></sheets><calcPr fullCalcOnLoad="1"/></workbook>'],
-    ['xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
-    ['xl/worksheets/sheet1.xml', sheet],
-    ['xl/styles.xml', styles]
-  ]);
-}
-xlsxButton.onclick = () => {
-  calculate();
-  if (!spec.length) return;
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(workbook());
-  link.download = 'ELVIS-PLUS-specifikaciya-' + new Date().toISOString().slice(0, 10) + '.xlsx';
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-};
-calculate();
-
-const popup = one('#popup');
-const detail = popup.querySelector('.detail');
-function showDialog(title, html) {
-  one('#dialog-title').textContent = title;
-  detail.innerHTML = html;
-  popup.showModal();
-}
-one('.close').onclick = () => popup.close();
-popup.addEventListener('click', e => {
-  if (e.target !== popup) return;
-  const bounds = popup.getBoundingClientRect();
-  if (e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom) popup.close();
-});
-all('[data-ask]').forEach(a => a.onclick = () => setRequest('consult', 'Запрос стоимости: ' + a.dataset.ask));
-const features = [
-  ['Комплексная защита устройств','Централизованное управление','Безопасный удалённый доступ','Шифрование трафика и контроль доступа'],
-  ['Многофакторная аутентификация','Контроль целостности среды обработки информации','Шифрование всех данных']
-];
-all('[data-product]').forEach(button => {
-  button.onclick = () => {
-    const card = button.closest('article');
-    const index = Number(button.dataset.product);
-    showDialog(card.querySelector('h3').textContent,
-      '<p>' + card.querySelector('p').textContent + '</p><ul>' +
-      features[index].map(text => '<li>' + text + '</li>').join('') +
-      '</ul>' + (index ? '<a class="btn" href="#request">Запросить стоимость</a>' : '<a class="btn" href="#calculator">Рассчитать стоимость</a>'));
-    detail.querySelector('a').onclick = () => {
-      if (index) setRequest('consult', 'Запрос стоимости: ' + card.querySelector('h3').textContent);
-      popup.close();
-    };
-  };
-});
-
-// На этапе интеграции назначить адреса страниц WordPress и убрать обработчик предпросмотра.
-all('[data-preview]').forEach(a => {
-  a.onclick = e => {
-    e.preventDefault();
-    const title = a.dataset.preview;
-    if (title === 'Кабинет партнёра') {
-      showDialog(title, '<p>Доступ к кабинету предоставляет администратор. В демонстрационной версии вход не подключён.</p><a class="btn" href="#request">Стать партнёром</a>');
-      detail.querySelector('a').onclick = () => {popup.close();setRequest('partner')};
-    } else {
-      showDialog(title, '<p>Текст документа пока не добавлен в макет. Запросить документ можно по адресу <a href="mailto:info@elvis.ru">info@elvis.ru</a>.</p>');
-    }
-  };
-});
-
-const inquiry = one('#inquiry');
-const contact = inquiry.elements;
-const context = one('#context');
-const requests = {
-  consult:['Получить консультацию','Заполните форму, и мы свяжемся с вами, чтобы подобрать подходящие меры безопасности.','Что нужно защитить?'],
-  service:['Обсудить задачу','Уточните задачу и оставьте контакты для обсуждения выбранной услуги.','Опишите вашу задачу'],
-  estimate:['Отправить расчёт','Проверьте параметры и оставьте контакты для уточнения стоимости.','Дополнительные требования'],
-  partner:['Стать партнёром','Расскажите о вашей компании и направлении сотрудничества. Учётную запись создаёт администратор.','Какое сотрудничество вас интересует?']
-};
-function showContext(text) {
-  context.textContent = text;
-  context.hidden = !text;
-}
-function setRequest(type, text = '') {
-  mode = type;
-  const [title, description, placeholder] = requests[type];
-  one('#request-title').textContent = title;
-  one('#request-text').textContent = description;
-  contact.task.placeholder = placeholder;
-  contact.task.required = type !== 'estimate';
-  contact.task.setCustomValidity('');
-  showContext(text);
-}
-all('[data-request]').forEach(a => {
-  a.onclick = () => {
-    const service = a.closest('details')?.querySelector('summary').textContent;
-    setRequest(a.dataset.request, service ? 'Услуга: ' + service : '');
-  };
-});
-contact.phone.oninput = () => contact.phone.setCustomValidity('');
-contact.task.oninput = () => contact.task.setCustomValidity('');
-// Локальный макет. Для рабочей версии нужен серверный обработчик с проверкой данных и антиспамом.
-inquiry.onsubmit = event => {
-  event.preventDefault();
-  if (contact.website.value) return;
-  const phone = contact.phone.value.trim();
-  if (!/^\+?[\d\s()\-]+$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g,''))) {
-    contact.phone.setCustomValidity('Введите номер телефона с кодом города или оператора.');
-  }
-  if (contact.task.required && !contact.task.value.trim()) contact.task.setCustomValidity('Опишите задачу.');
-  if (!inquiry.reportValidity()) return;
-  const subject = requests[mode][0];
-  const body = [
-    subject, context.textContent,
-    'Имя: ' + contact.client.value.trim(),
-    'Компания: ' + contact.company.value.trim(),
-    'Телефон: ' + phone,
-    'E-mail: ' + contact.email.value.trim(),
-    contact.task.value.trim(),
-    'Согласие на обработку персональных данных и условия пользовательского соглашения подтверждены.'
-  ].filter(Boolean).join('\n');
-  showDialog('Проверьте заявку',
-    '<p>Письмо ещё не отправлено. Откройте почтовое приложение и отправьте его на info@elvis.ru или скопируйте текст.</p>' +
-    '<textarea rows="9" readonly aria-label="Текст заявки"></textarea>' +
-    '<div class="actions"><a class="btn">Открыть почту</a><button class="btn line">Скопировать</button></div>');
-  const draft = detail.querySelector('textarea');
-  draft.value = body;
-  detail.querySelector('a').href = 'mailto:info@elvis.ru?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  detail.querySelector('button').onclick = async e => {
-    const button = e.currentTarget;
-    try {
-      await navigator.clipboard.writeText(body);
-      button.textContent = 'Скопировано';
-    } catch {
-      draft.focus();
-      draft.select();
-      button.textContent = 'Текст выделен';
-    }
-  };
-};
+  show(0);
+  plan();
+})();
 </script>
 </body>
 </html>
