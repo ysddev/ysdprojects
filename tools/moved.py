@@ -37,6 +37,9 @@ MAP = {
     'collection/sreda': 'web', 'collection/ritm': S + 'fitnes-kluba', 'collection/rosa': S + 'magazina-kosmetiki', 'collection/roast': S + 'kofeyni', 'collection/shift': S + 'event-agentstva',
 }
 
+# работы, которые живут на redritmo.com целиком: старая ссылка открывает ту же самую работу
+MAP.update({'collection/dal': 'dalshe/', 'collection/ember': 'zhar/', 'collection/roast': 'zerno/', 'collection/rosa': 'mera/', 'collection/wave': 'noir/', 'atelier': 'atelye-9/', 'avtoshkola': 'avtoshkola-start/', 'barber': 'kraft/', 'boxing': 'udar/', 'dance': 'pa/', 'foto': 'vera-svetlova/', 'drive': 'drayv/', 'english': 'fluent-club/', 'farm': 'zareche/', 'garage': 'garazh-116/', 'hotel': 'lesnaya-tishina/', 'interior': 'obyom/', 'jewelry': 'aurum/', 'kids': 'umka/', 'law': 'status/', 'logistics': 'vostochnyy-vektor/', 'massage': 'tonus/', 'metall': 'stalkonstrukt/', 'nails': 'lak/', 'pizza': 'drovyanaya/', 'stroy': 'osnova/', 'tattoo': 'chernila/', 'wedding': 'belyy-lyon/', 'yoga': 'prana/', 'miniapp': 'penka/', 'kovsh': 'kovsh/', 'okna': 'tyoplyy-kontur/'})
+
 
 def target(rel):
     if rel == '.':
@@ -45,7 +48,7 @@ def target(rel):
     for i in range(len(parts), 0, -1):  # shops/olha/x → shops/olha → shops
         hit = MAP.get('/'.join(parts[:i]))
         if hit:
-            return hit + '.html'
+            return hit if hit.endswith('/') else hit + '.html'
     return 'Portfolio.html'
 
 
