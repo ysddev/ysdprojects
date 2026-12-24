@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мебельный магазин: мебель для дома с оплатой и доставкой онлайн</title>
+<meta name="description" content="Каталог мебели для дома: удобные фильтры, актуальные цены и наличие, оплата на сайте и расчёт доставки при заказе.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Мебельный магазин: мебель для дома онлайн">
+<meta property="og:description" content="Диваны, кресла и мебель для гостиной. Фильтры как на маркетплейсе, оплата и доставка онлайн.">
+<meta property="og:image" content="img/c1.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E5A44'/%3E%3Cpath d='M7 14h18v7H7zM9 11h14v4H9zM8 21v3M24 21v3' stroke='%23F2F1ED' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#F2F1ED;--bg2:#E6E5E0;--ink:#1C1F21;--mut:#474C50;--acc:#1E5A44;--acc2:#174836;--dark:#1C1F21;--light:#F2F1ED;--e:cubic-bezier(0.23,1,0.32,1);--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 'Golos Text',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:'Manrope',sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;hyphens:manual;overflow-wrap:break-word}
+h2{font-size:clamp(2rem,4.4vw,3.6rem)}
+h3{font-size:clamp(1.3rem,2vw,1.7rem);font-weight:700}
+a{color:inherit}
+img{display:block;max-width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;border:0;background:var(--acc);color:#fff;font:600 16px 'Golos Text',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .3s var(--e),transform .2s var(--e)}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--acc2)}}
+.wrap{padding:0 var(--pad);max-width:1440px;margin:0 auto}
+section{padding:clamp(88px,11vw,170px) 0}
+
+/* header */
+.hd{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:32px;padding:14px var(--pad);color:var(--light);background-color:rgba(28,31,33,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.logo{font:800 20px/1.2 'Manrope',sans-serif;text-decoration:none;letter-spacing:-.01em;margin-right:auto;white-space:nowrap;flex:none;color:var(--light)}
+.nav{display:flex;gap:28px;flex-wrap:wrap;min-width:0}
+.nav a{text-decoration:none;font-size:15px;min-height:44px;display:flex;align-items:center;white-space:nowrap;color:var(--light)}
+.cart{display:flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-size:15px;white-space:nowrap;flex:none;color:var(--light)}
+.cart b{display:inline-flex;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--light);color:var(--ink);align-items:center;justify-content:center;font-size:13px;line-height:1;transition:transform .4s var(--e)}
+.cart b.bump{transform:scale(1.25)}
+.hd .btn{flex:none;min-height:46px;padding:0 24px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--light);background-color:#1C1F21;overflow:hidden;padding:0}
+.hero-img{position:absolute;inset:0}
+.hero-img img{width:100%;height:115%;object-fit:cover;will-change:translate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,20,22,.35) 0%,rgba(18,20,22,.1) 30%,rgba(18,20,22,.78) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding:120px var(--pad) clamp(48px,8vh,96px);max-width:1440px;margin:0 auto}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.75rem);max-width:18ch;color:var(--light)}
+.hero p{font-size:clamp(17px,1.4vw,19px);max-width:46ch;margin:22px 0 32px;color:#ECEBE6}
+.hero-row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.hero-row span{font-size:15px;color:#E2E1DC}
+.w{display:inline-block;vertical-align:top}
+.w>span{display:inline-block}
+.js .w>span{opacity:0;transform:translateY(40%);transition:opacity .9s var(--e),transform 1s var(--e)}
+.js .ready .w>span{opacity:1;transform:none}
+.js .hero .fade{opacity:0;transform:translateY(16px);transition:opacity .9s var(--e),transform .9s var(--e)}
+.js .hero.ready .fade{opacity:1;transform:none}
+.js .hero-img img{transform:scale(1.12);opacity:0;transition:transform 1.8s var(--e),opacity 1.2s var(--e)}
+.js .hero.ready .hero-img img{transform:scale(1);opacity:1}
+
+/* reveal */
+.js .rv .st{opacity:0;transform:translateY(28px);transition:opacity .9s var(--e),transform .9s var(--e)}
+.js .rv.in .st{opacity:1;transform:none}
+
+/* picker */
+.pick-hd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:56px}
+.pick-hd p{color:var(--mut);max-width:44ch}
+.pick{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.flt{background:var(--bg2);border-radius:20px;padding:28px;display:grid;gap:26px;position:sticky;top:24px}
+.flt h3{font-size:18px}
+.lab{font-weight:600;font-size:15px;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lab output{font-weight:500;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);font:500 15px 'Golos Text',sans-serif;cursor:pointer;transition:background .3s var(--e),color .3s var(--e),transform .2s var(--e)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--light)}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px}
+.tg{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-size:15px;position:relative}
+.tg input{position:absolute;opacity:0}
+.tg i{width:48px;height:28px;border-radius:999px;background:#C9C8C2;position:relative;flex:none;transition:background .3s var(--e)}
+.tg i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .35s var(--e)}
+.tg input:checked+i{background:var(--acc)}
+.tg input:checked+i::after{transform:translateX(20px)}
+.tg input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
+select{min-height:44px;border:0;border-radius:12px;background:var(--bg);padding:0 14px;font:500 15px 'Golos Text',sans-serif;color:var(--ink);width:100%}
+.res-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.res-top b{font:700 22px 'Manrope',sans-serif}
+.res-top small{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:opacity .45s var(--e),transform .45s var(--e)}
+.card.out{opacity:0;transform:translateY(14px)}
+.ph{overflow:hidden;aspect-ratio:4/3}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e)}
+@media (hover:hover) and (pointer:fine){.ph:hover img,.cat:hover img{transform:scale(1.04)}}
+.cb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pr b{font:800 22px 'Manrope',sans-serif}
+.pr s{color:var(--mut);font-size:15px}
+.cb .nm{font-weight:500}
+.cb .meta{font-size:14px;color:var(--mut)}
+.stock{font-size:14px;color:var(--acc);font-weight:600}
+.cb .btn{margin-top:auto;min-height:46px;width:100%}
+.cb .btn.ok{background:var(--ink)}
+.empty{grid-column:1/-1;background:var(--bg2);border-radius:18px;padding:40px;text-align:center;color:var(--mut)}
+.note{margin-top:20px;font-size:14px;color:var(--mut)}
+
+/* categories */
+.cats{background:var(--bg2)}
+.cats h2{max-width:16ch;margin-bottom:56px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto;gap:22px}
+.cat{border-radius:22px;overflow:hidden;position:relative;background:var(--bg);text-decoration:none;display:flex;flex-direction:column}
+.cat.big{grid-row:span 2}
+.cat.big .ph{aspect-ratio:auto;flex:1;min-height:420px}
+.cat .cb{padding:26px 28px 30px;gap:10px}
+.cat p{color:var(--mut)}
+.cat.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cat.side .ph{aspect-ratio:auto;min-height:240px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.cat.dk{background:var(--dark);color:var(--light)}
+.cat.dk p{color:#CFCEC8}
+.cat .go{margin-top:auto;font-weight:600;padding-top:14px}
+.more{margin-top:40px;font:700 clamp(1.2rem,2vw,1.6rem) 'Manrope',sans-serif;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.more span{color:var(--mut);font:400 16px 'Golos Text',sans-serif}
+
+/* how */
+.how{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:88vh}
+.how .ph{aspect-ratio:auto;height:100%;min-height:420px}
+.how-in{padding:clamp(64px,8vw,130px) var(--pad);display:flex;flex-direction:column;justify-content:center;gap:40px}
+.steps{list-style:none;display:grid;gap:30px}
+.steps li{display:grid;gap:6px;max-width:46ch}
+.steps p{color:var(--mut)}
+.facts{display:flex;flex-wrap:wrap;gap:10px}
+.facts span{background:var(--bg2);border-radius:999px;padding:10px 18px;font-size:15px;font-weight:500}
+
+/* form */
+.ord{background:var(--dark);color:var(--light)}
+.ord-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px)}
+.ord-in>div>p{color:#CFCEC8;margin-top:22px;max-width:40ch}
+form{display:grid;gap:16px}
+.fl{display:grid;gap:8px;font-size:15px;color:#DAD9D3}
+.fl input,.fl textarea{min-height:54px;width:100%;border:0;border-radius:14px;background:#2B2F32;color:var(--light);padding:14px 18px;font:400 17px 'Golos Text',sans-serif;resize:vertical;transition:background .3s var(--e)}
+.fl input::placeholder,.fl textarea::placeholder{color:#A9A8A2}
+.fl input:focus,.fl textarea:focus{outline:2px solid #7FB89F;background:#33383B}
+.agree{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#CFCEC8;min-height:44px;cursor:pointer}
+.agree input{width:22px;height:22px;accent-color:#3E8A6B;flex:none;margin-top:2px}
+.ord .btn{background:#2E7A5C;white-space:normal;text-align:center}
+@media (hover:hover) and (pointer:fine){.ord .btn:hover{background:#25694E}}
+.done{display:none;background:#2B2F32;border-radius:22px;padding:40px;gap:14px}
+.done.show{display:grid;animation:pop .7s var(--e)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.done p{color:#CFCEC8}
+
+/* footer */
+.ft{background:var(--dark);color:var(--light);padding:0 0 48px}
+.ft-big{font:800 clamp(2.6rem,9vw,8rem) 'Manrope',sans-serif;letter-spacing:-.04em;line-height:1;overflow-wrap:break-word;background:#24282A;color:var(--light);border-radius:24px;padding:48px clamp(20px,4vw,56px)}
+.ft-row{display:flex;flex-wrap:wrap;gap:20px 48px;margin-top:40px;font-size:15px;color:#DAD9D3}
+.ft-row a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.ft small{display:block;margin-top:28px;color:#A9A8A2;font-size:13px}
+
+/* fab */
+.fab{position:fixed;left:16px;right:16px;bottom:16px;z-index:20;display:none;transform:translateY(140%);transition:transform .5s var(--e)}
+.fab.on{transform:none}
+.fab .btn{width:100%}
+
+@media (max-width:1180px){.hd{gap:24px}.nav{gap:20px}}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+ .nav{display:none}
+ .pick-hd,.pick,.ord-in,.how,.cgrid{grid-template-columns:minmax(0,1fr)}
+ .flt{position:static}
+ .cat.big{grid-row:auto}.cat.big .ph{min-height:300px}
+ .how .ph{min-height:56vh}
+ body{padding-bottom:88px}
+ .fab{display:block}
+ .hd .btn{display:none}
+}
+@media (max-width:560px){
+ .hd{gap:16px}
+ .logo{font-size:17px}
+ .grid,.duo,.cat.side{grid-template-columns:minmax(0,1fr)}
+ .cat.side .ph{min-height:220px}
+ .hero h1{font-size:clamp(2.2rem,10vw,3rem)}
+ .hero-in{padding-top:96px}
+ .flt{padding:22px}
+ .cat .cb{padding:22px 20px 24px}
+ .empty,.done{padding:28px 20px}
+ .ft-big{font-size:clamp(2.2rem,11vw,3rem)}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+ .js .w>span,.js .hero .fade,.js .hero-img img,.js .rv .st{transform:none!important;opacity:1!important}
+}
+</style>
+<style id="ysd-guard">h1,h2,h3,h4{hyphens:manual!important;-webkit-hyphens:manual!important;word-break:normal!important;overflow-wrap:break-word!important;text-wrap:balance}h1{font-size:clamp(2.1rem,4.4vw,4.75rem)!important;line-height:1.06!important}h2{font-size:clamp(1.55rem,3vw,3rem)!important}img,video,svg{max-width:100%}html,body{overflow-x:clip;max-width:100%}@media(max-width:560px){h1{font-size:clamp(1.9rem,8.6vw,2.6rem)!important}h2{font-size:clamp(1.45rem,6.4vw,2rem)!important}}</style><style id="rr-css">/* Плашка студии RedRitmo: одна и та же на всех сайтах. Фон прозрачный, тонкая рамка, красный только знак */a.rrS.rrS.rrS{all:unset;box-sizing:border-box;display:inline-block;width:204px;max-width:100%;position:relative;vertical-align:middle;justify-self:start;align-self:center;flex:none;line-height:0;margin:8px 0;border-radius:11px;cursor:pointer;--rrt:#17171a;-webkit-tap-highlight-color:transparent}a.rrS.rrS.rrS.w{--rrt:#fff}a.rrS.rrS.rrS svg{all:unset;display:block;width:100%;height:auto;pointer-events:none}a.rrS.rrS.rrS :is(circle,path,g){stroke:none;opacity:1}a.rrS.rrS.rrS .f{stroke-width:1;stroke-opacity:.26;transition:stroke-opacity .2s}a.rrS.rrS.rrS .h{all:unset;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;font-size:12px;line-height:1}a.rrS.rrS.rrS:focus-visible{outline:2px solid #d31f37;outline-offset:3px}@media(hover:hover){a.rrS.rrS.rrS:hover .f{stroke-opacity:.75}}@media print{a.rrS.rrS.rrS{display:none}}</style></head>
+<body>
+
+<header class="hd">
+ <a class="logo" href="#top">Мебельный магазин</a>
+ <nav class="nav" aria-label="Разделы">
+  <a href="#pick">Подбор</a><a href="#cats">Каталог</a><a href="#how">Доставка и оплата</a><a href="#contacts">Контакты</a>
+ </nav>
+ <a class="cart" href="#pick" aria-label="Корзина">Корзина <b id="cnt">0</b></a>
+ <a class="btn" href="#cats">Каталог</a>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+ <div class="hero-img"><img id="heroImg" src="img/c1.jpg" width="1920" height="1280" alt="Мебель из каталога магазина в интерьере гостиной" fetchpriority="high"></div>
+ <div class="hero-in">
+  <h1 id="h1">Мебель для дома с оплатой и доставкой онлайн</h1>
+  <p class="fade" style="transition-delay:.45s">Удобно, как на маркетплейсе: фильтры по размерам и цене, актуальное наличие, оплата на сайте и расчёт доставки при заказе.</p>
+  <div class="hero-row fade" style="transition-delay:.6s">
+   <a class="btn" href="#pick">Подобрать мебель</a>
+   <span>Цены и остатки обновляются из учётной системы</span>
+  </div>
+ </div>
+</section>
+
+<section id="pick">
+ <div class="wrap rv">
+  <div class="pick-hd">
+   <h2 class="st">Подберите диван за минуту</h2>
+   <p class="st">Двигайте фильтры, результат меняется сразу. В рабочей версии так же будет работать весь каталог.</p>
+  </div>
+  <div class="pick">
+   <div class="flt st">
+    <h3>Фильтры</h3>
+    <div>
+     <div class="lab">Тип</div>
+     <div class="chips" id="types">
+      <button class="chip" type="button" aria-pressed="true" data-t="all">Все</button>
+      <button class="chip" type="button" aria-pressed="false" data-t="Прямой">Прямые</button>
+      <button class="chip" type="button" aria-pressed="false" data-t="Угловой">Угловые</button>
+      <button class="chip" type="button" aria-pressed="false" data-t="Кушетка">Кушетки</button>
+     </div>
+    </div>
+    <div>
+     <label class="lab" for="pr">Цена до <output id="prO"></output></label>
+     <input id="pr" type="range" min="25000" max="90000" step="1000" value="90000">
+    </div>
+    <div>
+     <label class="lab" for="wd">Ширина до <output id="wdO"></output></label>
+     <input id="wd" type="range" min="160" max="300" step="10" value="300">
+    </div>
+    <label class="tg"><input type="checkbox" id="stk"><i></i>Только в наличии</label>
+    <div>
+     <label class="lab" for="srt">Сортировка</label>
+     <select id="srt"><option value="pop">По популярности</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="new">Новинки</option></select>
+    </div>
+   </div>
+   <div class="st">
+    <div class="res-top"><b id="found"></b><small>Нажмите «В корзину», счётчик в шапке обновится</small></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <p class="note">Товары и цены в этом блоке условные. В рабочей версии каталог, фото, цены и остатки подтянутся из 1С.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="cats" id="cats">
+ <div class="wrap rv">
+  <h2 class="st">Всё для дома в одном каталоге</h2>
+  <div class="cgrid">
+   <a class="cat big st" href="#pick">
+    <div class="ph"><img src="img/s3.jpg" width="1200" height="1400" loading="lazy" alt="Гостиная с диваном и журнальным столиком"></div>
+    <div class="cb"><h3>Диваны и мягкая мебель</h3><p>Прямые, угловые, кушетки. Фильтры по механизму, ширине, цвету и материалу обивки.</p><span class="go">Смотреть раздел →</span></div>
+   </a>
+   <a class="cat side st" href="#pick">
+    <div class="ph"><img src="img/s6.jpg" width="800" height="600" loading="lazy" alt="Светлая гостиная с мягкой мебелью"></div>
+    <div class="cb"><h3>Новинки</h3><p>Свежие поступления сразу после обновления каталога.</p><span class="go">Смотреть →</span></div>
+   </a>
+   <div class="duo">
+    <a class="cat st" href="#pick"><div class="cb"><h3>Хиты продаж</h3><p>То, что покупают чаще всего: собираем подборку автоматически по заказам.</p><span class="go">Смотреть →</span></div></a>
+    <a class="cat dk st" href="#pick"><div class="cb"><h3>Скидки</h3><p>Старая и новая цена рядом, как привыкли покупатели маркетплейсов.</p><span class="go">Смотреть →</span></div></a>
+   </div>
+  </div>
+  <p class="more st">И ещё около 2000 товаров в полной версии сайта <span>кресла, кровати, шкафы, комоды, столы, стулья, детская, прихожие</span></p>
+ </div>
+</section>
+
+<section class="how" id="how">
+ <div class="ph"><img src="img/s2.jpg" width="1200" height="1300" loading="lazy" alt="Современная гостиная с диваном"></div>
+ <div class="how-in rv">
+  <h2 class="st">Как покупают на сайте</h2>
+  <ul class="steps">
+   <li class="st"><h3>Выбрали по фильтрам</h3><p>Цена, размеры, цвет, материал и наличие видны сразу в карточке товара.</p></li>
+   <li class="st"><h3>Оформили и оплатили</h3><p>Онлайн-оплата картой на сайте или оплата при получении. Письмо с подтверждением приходит на почту.</p></li>
+   <li class="st"><h3>Получили доставку</h3><p>Доставка по городу и до транспортной компании, стоимость рассчитаем при заказе.</p></li>
+  </ul>
+  <div class="facts st"><span>Гарантия производителя</span><span>Обмен и возврат по закону</span><span>Подъём и сборка по запросу</span></div>
+ </div>
+</section>
+
+<section class="ord" id="order">
+ <div class="wrap ord-in rv">
+  <div>
+   <h2 class="st">Не нашли нужное? Подберём сами</h2>
+   <p class="st">Оставьте телефон и пару слов о том, что ищете. Менеджер ответит, есть ли товар в наличии и сколько будет стоить доставка.</p>
+  </div>
+  <div class="st">
+   <form id="f" novalidate>
+    <label class="fl">Имя<input name="n" autocomplete="name" required></label>
+    <label class="fl">Телефон<input name="p" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
+    <label class="fl">Что ищете<textarea name="q" rows="3" placeholder="Например, угловой диван до 250 см, серый"></textarea></label>
+    <label class="agree"><input type="checkbox" required>Согласен на обработку персональных данных</label>
+    <button class="btn" type="submit">Отправить заявку</button>
+   </form>
+   <div class="done" id="done" role="status">
+    <h3>Заявка принята</h3>
+    <p>Спасибо! Менеджер свяжется с вами в рабочее время и уточнит детали.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="ft" id="contacts">
+ <div class="wrap">
+  <div class="ft-big">Мебельный магазин</div>
+  <div class="ft-row">
+   <a href="tel:+70000000000">+7 (000) 000-00-00</a><span style="min-height:44px;display:inline-flex;align-items:center">Адрес на карте</span>
+   <a href="#how">Доставка и оплата</a><a href="#how">Обмен и возврат</a><a href="#contacts">Политика конфиденциальности</a>
+  </div>
+  <small>Фотографии на странице показаны для примера, в готовом сайте будут ваши.</small>
+ </div>
+<p class="ysd-credit" style="margin:16px 0 0;font-size:13px;opacity:.7"><a class="rrS" href="https://redritmo.com/?utm_source=client_site&amp;utm_medium=badge&amp;utm_campaign=demo" target="_blank" rel="noopener"><svg viewBox="0 0 204 42" width="204" height="42" aria-hidden="true"><rect class="f" x=".5" y=".5" width="203" height="41" rx="10.5" style="fill:none;stroke:var(--rrt)"/><g class="m" style="fill:#d31f37"><circle cx="22" cy="21" r="12"/><path style="fill:#fff" fill-rule="evenodd" transform="matrix(.156 0 -.01366 .156 15.506 13.2)" d="M4 7H60C80.5 7 92 18.5 92 34.3C92 49.2 83 58.9 69.5 61.8L99 93H62L33 62.5V93H4V56L57 38H4Z"/></g><path style="fill:var(--rrt)" transform="translate(43 26.2)" d="M5.6 .1Q4 .1 2.9 -.6Q1.8 -1.3 1.2 -2.5Q.7 -3.7 .7 -5.3Q.7 -6.9 1.2 -8.1Q1.8 -9.3 2.9 -10Q4 -10.7 5.6 -10.7Q6.8 -10.7 7.7 -10.3Q8.6 -10 9.1 -9.3Q9.7 -8.6 9.9 -7.6H8.3Q8.1 -8.4 7.4 -8.8Q6.7 -9.3 5.6 -9.3Q4.4 -9.3 3.7 -8.7Q3 -8.2 2.6 -7.3Q2.3 -6.4 2.3 -5.3Q2.3 -4.3 2.6 -3.4Q3 -2.4 3.7 -1.9Q4.5 -1.3 5.7 -1.3Q6.4 -1.3 6.9 -1.5Q7.5 -1.7 7.9 -2.1Q8.2 -2.5 8.4 -3H10Q9.8 -2 9.2 -1.3Q8.6 -.6 7.7 -.3Q6.8 .1 5.6 .1ZM10.8 2.4V-1.4Q11.2 -1.4 11.5 -1.6Q11.8 -1.8 11.9 -2.2Q12.1 -2.5 12.1 -3Q12.2 -3.4 12.3 -3.8Q12.4 -4.5 12.4 -5.2Q12.4 -5.9 12.4 -6.4Q12.4 -6.8 12.4 -7.1Q12.4 -7.5 12.4 -7.9H18.3V-1.4H19.3V2.4H17.8V0H12.3V2.4ZM16.7 -1.4V-6.5H13.8Q13.8 -5.9 13.8 -5.2Q13.8 -4.5 13.8 -3.9Q13.7 -3.5 13.7 -3.1Q13.7 -2.6 13.5 -2.2Q13.4 -1.7 13.1 -1.4ZM23.9 .1Q22.6 .1 21.8 -.4Q20.9 -.9 20.5 -1.8Q20.1 -2.7 20.1 -3.9Q20.1 -5.1 20.5 -6Q21 -7 21.8 -7.5Q22.7 -8 23.9 -8Q24.7 -8 25.4 -7.7Q26.1 -7.4 26.5 -6.8Q27 -6.2 27.2 -5.5Q27.4 -4.8 27.4 -4Q27.4 -3.9 27.4 -3.7Q27.4 -3.6 27.4 -3.4H21.6Q21.7 -2.8 22 -2.3Q22.2 -1.8 22.7 -1.5Q23.2 -1.2 23.9 -1.2Q24.3 -1.2 24.6 -1.3Q25 -1.4 25.3 -1.7Q25.6 -1.9 25.7 -2.2H27.3Q27.1 -1.4 26.6 -.9Q26.1 -.4 25.4 -.2Q24.6 .1 23.9 .1ZM25.9 -4.6Q25.9 -5.2 25.6 -5.7Q25.3 -6.1 24.9 -6.4Q24.4 -6.7 23.8 -6.7Q23.1 -6.7 22.7 -6.4Q22.2 -6.1 22 -5.6Q21.7 -5.2 21.7 -4.6ZM28.1 -1.4Q28.5 -1.4 28.8 -1.6Q29.1 -1.9 29.2 -2.3Q29.4 -2.7 29.4 -3.1Q29.5 -3.6 29.5 -3.9Q29.5 -4.6 29.6 -5.3Q29.6 -6 29.6 -6.6Q29.6 -7.3 29.6 -7.9H35.4V0H33.8V-6.5H31.1Q31.1 -6 31.1 -5.5Q31 -5 31 -4.5Q31 -4 31 -3.6Q30.9 -3.1 30.9 -2.6Q30.8 -2.1 30.7 -1.7Q30.5 -1.2 30.3 -.9Q30 -.4 29.5 -.2Q29 0 28.1 0ZM39.7 .1Q39.1 .1 38.6 -.1Q38.1 -.2 37.7 -.5Q37.3 -.8 37.1 -1.2Q36.8 -1.7 36.8 -2.3Q36.8 -3 37.1 -3.5Q37.4 -3.9 37.8 -4.2Q38.3 -4.5 38.9 -4.6Q39.5 -4.7 40.2 -4.7H42.1Q42.1 -5.3 41.9 -5.7Q41.7 -6.2 41.4 -6.4Q41 -6.7 40.3 -6.7Q40 -6.7 39.6 -6.6Q39.3 -6.5 39.1 -6.3Q38.8 -6.1 38.7 -5.8H37.1Q37.2 -6.4 37.5 -6.8Q37.9 -7.2 38.3 -7.5Q38.8 -7.8 39.3 -7.9Q39.9 -8 40.5 -8Q41.6 -8 42.3 -7.6Q43 -7.1 43.3 -6.3Q43.6 -5.4 43.6 -4.3V0H42.3L42.2 -1Q41.9 -.5 41.4 -.3Q41 -.1 40.5 0Q40.1 .1 39.7 .1ZM39.9 -1.2Q40.6 -1.2 41.1 -1.4Q41.5 -1.7 41.8 -2.1Q42.1 -2.6 42.1 -3.2V-3.5H40.3Q39.9 -3.5 39.6 -3.5Q39.2 -3.4 39 -3.3Q38.7 -3.2 38.5 -3Q38.4 -2.8 38.4 -2.4Q38.4 -2 38.6 -1.7Q38.8 -1.5 39.1 -1.3Q39.5 -1.2 39.9 -1.2ZM45.3 0V-7.9H46.9V-4.6H50.5V-7.9H52.1V0H50.5V-3.2H46.9V0ZM57.3 .1Q56.1 .1 55.2 -.4Q54.4 -.9 53.9 -1.8Q53.5 -2.7 53.5 -3.9Q53.5 -5.2 53.9 -6.1Q54.4 -7 55.2 -7.5Q56.1 -8 57.3 -8Q58.6 -8 59.4 -7.5Q60.3 -7 60.7 -6.1Q61.2 -5.1 61.2 -3.9Q61.2 -2.7 60.7 -1.8Q60.3 -.9 59.4 -.4Q58.6 .1 57.3 .1ZM57.3 -1.3Q58.1 -1.3 58.6 -1.7Q59.1 -2 59.4 -2.6Q59.6 -3.2 59.6 -3.9Q59.6 -4.7 59.4 -5.3Q59.1 -5.9 58.6 -6.2Q58.1 -6.6 57.3 -6.6Q56.5 -6.6 56 -6.2Q55.5 -5.9 55.3 -5.3Q55 -4.7 55 -3.9Q55 -3.2 55.3 -2.6Q55.5 -2 56 -1.7Q56.5 -1.3 57.3 -1.3ZM66.6 0V-7.9H69.9Q70.4 -7.9 70.9 -7.8Q71.4 -7.8 71.9 -7.6Q72.3 -7.3 72.5 -7Q72.8 -6.6 72.8 -5.9Q72.8 -5.5 72.7 -5.2Q72.6 -4.9 72.4 -4.7Q72.1 -4.4 71.8 -4.3Q72.6 -4.1 72.9 -3.6Q73.2 -3.1 73.2 -2.4Q73.2 -1.7 73 -1.3Q72.7 -.8 72.3 -.6Q71.9 -.3 71.4 -.1Q70.9 0 70.4 0ZM68.1 -1.3H70.1Q70.5 -1.3 70.9 -1.4Q71.2 -1.5 71.5 -1.7Q71.7 -2 71.7 -2.4Q71.7 -2.8 71.5 -3Q71.3 -3.2 71 -3.3Q70.7 -3.4 70.4 -3.4Q70.1 -3.4 69.8 -3.4H68.1ZM68.1 -4.6H69.3Q69.6 -4.6 69.9 -4.6Q70.3 -4.7 70.6 -4.8Q70.9 -4.9 71.1 -5.1Q71.3 -5.3 71.3 -5.6Q71.3 -6.1 71 -6.3Q70.8 -6.5 70.4 -6.5Q70.1 -6.6 69.7 -6.6H68.1ZM78.8 0V-10.6H83.1Q83.9 -10.6 84.6 -10.5Q85.4 -10.3 85.9 -9.9Q86.5 -9.6 86.9 -8.9Q87.2 -8.2 87.2 -7.2Q87.2 -6.4 87 -5.8Q86.7 -5.2 86.2 -4.8Q85.7 -4.3 85 -4.1L87.4 0H85L82.9 -3.7H81V0ZM81 -5.6H83Q83.4 -5.6 83.8 -5.7Q84.2 -5.8 84.5 -6Q84.7 -6.2 84.9 -6.5Q85.1 -6.8 85.1 -7.2Q85.1 -7.8 84.8 -8.1Q84.6 -8.4 84.1 -8.5Q83.7 -8.6 83.1 -8.6H81ZM92.2 .1Q90.9 .1 90.1 -.4Q89.2 -.9 88.7 -1.8Q88.3 -2.7 88.3 -3.9Q88.3 -5.1 88.8 -6.1Q89.2 -7 90.1 -7.5Q91 -8 92.2 -8Q93.1 -8 93.8 -7.7Q94.5 -7.4 94.9 -6.9Q95.4 -6.4 95.6 -5.6Q95.9 -4.9 95.8 -4.1Q95.8 -3.9 95.8 -3.7Q95.8 -3.5 95.8 -3.3H90.4Q90.4 -2.9 90.6 -2.5Q90.8 -2.1 91.2 -1.9Q91.6 -1.7 92.2 -1.7Q92.5 -1.7 92.8 -1.8Q93.2 -1.8 93.4 -2Q93.6 -2.2 93.7 -2.4H95.8Q95.6 -1.6 95 -1Q94.5 -.4 93.8 -.2Q93 .1 92.2 .1ZM93.8 -4.8Q93.8 -5.2 93.6 -5.5Q93.4 -5.9 93.1 -6.1Q92.7 -6.3 92.1 -6.3Q91.6 -6.3 91.2 -6.1Q90.8 -5.9 90.6 -5.5Q90.4 -5.2 90.4 -4.8ZM100.3 .1Q99.1 .1 98.3 -.4Q97.5 -1 97.1 -1.9Q96.7 -2.8 96.7 -4Q96.7 -5.1 97.2 -6.1Q97.6 -7 98.4 -7.5Q99.2 -8 100.5 -8Q100.9 -8 101.3 -7.9Q101.7 -7.8 102.1 -7.7Q102.4 -7.5 102.7 -7.2V-10.6H104.8V0H102.7L102.7 -.9Q102.4 -.5 102.1 -.3Q101.7 -.1 101.2 0Q100.8 .1 100.3 .1ZM100.7 -1.8Q101.4 -1.8 101.8 -2.1Q102.3 -2.4 102.5 -2.9Q102.7 -3.4 102.7 -4Q102.7 -4.6 102.5 -5Q102.3 -5.5 101.8 -5.8Q101.4 -6.1 100.7 -6.1Q100 -6.1 99.6 -5.8Q99.2 -5.5 99 -5Q98.8 -4.5 98.8 -3.9Q98.8 -3.5 98.9 -3.1Q99 -2.7 99.3 -2.4Q99.5 -2.1 99.9 -2Q100.2 -1.8 100.7 -1.8ZM106.6 0V-10.6H110.8Q111.6 -10.6 112.4 -10.5Q113.1 -10.3 113.7 -9.9Q114.3 -9.6 114.6 -8.9Q114.9 -8.2 114.9 -7.2Q114.9 -6.4 114.7 -5.8Q114.4 -5.2 113.9 -4.8Q113.4 -4.3 112.8 -4.1L115.1 0H112.7L110.6 -3.7H108.7V0ZM108.7 -5.6H110.7Q111.2 -5.6 111.5 -5.7Q111.9 -5.8 112.2 -6Q112.5 -6.2 112.6 -6.5Q112.8 -6.8 112.8 -7.2Q112.8 -7.8 112.6 -8.1Q112.3 -8.4 111.9 -8.5Q111.4 -8.6 110.8 -8.6H108.7ZM116.5 0V-7.9H118.6V0ZM117.5 -8.7Q116.9 -8.7 116.6 -9.1Q116.2 -9.4 116.2 -10Q116.2 -10.5 116.6 -10.9Q117 -11.3 117.5 -11.3Q118 -11.3 118.4 -10.9Q118.8 -10.6 118.8 -10Q118.8 -9.4 118.4 -9.1Q118.1 -8.7 117.5 -8.7ZM123.5 0Q122.5 0 121.9 -.2Q121.3 -.5 121 -1.1Q120.7 -1.6 120.7 -2.6V-6H119.5V-7.9H120.7V-10H122.8V-7.9H124.5V-6H122.8V-2.9Q122.8 -2.4 122.9 -2.2Q123.1 -1.9 123.7 -1.9H124.4V0ZM125.4 0V-7.9H127.3L127.5 -7Q127.8 -7.4 128.2 -7.7Q128.5 -7.9 128.9 -8Q129.3 -8 129.6 -8Q130.3 -8 130.8 -7.8Q131.4 -7.5 131.7 -6.9Q132 -7.3 132.4 -7.6Q132.8 -7.8 133.2 -7.9Q133.6 -8 134 -8Q135 -8 135.5 -7.6Q136.1 -7.3 136.3 -6.6Q136.6 -5.9 136.6 -5V0H134.5V-4.5Q134.5 -4.7 134.5 -5Q134.4 -5.3 134.3 -5.5Q134.2 -5.8 134 -6Q133.8 -6.1 133.4 -6.1Q133 -6.1 132.8 -6Q132.5 -5.8 132.4 -5.5Q132.2 -5.2 132.1 -4.9Q132.1 -4.6 132.1 -4.3V0H130V-4.5Q130 -4.7 129.9 -5Q129.9 -5.3 129.8 -5.5Q129.7 -5.8 129.5 -6Q129.2 -6.1 128.8 -6.1Q128.3 -6.1 128 -5.8Q127.7 -5.5 127.6 -5Q127.5 -4.6 127.5 -4.2V0ZM141.7 .1Q140.5 .1 139.6 -.4Q138.7 -.9 138.2 -1.8Q137.7 -2.7 137.7 -3.9Q137.7 -5.2 138.2 -6.1Q138.7 -7 139.6 -7.5Q140.5 -8 141.7 -8Q142.9 -8 143.8 -7.5Q144.7 -7 145.2 -6.1Q145.7 -5.2 145.7 -3.9Q145.7 -2.7 145.2 -1.8Q144.7 -.9 143.8 -.4Q142.9 .1 141.7 .1ZM141.7 -1.8Q142.4 -1.8 142.8 -2.1Q143.2 -2.4 143.4 -2.9Q143.6 -3.4 143.6 -3.9Q143.6 -4.5 143.4 -5Q143.2 -5.5 142.8 -5.8Q142.4 -6.1 141.7 -6.1Q141 -6.1 140.6 -5.8Q140.2 -5.5 140 -5Q139.8 -4.5 139.8 -3.9Q139.8 -3.4 140 -2.9Q140.2 -2.4 140.6 -2.1Q141 -1.8 141.7 -1.8Z"/></svg><span class="h">Сделано в RedRitmo</span></a></p></footer>
+
+<div class="fab" id="fab"><a class="btn" href="#pick">Подобрать мебель</a></div>
+
+<script>
+(function(){
+var R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var hero=document.getElementById('hero'),h1=document.getElementById('h1');
+h1.innerHTML=h1.textContent.trim().split(/\s+/).map(function(w,i){return '<span class="w"><span style="transition-delay:'+(i*70)+'ms">'+w+'</span></span>'}).join(' ');
+requestAnimationFrame(function(){requestAnimationFrame(function(){hero.classList.add('ready')})});
+
+var img=document.getElementById('heroImg'),tk=false;
+if(!R)addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){var y=scrollY;if(y<innerHeight*1.2)img.style.translate='0 '+(y*0.22)+'px';tk=false})},{passive:true});
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var s=e.target.querySelectorAll('.st');s.forEach(function(el,i){el.style.transitionDelay=(i*75)+'ms'});e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+var fab=document.getElementById('fab');
+new IntersectionObserver(function(es){fab.classList.toggle('on',!es[0].isIntersecting)}).observe(hero);
+
+var D=[
+ {n:'Диван «Осло», кушетка',t:'Кушетка',w:180,p:32900,o:38900,s:6,i:'s1',c:'серый, велюр',r:9,nw:0},
+ {n:'Диван «Берген» прямой',t:'Прямой',w:220,p:46500,o:0,s:3,i:'s4',c:'графит, рогожка',r:8,nw:1},
+ {n:'Угловой диван «Тромсё»',t:'Угловой',w:280,p:74900,o:82000,s:2,i:'s5',c:'светло-серый, шенилл',r:7,nw:0},
+ {n:'Диван «Нарвик» еврокнижка',t:'Прямой',w:200,p:39900,o:44500,s:0,i:'s6',c:'мокко, велюр',r:6,nw:0},
+ {n:'Угловой диван «Лофотен»',t:'Угловой',w:260,p:61900,o:0,s:5,i:'s3',c:'оливковый, рогожка',r:5,nw:1},
+ {n:'Кушетка «Фьорд»',t:'Кушетка',w:160,p:27500,o:0,s:0,i:'s2',c:'молочный, букле',r:4,nw:1},
+ {n:'Диван «Ставангер» 3-местный',t:'Прямой',w:240,p:55900,o:59900,s:4,i:'s1',c:'тёмно-зелёный, велюр',r:3,nw:0},
+ {n:'Угловой диван «Тронхейм»',t:'Угловой',w:300,p:88900,o:0,s:1,i:'s4',c:'серый, шенилл',r:2,nw:1}
+];
+var st={t:'all'},g=document.getElementById('grid'),f=document.getElementById('found');
+var pr=document.getElementById('pr'),wd=document.getElementById('wd'),stk=document.getElementById('stk'),srt=document.getElementById('srt');
+var rub=function(v){return v.toLocaleString('ru-RU')+' ₽'};
+function word(n){var a=n%10,b=n%100;return(a==1&&b!=11)?'товар':(a>=2&&a<=4&&(b<10||b>=20))?'товара':'товаров'}
+function render(){
+ document.getElementById('prO').textContent=rub(+pr.value);
+ document.getElementById('wdO').textContent=wd.value+' см';
+ var L=D.filter(function(d){return(st.t=='all'||d.t==st.t)&&d.p<=+pr.value&&d.w<=+wd.value&&(!stk.checked||d.s>0)});
+ var s=srt.value;L.sort(function(a,b){return s=='asc'?a.p-b.p:s=='desc'?b.p-a.p:s=='new'?b.nw-a.nw:b.r-a.r});
+ f.textContent='Найдено '+L.length+' '+word(L.length);
+ g.innerHTML=L.length?L.slice(0,6).map(function(d){return '<article class="card out"><div class="ph"></div><div class="cb"><div class="pr"><b>'+rub(d.p)+'</b>'+(d.o?'<s>'+rub(d.o)+'</s>':'')+'</div><span class="nm">'+d.n+'</span><span class="meta">'+d.w+' см · '+d.c+'</span>'+(d.s?'<span class="stock">В наличии: '+d.s+' шт.</span>':'<span class="meta">Под заказ</span>')+'<button class="btn add" type="button">В корзину</button></div></article>'}).join(''):'<div class="empty">Под эти фильтры ничего нет. Попробуйте увеличить цену или ширину.</div>';
+ var c=g.querySelectorAll('.card');c.forEach(function(el,i){setTimeout(function(){el.classList.remove('out')},R?0:i*70+20)});
+}
+document.getElementById('types').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;this.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x==b)});st.t=b.dataset.t;render()});
+[pr,wd].forEach(function(x){x.addEventListener('input',render)});
+[stk,srt].forEach(function(x){x.addEventListener('change',render)});
+var n=0,cnt=document.getElementById('cnt');
+g.addEventListener('click',function(e){var b=e.target.closest('.add');if(!b||b.classList.contains('ok'))return;n++;cnt.textContent=n;b.textContent='В корзине';b.classList.add('ok');cnt.classList.add('bump');setTimeout(function(){cnt.classList.remove('bump')},300)});
+render();
+
+var fm=document.getElementById('f');
+fm.addEventListener('submit',function(e){e.preventDefault();if(!fm.checkValidity()){fm.reportValidity();return}fm.style.display='none';document.getElementById('done').classList.add('show')});
+})();
+</script>
+</body>
+</html>

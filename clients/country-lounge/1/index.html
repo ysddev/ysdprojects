@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кантри Лаунж — бутик-спа отель в Вязьме</title>
+<meta name="description" content="Бутик-спа отель в английском особняке в Вязьме: номера, домики в саду, бассейн, хамам, русская баня на дровах и массаж.">
+<meta property="og:title" content="Кантри Лаунж — бутик-спа отель в Вязьме">
+<meta property="og:description" content="Английский особняк, спа и тишина в трёх часах от Москвы.">
+<meta property="og:image" content="../assets/img/field.webp">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../assets/fonts/jost-cyrillic-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --olive:#4b5d40; --olive-d:#3c4a33; --sage:#a3a175; --rust:#763d1d; --terra:#a66144;
+  --sand:#cbb59d; --cream:#e3dbc7; --paper:#f1ede4; --brown:#443029; --gold:#ae8a5b; --gold-l:#bd9d6c;
+  --ink:#3a2c25; --muted:#6f6052;
+  --wrap:1200px; --pad:clamp(20px,5vw,56px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Jost,system-ui,sans-serif;font-weight:300;font-size:18px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-weight:200;line-height:1.08;letter-spacing:.02em}
+h2{font-size:clamp(34px,5vw,60px);text-transform:uppercase}
+h3{font-size:clamp(24px,2.4vw,30px);font-weight:300;letter-spacing:.01em}
+p{max-width:62ch}
+.logo{display:block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;font:inherit;font-weight:400;font-size:16px;letter-spacing:.06em;text-decoration:none;cursor:pointer;border:1px solid currentColor;transition:background .25s,color .25s}
+.btn-fill{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn-fill:hover{background:var(--rust);border-color:var(--rust)}
+.btn-line{background:transparent}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* шапка */
+.top{position:fixed;inset:0 0 auto;z-index:20;height:72px;display:flex;align-items:center;color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;width:100%;gap:24px}
+.top .logo{--m:url(../assets/logo-horizontal.svg);width:230px;height:20px}
+.top nav{display:flex;gap:30px;font-size:15px;letter-spacing:.05em}
+.top nav a{text-decoration:none;opacity:.9}
+.top nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.top .btn{min-height:42px;padding:0 22px;font-size:14px}
+.top.solid{background:var(--paper);color:var(--olive);box-shadow:0 1px 0 rgba(68,48,41,.12)}
+.top.solid .btn{color:var(--olive)}
+.burger{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+.burger svg{width:26px;height:26px}
+
+/* первый экран */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,34,26,.42) 0%,rgba(40,34,26,.12) 45%,rgba(40,34,26,.55) 100%)}
+.hero-in{position:relative;z-index:1;padding:110px var(--pad) 70px;display:flex;flex-direction:column;align-items:center}
+.hero .logo{--m:url(../assets/logo-main.svg);width:min(400px,74vw);aspect-ratio:191/95.6;color:#f3ede0}
+.hero h1{margin-top:34px;font-size:clamp(18px,2vw,22px);font-weight:300;letter-spacing:.14em;text-transform:uppercase;max-width:30ch}
+.hero p{margin:14px auto 0;font-size:18px;opacity:.92;max-width:44ch}
+.hero .acts{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.hero .btn-line{color:#fff}
+
+/* концепция */
+.intro{padding:clamp(80px,11vw,150px) 0}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,7vw,110px);align-items:center}
+.intro h2{color:var(--olive)}
+.intro p{margin-top:22px;color:var(--muted)}
+.intro .stars{width:96px;height:22px;margin-top:34px;--m:url(../assets/stars.svg);color:var(--gold)}
+.arch{position:relative;padding:14px}
+.arch::before{content:"";position:absolute;inset:0;border:1px solid var(--gold);border-radius:999px 999px 0 0}
+.arch img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0}
+.intro .arch img{object-position:50% 40%}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;padding-top:28px;border-top:1px solid rgba(174,138,91,.45)}
+.facts b{display:block;font-weight:200;font-size:40px;line-height:1;color:var(--olive)}
+.facts span{font-size:15px;color:var(--muted);line-height:1.4;display:block;margin-top:8px}
+
+/* номера */
+.rooms{padding:clamp(70px,9vw,120px) 0;background:var(--cream)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:52px}
+.head h2{color:var(--olive)}
+.head p{color:var(--muted);max-width:42ch}
+.rooms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.room .arch img{aspect-ratio:4/5}
+.room h3{margin-top:26px;color:var(--brown)}
+.room p{margin-top:10px;color:var(--muted);font-size:17px}
+.room .meta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(174,138,91,.45)}
+.room .price{font-size:20px;color:var(--olive);font-weight:400}
+.room .meta a{font-size:15px;letter-spacing:.05em;color:var(--rust);text-underline-offset:6px}
+
+/* спа */
+.spa{background:var(--olive);color:#efe9dc;padding:clamp(80px,10vw,140px) 0;position:relative;overflow:hidden}
+.spa .branch{position:absolute;right:-60px;top:40px;width:420px;aspect-ratio:172/137;color:rgba(227,219,199,.08);--m:url(../assets/branch.svg)}
+.spa .wrap{position:relative}
+.spa h2{color:#ece4d2;max-width:12ch}
+.spa-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);margin-top:56px;align-items:start}
+.spa-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.spa-photos img{width:100%;height:100%;object-fit:cover}
+.spa-photos .big{grid-column:1/3;aspect-ratio:16/10}
+.spa-photos .sm{aspect-ratio:1}
+.spa-list{list-style:none;padding:0}
+.spa-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:22px 0;border-bottom:1px solid rgba(227,219,199,.22)}
+.spa-list li:first-child{border-top:1px solid rgba(227,219,199,.22)}
+.spa-list h3{font-size:24px;color:#f3ede0}
+.spa-list p{margin-top:6px;font-size:16px;color:rgba(239,233,220,.75)}
+.spa-list .tag{font-size:14px;color:var(--gold-l);white-space:nowrap;padding-top:6px}
+.spa .btn{margin-top:40px;color:#efe9dc}
+
+/* домики */
+.houses{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--terra);color:#f6eee4}
+.houses .ph{min-height:560px;position:relative}
+.houses .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.houses .txt{padding:clamp(56px,7vw,110px) var(--pad);display:flex;flex-direction:column;justify-content:center}
+.houses h2{color:#f8efe3}
+.houses p{margin-top:22px;color:rgba(246,238,228,.88)}
+.houses ul{margin-top:26px;padding-left:20px;color:#f6eee4}
+.houses li{margin-top:6px}
+
+/* события */
+.events{padding:clamp(80px,10vw,140px) 0}
+.events-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px)}
+.ev img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.ev h3{margin-top:22px;color:var(--brown)}
+.ev p{margin-top:8px;font-size:17px;color:var(--muted)}
+
+/* бронь */
+.book{background:var(--cream);padding:clamp(80px,10vw,130px) 0}
+.book .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,100px);align-items:start}
+.book h2{color:var(--olive)}
+.book .lead{margin-top:20px;color:var(--muted)}
+.book .round{--m:url(../assets/logo-emblem.svg);width:150px;aspect-ratio:1;color:var(--gold);margin-top:44px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 18px;background:var(--paper);padding:clamp(26px,4vw,44px);border-radius:4px}
+label{display:flex;flex-direction:column;gap:8px;font-size:14px;letter-spacing:.04em;color:var(--muted)}
+input,select{font:inherit;font-size:17px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(68,48,41,.35);padding:10px 0;border-radius:0;min-height:46px}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.full{grid-column:1/3}
+.agree{flex-direction:row;align-items:flex-start;gap:12px;font-size:14px;line-height:1.5;letter-spacing:0}
+.agree input{min-height:auto;width:18px;height:18px;margin-top:2px;accent-color:var(--olive)}
+form .btn{justify-self:start}
+.note{font-size:15px;color:var(--olive);display:none}
+.note.on{display:block}
+
+/* подвал */
+footer{background:var(--olive-d);color:rgba(239,233,220,.85);padding:72px 0 34px;font-size:16px}
+footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+footer .logo{--m:url(../assets/logo-main.svg);width:210px;aspect-ratio:191/95.6;color:var(--gold-l)}
+footer h4{font-weight:400;font-size:15px;letter-spacing:.08em;color:var(--gold-l);margin-bottom:12px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid rgba(239,233,220,.16);font-size:14px;color:rgba(239,233,220,.6)}
+
+/* одно появление: только первый экран */
+.js .hero-in>*{opacity:0;transform:translateY(14px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.js .hero-in>*:nth-child(2){animation-delay:.25s}.js .hero-in>*:nth-child(3){animation-delay:.4s}.js .hero-in>*:nth-child(4){animation-delay:.55s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .hero-in>*{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+
+@media (max-width:980px){
+  .top nav{display:none}.burger{display:inline-flex;align-items:center;justify-content:center}
+  .top .btn{display:none}
+  .top.open nav{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--paper);color:var(--olive);padding:20px var(--pad) 28px;gap:18px;font-size:18px;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+  .top.open{background:var(--paper);color:var(--olive)}
+  .intro .wrap,.spa-grid,.book .wrap,.houses{grid-template-columns:1fr}
+  .intro .arch{max-width:460px}
+  .head{flex-direction:column;align-items:flex-start}
+  .houses .ph{min-height:420px}
+  .events-grid{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .top .logo{width:190px;height:17px}
+  .rooms-grid,.events-grid,form{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .facts b{font-size:32px}
+  .houses .ph{min-height:320px}
+  .spa .branch{width:260px;right:-80px}
+  footer .cols{grid-template-columns:1fr}
+}
+</style>
+<style id="rr-css">/* Плашка студии RedRitmo: одна и та же на всех сайтах. Фон прозрачный, тонкая рамка, красный только знак */a.rrS.rrS.rrS{all:unset;box-sizing:border-box;display:inline-block;width:204px;max-width:100%;position:relative;vertical-align:middle;justify-self:start;align-self:center;flex:none;line-height:0;margin:8px 0;border-radius:11px;cursor:pointer;--rrt:#17171a;-webkit-tap-highlight-color:transparent}a.rrS.rrS.rrS.w{--rrt:#fff}a.rrS.rrS.rrS svg{all:unset;display:block;width:100%;height:auto;pointer-events:none}a.rrS.rrS.rrS :is(circle,path,g){stroke:none;opacity:1}a.rrS.rrS.rrS .f{stroke-width:1;stroke-opacity:.26;transition:stroke-opacity .2s}a.rrS.rrS.rrS .h{all:unset;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;font-size:12px;line-height:1}a.rrS.rrS.rrS:focus-visible{outline:2px solid #d31f37;outline-offset:3px}@media(hover:hover){a.rrS.rrS.rrS:hover .f{stroke-opacity:.75}}@media print{a.rrS.rrS.rrS{display:none}}</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#" aria-label="Кантри Лаунж, на главную"><span class="logo" aria-hidden="true"></span></a>
+    <nav aria-label="Разделы">
+      <a href="#hotel">Об отеле</a><a href="#rooms">Номера</a><a href="#spa">Спа</a><a href="#houses">Домики</a><a href="#events">События</a><a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn btn-line" href="#book">Забронировать</a>
+    <button class="burger" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <picture><source media="(max-width:700px)" srcset="../assets/img/field-m.webp"><img src="../assets/img/field.webp" alt="Туманное поле на рассвете под Вязьмой" fetchpriority="high"></picture>
+  <div class="hero-in">
+    <span class="logo" role="img" aria-label="Кантри Лаунж. Спа-отель"></span>
+    <h1>Бутик-спа отель в английском особняке в Вязьме</h1>
+    <p>Тишина, спа и завтраки на свежем воздухе в трёх часах от Москвы.</p>
+    <div class="acts"><a class="btn btn-fill" href="#book">Забронировать</a><a class="btn btn-line" href="#rooms">Смотреть номера</a></div>
+  </div>
+</section>
+
+<section class="intro" id="hotel">
+  <div class="wrap">
+    <div>
+      <h2>Особняк, где замедляется время</h2>
+      <p>Высокие потолки, лепнина и мягкий естественный свет. Интерьер не отвлекает, а помогает выдохнуть: здесь легко переключиться на спокойный ритм и вспомнить о себе.</p>
+      <p>Отель камерный. Небольшое количество номеров и деликатный сервис дают ощущение приватности, как в загородном доме у друзей.</p>
+      <div class="facts">
+        <div><b>12</b><span>номеров в особняке</span></div>
+        <div><b>6</b><span>спа-ритуалов, от хамама до бани на дровах</span></div>
+        <div><b>3 ч</b><span>от Москвы по трассе М-1</span></div>
+      </div>
+      <span class="logo stars" aria-hidden="true"></span>
+    </div>
+    <div class="arch"><img src="../assets/img/facade-m.webp" srcset="../assets/img/facade-m.webp 900w, ../assets/img/facade.webp 1920w" sizes="(max-width:980px) 90vw, 45vw" alt="Фасад особняка Кантри Лаунж с куполом и садом" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="rooms" id="rooms">
+  <div class="wrap">
+    <div class="head"><h2>Номера</h2><p>Номера в основном здании особняка: современная классика, спокойные цвета и тишина, которую не хочется нарушать.</p></div>
+    <div class="rooms-grid">
+      <article class="room">
+        <div class="arch"><img src="../assets/img/room-std-m.webp" alt="Стандартный номер под мансардной крышей с мягким изголовьем" loading="lazy"></div>
+        <h3>Стандартный номер</h3>
+        <p>Светлый номер под скатом крыши с большой кроватью для двоих.</p>
+        <div class="meta"><span class="price">от 8 000 ₽ за ночь</span><a href="#book">Выбрать даты</a></div>
+      </article>
+      <article class="room">
+        <div class="arch"><img src="../assets/img/room-lux-m.webp" alt="Люкс с аркой и широкой кроватью" loading="lazy"></div>
+        <h3>Люкс для молодожёнов</h3>
+        <p>Просторный номер с аркой и зоной отдыха. Хорош для свадебной ночи и годовщин.</p>
+        <div class="meta"><span class="price">от 10 000 ₽ за ночь</span><a href="#book">Выбрать даты</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="spa" id="spa">
+  <span class="logo branch" aria-hidden="true"></span>
+  <div class="wrap">
+    <h2>Спа, ради которого приезжают</h2>
+    <div class="spa-grid">
+      <div class="spa-photos">
+        <img class="big" src="../assets/img/pool-m.webp" alt="Гостья отдыхает у бортика бассейна" loading="lazy">
+        <img class="sm" src="../assets/img/massage-m.webp" alt="Мастер готовит стол для массажа" loading="lazy">
+        <img class="sm" src="../assets/img/stones-m.webp" alt="Камни банной печи" loading="lazy">
+      </div>
+      <div>
+        <ul class="spa-list">
+          <li><div><h3>Бассейн</h3><p>Неспешное плавание и отдых у воды.</p></div></li>
+          <li><div><h3>Хамам и сауна</h3><p>Мягкий пар, травяной чай и покой после.</p></div></li>
+          <li><div><h3>Русская баня на дровах</h3><p>Настоящий жар, веники и отдых в саду.</p></div></li>
+          <li><div><h3>Массаж и лечебные ванны</h3><p>Расслабляющий массаж и ванны, после которых хочется только спать.</p></div></li>
+        </ul>
+        <a class="btn btn-line" href="#book">Записаться в спа</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="houses" id="houses">
+  <div class="ph"><img src="../assets/img/field-bed-m.webp" srcset="../assets/img/field-bed-m.webp 900w, ../assets/img/field-bed.webp 1608w" sizes="(max-width:980px) 100vw, 50vw" alt="Белое бельё на летнем лугу в тумане" loading="lazy"></div>
+  <div class="txt">
+    <h2>Домики в саду</h2>
+    <p>Немного в стороне от особняка стоят отдельные уютные домики. Здесь удобно отдыхать семьёй или компанией друзей и тем, кто особенно ценит приватность.</p>
+    <p>Баня, бассейн и спа особняка — в нескольких минутах пешком через сад.</p>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="wrap">
+    <div class="head"><h2>Поводы приехать</h2><p>Организуем трансфер, экскурсии по Вязьме и в красивые места на природе, рыбалку.</p></div>
+    <div class="events-grid">
+      <article class="ev"><img src="../assets/img/robe-m.webp" alt="Гостья в халате пьёт кофе в постели" loading="lazy"><h3>Выходные за городом</h3><p>Два дня без суеты: спа, прогулки и долгие завтраки.</p></article>
+      <article class="ev"><img src="../assets/img/lobby-m.webp" alt="Гостиная особняка с лепниной и люстрой" loading="lazy"><h3>Свадьбы и торжества</h3><p>Церемония в особняке, фотосессия в саду и люкс для молодожёнов.</p></article>
+      <article class="ev"><img src="../assets/img/meadow-m.webp" alt="Солнце сквозь деревья на лесной поляне" loading="lazy"><h3>Отдых компанией</h3><p>Отдельные домики, баня на дровах и вечер для своих.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div>
+      <h2>Забронировать</h2>
+      <p class="lead">Оставьте даты, и менеджер свяжется с вами: подтвердит номер и расскажет про спа-программы.</p>
+      <span class="logo round" aria-hidden="true"></span>
+    </div>
+    <form id="f" novalidate>
+      <label>Заезд<input type="date" name="in" required></label>
+      <label>Выезд<input type="date" name="out" required></label>
+      <label>Гостей<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 и больше</option></select></label>
+      <label>Где жить<select name="type"><option>Стандартный номер</option><option>Люкс для молодожёнов</option><option>Домик в саду</option><option>Пока не знаю</option></select></label>
+      <label>Имя<input name="name" autocomplete="name" required></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label class="agree full"><input type="checkbox" required> Согласен на обработку персональных данных</label>
+      <button class="btn btn-fill full" type="submit">Отправить заявку</button>
+      <p class="note full" id="note" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="cols">
+      <div><span class="logo" role="img" aria-label="Кантри Лаунж. Спа-отель"></span></div>
+      <div><h4>Адрес</h4><p>Смоленская область, г. Вязьма</p><p style="margin-top:8px">Трансфер из Москвы и Смоленска по запросу</p></div>
+      <div><h4>Разделы</h4><p><a href="#rooms">Номера</a><br><a href="#spa">Спа</a><br><a href="#houses">Домики в саду</a><br><a href="#book">Бронирование</a></p></div>
+    </div>
+    <div class="bottom"><span>© 2026 Кантри Лаунж. Спа-отель</span><a class="rrS w" href="https://redritmo.com/?utm_source=client_site&amp;utm_medium=badge&amp;utm_campaign=country-lounge" target="_blank" rel="noopener"><svg viewBox="0 0 204 42" width="204" height="42" aria-hidden="true"><rect class="f" x=".5" y=".5" width="203" height="41" rx="10.5" style="fill:none;stroke:var(--rrt)"/><g class="m" style="fill:#d31f37"><circle cx="22" cy="21" r="12"/><path style="fill:#fff" fill-rule="evenodd" transform="matrix(.156 0 -.01366 .156 15.506 13.2)" d="M4 7H60C80.5 7 92 18.5 92 34.3C92 49.2 83 58.9 69.5 61.8L99 93H62L33 62.5V93H4V56L57 38H4Z"/></g><path style="fill:var(--rrt)" transform="translate(43 26.2)" d="M5.6 .1Q4 .1 2.9 -.6Q1.8 -1.3 1.2 -2.5Q.7 -3.7 .7 -5.3Q.7 -6.9 1.2 -8.1Q1.8 -9.3 2.9 -10Q4 -10.7 5.6 -10.7Q6.8 -10.7 7.7 -10.3Q8.6 -10 9.1 -9.3Q9.7 -8.6 9.9 -7.6H8.3Q8.1 -8.4 7.4 -8.8Q6.7 -9.3 5.6 -9.3Q4.4 -9.3 3.7 -8.7Q3 -8.2 2.6 -7.3Q2.3 -6.4 2.3 -5.3Q2.3 -4.3 2.6 -3.4Q3 -2.4 3.7 -1.9Q4.5 -1.3 5.7 -1.3Q6.4 -1.3 6.9 -1.5Q7.5 -1.7 7.9 -2.1Q8.2 -2.5 8.4 -3H10Q9.8 -2 9.2 -1.3Q8.6 -.6 7.7 -.3Q6.8 .1 5.6 .1ZM10.8 2.4V-1.4Q11.2 -1.4 11.5 -1.6Q11.8 -1.8 11.9 -2.2Q12.1 -2.5 12.1 -3Q12.2 -3.4 12.3 -3.8Q12.4 -4.5 12.4 -5.2Q12.4 -5.9 12.4 -6.4Q12.4 -6.8 12.4 -7.1Q12.4 -7.5 12.4 -7.9H18.3V-1.4H19.3V2.4H17.8V0H12.3V2.4ZM16.7 -1.4V-6.5H13.8Q13.8 -5.9 13.8 -5.2Q13.8 -4.5 13.8 -3.9Q13.7 -3.5 13.7 -3.1Q13.7 -2.6 13.5 -2.2Q13.4 -1.7 13.1 -1.4ZM23.9 .1Q22.6 .1 21.8 -.4Q20.9 -.9 20.5 -1.8Q20.1 -2.7 20.1 -3.9Q20.1 -5.1 20.5 -6Q21 -7 21.8 -7.5Q22.7 -8 23.9 -8Q24.7 -8 25.4 -7.7Q26.1 -7.4 26.5 -6.8Q27 -6.2 27.2 -5.5Q27.4 -4.8 27.4 -4Q27.4 -3.9 27.4 -3.7Q27.4 -3.6 27.4 -3.4H21.6Q21.7 -2.8 22 -2.3Q22.2 -1.8 22.7 -1.5Q23.2 -1.2 23.9 -1.2Q24.3 -1.2 24.6 -1.3Q25 -1.4 25.3 -1.7Q25.6 -1.9 25.7 -2.2H27.3Q27.1 -1.4 26.6 -.9Q26.1 -.4 25.4 -.2Q24.6 .1 23.9 .1ZM25.9 -4.6Q25.9 -5.2 25.6 -5.7Q25.3 -6.1 24.9 -6.4Q24.4 -6.7 23.8 -6.7Q23.1 -6.7 22.7 -6.4Q22.2 -6.1 22 -5.6Q21.7 -5.2 21.7 -4.6ZM28.1 -1.4Q28.5 -1.4 28.8 -1.6Q29.1 -1.9 29.2 -2.3Q29.4 -2.7 29.4 -3.1Q29.5 -3.6 29.5 -3.9Q29.5 -4.6 29.6 -5.3Q29.6 -6 29.6 -6.6Q29.6 -7.3 29.6 -7.9H35.4V0H33.8V-6.5H31.1Q31.1 -6 31.1 -5.5Q31 -5 31 -4.5Q31 -4 31 -3.6Q30.9 -3.1 30.9 -2.6Q30.8 -2.1 30.7 -1.7Q30.5 -1.2 30.3 -.9Q30 -.4 29.5 -.2Q29 0 28.1 0ZM39.7 .1Q39.1 .1 38.6 -.1Q38.1 -.2 37.7 -.5Q37.3 -.8 37.1 -1.2Q36.8 -1.7 36.8 -2.3Q36.8 -3 37.1 -3.5Q37.4 -3.9 37.8 -4.2Q38.3 -4.5 38.9 -4.6Q39.5 -4.7 40.2 -4.7H42.1Q42.1 -5.3 41.9 -5.7Q41.7 -6.2 41.4 -6.4Q41 -6.7 40.3 -6.7Q40 -6.7 39.6 -6.6Q39.3 -6.5 39.1 -6.3Q38.8 -6.1 38.7 -5.8H37.1Q37.2 -6.4 37.5 -6.8Q37.9 -7.2 38.3 -7.5Q38.8 -7.8 39.3 -7.9Q39.9 -8 40.5 -8Q41.6 -8 42.3 -7.6Q43 -7.1 43.3 -6.3Q43.6 -5.4 43.6 -4.3V0H42.3L42.2 -1Q41.9 -.5 41.4 -.3Q41 -.1 40.5 0Q40.1 .1 39.7 .1ZM39.9 -1.2Q40.6 -1.2 41.1 -1.4Q41.5 -1.7 41.8 -2.1Q42.1 -2.6 42.1 -3.2V-3.5H40.3Q39.9 -3.5 39.6 -3.5Q39.2 -3.4 39 -3.3Q38.7 -3.2 38.5 -3Q38.4 -2.8 38.4 -2.4Q38.4 -2 38.6 -1.7Q38.8 -1.5 39.1 -1.3Q39.5 -1.2 39.9 -1.2ZM45.3 0V-7.9H46.9V-4.6H50.5V-7.9H52.1V0H50.5V-3.2H46.9V0ZM57.3 .1Q56.1 .1 55.2 -.4Q54.4 -.9 53.9 -1.8Q53.5 -2.7 53.5 -3.9Q53.5 -5.2 53.9 -6.1Q54.4 -7 55.2 -7.5Q56.1 -8 57.3 -8Q58.6 -8 59.4 -7.5Q60.3 -7 60.7 -6.1Q61.2 -5.1 61.2 -3.9Q61.2 -2.7 60.7 -1.8Q60.3 -.9 59.4 -.4Q58.6 .1 57.3 .1ZM57.3 -1.3Q58.1 -1.3 58.6 -1.7Q59.1 -2 59.4 -2.6Q59.6 -3.2 59.6 -3.9Q59.6 -4.7 59.4 -5.3Q59.1 -5.9 58.6 -6.2Q58.1 -6.6 57.3 -6.6Q56.5 -6.6 56 -6.2Q55.5 -5.9 55.3 -5.3Q55 -4.7 55 -3.9Q55 -3.2 55.3 -2.6Q55.5 -2 56 -1.7Q56.5 -1.3 57.3 -1.3ZM66.6 0V-7.9H69.9Q70.4 -7.9 70.9 -7.8Q71.4 -7.8 71.9 -7.6Q72.3 -7.3 72.5 -7Q72.8 -6.6 72.8 -5.9Q72.8 -5.5 72.7 -5.2Q72.6 -4.9 72.4 -4.7Q72.1 -4.4 71.8 -4.3Q72.6 -4.1 72.9 -3.6Q73.2 -3.1 73.2 -2.4Q73.2 -1.7 73 -1.3Q72.7 -.8 72.3 -.6Q71.9 -.3 71.4 -.1Q70.9 0 70.4 0ZM68.1 -1.3H70.1Q70.5 -1.3 70.9 -1.4Q71.2 -1.5 71.5 -1.7Q71.7 -2 71.7 -2.4Q71.7 -2.8 71.5 -3Q71.3 -3.2 71 -3.3Q70.7 -3.4 70.4 -3.4Q70.1 -3.4 69.8 -3.4H68.1ZM68.1 -4.6H69.3Q69.6 -4.6 69.9 -4.6Q70.3 -4.7 70.6 -4.8Q70.9 -4.9 71.1 -5.1Q71.3 -5.3 71.3 -5.6Q71.3 -6.1 71 -6.3Q70.8 -6.5 70.4 -6.5Q70.1 -6.6 69.7 -6.6H68.1ZM78.8 0V-10.6H83.1Q83.9 -10.6 84.6 -10.5Q85.4 -10.3 85.9 -9.9Q86.5 -9.6 86.9 -8.9Q87.2 -8.2 87.2 -7.2Q87.2 -6.4 87 -5.8Q86.7 -5.2 86.2 -4.8Q85.7 -4.3 85 -4.1L87.4 0H85L82.9 -3.7H81V0ZM81 -5.6H83Q83.4 -5.6 83.8 -5.7Q84.2 -5.8 84.5 -6Q84.7 -6.2 84.9 -6.5Q85.1 -6.8 85.1 -7.2Q85.1 -7.8 84.8 -8.1Q84.6 -8.4 84.1 -8.5Q83.7 -8.6 83.1 -8.6H81ZM92.2 .1Q90.9 .1 90.1 -.4Q89.2 -.9 88.7 -1.8Q88.3 -2.7 88.3 -3.9Q88.3 -5.1 88.8 -6.1Q89.2 -7 90.1 -7.5Q91 -8 92.2 -8Q93.1 -8 93.8 -7.7Q94.5 -7.4 94.9 -6.9Q95.4 -6.4 95.6 -5.6Q95.9 -4.9 95.8 -4.1Q95.8 -3.9 95.8 -3.7Q95.8 -3.5 95.8 -3.3H90.4Q90.4 -2.9 90.6 -2.5Q90.8 -2.1 91.2 -1.9Q91.6 -1.7 92.2 -1.7Q92.5 -1.7 92.8 -1.8Q93.2 -1.8 93.4 -2Q93.6 -2.2 93.7 -2.4H95.8Q95.6 -1.6 95 -1Q94.5 -.4 93.8 -.2Q93 .1 92.2 .1ZM93.8 -4.8Q93.8 -5.2 93.6 -5.5Q93.4 -5.9 93.1 -6.1Q92.7 -6.3 92.1 -6.3Q91.6 -6.3 91.2 -6.1Q90.8 -5.9 90.6 -5.5Q90.4 -5.2 90.4 -4.8ZM100.3 .1Q99.1 .1 98.3 -.4Q97.5 -1 97.1 -1.9Q96.7 -2.8 96.7 -4Q96.7 -5.1 97.2 -6.1Q97.6 -7 98.4 -7.5Q99.2 -8 100.5 -8Q100.9 -8 101.3 -7.9Q101.7 -7.8 102.1 -7.7Q102.4 -7.5 102.7 -7.2V-10.6H104.8V0H102.7L102.7 -.9Q102.4 -.5 102.1 -.3Q101.7 -.1 101.2 0Q100.8 .1 100.3 .1ZM100.7 -1.8Q101.4 -1.8 101.8 -2.1Q102.3 -2.4 102.5 -2.9Q102.7 -3.4 102.7 -4Q102.7 -4.6 102.5 -5Q102.3 -5.5 101.8 -5.8Q101.4 -6.1 100.7 -6.1Q100 -6.1 99.6 -5.8Q99.2 -5.5 99 -5Q98.8 -4.5 98.8 -3.9Q98.8 -3.5 98.9 -3.1Q99 -2.7 99.3 -2.4Q99.5 -2.1 99.9 -2Q100.2 -1.8 100.7 -1.8ZM106.6 0V-10.6H110.8Q111.6 -10.6 112.4 -10.5Q113.1 -10.3 113.7 -9.9Q114.3 -9.6 114.6 -8.9Q114.9 -8.2 114.9 -7.2Q114.9 -6.4 114.7 -5.8Q114.4 -5.2 113.9 -4.8Q113.4 -4.3 112.8 -4.1L115.1 0H112.7L110.6 -3.7H108.7V0ZM108.7 -5.6H110.7Q111.2 -5.6 111.5 -5.7Q111.9 -5.8 112.2 -6Q112.5 -6.2 112.6 -6.5Q112.8 -6.8 112.8 -7.2Q112.8 -7.8 112.6 -8.1Q112.3 -8.4 111.9 -8.5Q111.4 -8.6 110.8 -8.6H108.7ZM116.5 0V-7.9H118.6V0ZM117.5 -8.7Q116.9 -8.7 116.6 -9.1Q116.2 -9.4 116.2 -10Q116.2 -10.5 116.6 -10.9Q117 -11.3 117.5 -11.3Q118 -11.3 118.4 -10.9Q118.8 -10.6 118.8 -10Q118.8 -9.4 118.4 -9.1Q118.1 -8.7 117.5 -8.7ZM123.5 0Q122.5 0 121.9 -.2Q121.3 -.5 121 -1.1Q120.7 -1.6 120.7 -2.6V-6H119.5V-7.9H120.7V-10H122.8V-7.9H124.5V-6H122.8V-2.9Q122.8 -2.4 122.9 -2.2Q123.1 -1.9 123.7 -1.9H124.4V0ZM125.4 0V-7.9H127.3L127.5 -7Q127.8 -7.4 128.2 -7.7Q128.5 -7.9 128.9 -8Q129.3 -8 129.6 -8Q130.3 -8 130.8 -7.8Q131.4 -7.5 131.7 -6.9Q132 -7.3 132.4 -7.6Q132.8 -7.8 133.2 -7.9Q133.6 -8 134 -8Q135 -8 135.5 -7.6Q136.1 -7.3 136.3 -6.6Q136.6 -5.9 136.6 -5V0H134.5V-4.5Q134.5 -4.7 134.5 -5Q134.4 -5.3 134.3 -5.5Q134.2 -5.8 134 -6Q133.8 -6.1 133.4 -6.1Q133 -6.1 132.8 -6Q132.5 -5.8 132.4 -5.5Q132.2 -5.2 132.1 -4.9Q132.1 -4.6 132.1 -4.3V0H130V-4.5Q130 -4.7 129.9 -5Q129.9 -5.3 129.8 -5.5Q129.7 -5.8 129.5 -6Q129.2 -6.1 128.8 -6.1Q128.3 -6.1 128 -5.8Q127.7 -5.5 127.6 -5Q127.5 -4.6 127.5 -4.2V0ZM141.7 .1Q140.5 .1 139.6 -.4Q138.7 -.9 138.2 -1.8Q137.7 -2.7 137.7 -3.9Q137.7 -5.2 138.2 -6.1Q138.7 -7 139.6 -7.5Q140.5 -8 141.7 -8Q142.9 -8 143.8 -7.5Q144.7 -7 145.2 -6.1Q145.7 -5.2 145.7 -3.9Q145.7 -2.7 145.2 -1.8Q144.7 -.9 143.8 -.4Q142.9 .1 141.7 .1ZM141.7 -1.8Q142.4 -1.8 142.8 -2.1Q143.2 -2.4 143.4 -2.9Q143.6 -3.4 143.6 -3.9Q143.6 -4.5 143.4 -5Q143.2 -5.5 142.8 -5.8Q142.4 -6.1 141.7 -6.1Q141 -6.1 140.6 -5.8Q140.2 -5.5 140 -5Q139.8 -4.5 139.8 -3.9Q139.8 -3.4 140 -2.9Q140.2 -2.4 140.6 -2.1Q141 -1.8 141.7 -1.8Z"/></svg><span class="h">Сделано в RedRitmo</span></a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var top=document.getElementById('top'),b=top.querySelector('.burger');
+  function s(){top.classList.toggle('solid',scrollY>40)}s();addEventListener('scroll',s,{passive:true});
+  b.addEventListener('click',function(){var o=top.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  top.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){top.classList.remove('open');b.setAttribute('aria-expanded',false)})});
+  var f=document.getElementById('f'),n=document.getElementById('note');
+  f.addEventListener('submit',function(e){e.preventDefault();n.classList.add('on');
+    n.textContent=f.checkValidity()?'Это макет дизайна: заявки начнут приходить после запуска сайта.':'Заполните даты, имя, телефон и отметьте согласие.'});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1650">
+<title>Татьяна Морозова — дизайн-система и первый экран</title>
+<meta name="robots" content="noindex">
+<style>
+
+@font-face{font-family:"Cormorant Garamond";font-weight:400;font-style:normal;src:url(fonts/cormorant-garamond-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-weight:400;font-style:normal;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;src:url(fonts/cormorant-garamond-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;src:url(fonts/cormorant-garamond-cyrillic-500-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:normal;src:url(fonts/cormorant-garamond-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:normal;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2116}
+@font-face{font-family:"Manrope";font-weight:400;src:url(fonts/manrope-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Manrope";font-weight:400;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2116}
+@font-face{font-family:"Manrope";font-weight:500;src:url(fonts/manrope-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Manrope";font-weight:500;src:url(fonts/manrope-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2116}
+@font-face{font-family:"Manrope";font-weight:600;src:url(fonts/manrope-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Manrope";font-weight:600;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2116}
+
+
+:root{
+  --graphite:#1A1A1A; --gold:#D4AF37; --ivory:#F8F4E9;
+  --ink-2:#5C5A55; --ivory-deep:#ECE9E1; --line:#DAD6CC; --ochre:#A8862A;
+  --night:#121211; --night-line:rgba(212,175,55,.38); --ivory-70:rgba(248,244,233,.72);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",Arial,sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E4E2DD;font-family:var(--sans);color:var(--graphite);width:1650px;padding:80px 105px 120px;-webkit-font-smoothing:antialiased}
+.frame-label{font:500 13px/16px var(--sans);color:#7A7872;margin:0 0 12px;letter-spacing:.02em}
+.frame{background:var(--ivory);position:relative;overflow:hidden}
+.frame.dark{background:var(--night);color:var(--ivory)}
+.block{margin-bottom:96px}
+.pair{display:flex;gap:60px;align-items:flex-start}
+.photo{background-color:#B9AE98;background-size:cover;background-position:center}
+.dark .photo{background-color:#2A2926}
+
+/* общие */
+.eyebrow{display:flex;align-items:center;gap:16px;font:600 12px/16px var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.eyebrow::before{content:"";width:48px;height:1px;background:var(--gold)}
+.eyebrow.center::after{content:"";width:48px;height:1px;background:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 32px;font:500 15px/20px var(--sans);letter-spacing:.02em;white-space:nowrap}
+.btn-primary{background:var(--graphite);color:var(--ivory)}
+.btn-primary.hover{background:#000}
+.btn-light{background:var(--ivory);color:var(--graphite)}
+.btn-secondary{border:1px solid var(--graphite);color:var(--graphite)}
+.btn-secondary.hover{background:var(--graphite);color:var(--ivory)}
+.link{display:inline-flex;align-items:center;gap:10px;font:500 15px/20px var(--sans);padding-bottom:6px;border-bottom:1px solid var(--gold);white-space:nowrap}
+.roman{font:500 italic 28px/1 var(--serif);color:var(--ochre)}
+.dark .roman{color:var(--gold)}
+h1 em,h2 em{font-style:normal}
+.a-text h1 em,.m h1 em,.pa-text h2 em{color:var(--ochre)}
+.brand{display:flex;flex-direction:column;gap:7px}
+.brand-sub{font:600 10px/12px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ink-2)}
+.dark .brand-sub{color:var(--ivory-70)}
+.b-nav .brand{align-items:center}
+.rect-wrap{position:relative;width:440px;height:600px;justify-self:end}
+.rect-line{position:absolute;left:24px;top:-24px;right:-24px;bottom:24px;border:1px solid var(--gold)}
+.rect{position:absolute;inset:0}
+.mono{position:absolute;font:600 640px/1 var(--serif);letter-spacing:-.06em;color:#EEEAE1;pointer-events:none;white-space:nowrap}
+.dark .mono{color:rgba(248,244,233,.03)}
+.t-mono{font:600 140px/1 var(--serif);letter-spacing:-.06em;color:#E3DFD5}
+
+/* ====== дизайн-система ====== */
+.ds{width:1440px;padding:96px 120px 120px}
+.ds-head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.ds-title{font:500 64px/68px var(--serif)}
+.ds-meta{font:400 15px/24px var(--sans);color:var(--ink-2);text-align:right}
+.ds-sec{display:grid;grid-template-columns:240px 1fr;gap:40px;padding:56px 0;border-bottom:1px solid var(--line)}
+.ds-sec:last-child{border-bottom:0;padding-bottom:0}
+.ds-sec h3{font:500 32px/38px var(--serif)}
+.ds-sec .note{font:400 14px/22px var(--sans);color:var(--ink-2);margin-top:12px}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.sw{border:1px solid var(--line);background:#fff}
+.sw .chip{height:150px}
+.sw .info{padding:20px 24px 24px;display:flex;flex-direction:column;gap:6px}
+.sw .name{font:500 22px/28px var(--serif)}
+.sw .hex{font:600 12px/16px var(--sans);letter-spacing:.14em;color:var(--ink-2)}
+.sw .role{font:400 14px/22px var(--sans);color:var(--ink-2)}
+.swatches.small{grid-template-columns:repeat(5,1fr);gap:16px;margin-top:24px}
+.swatches.small .chip{height:72px}
+.swatches.small .info{padding:16px 18px 18px}
+.swatches.small .name{font:500 18px/24px var(--serif)}
+.type-row{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
+.type-row:first-child{border-top:0;padding-top:0}
+.type-spec{font:500 12px/18px var(--sans);color:var(--ink-2)}
+.type-spec b{display:block;font-weight:600;color:var(--graphite);font-size:13px;margin-bottom:2px}
+.t-display{font:500 76px/78px var(--serif);letter-spacing:-.01em}
+.t-h2{font:500 52px/56px var(--serif)}
+.t-h3{font:500 34px/40px var(--serif)}
+.t-accent{font:500 italic 34px/40px var(--serif);color:var(--ochre)}
+.t-body-l{font:400 18px/30px var(--sans)}
+.t-body{font:400 16px/26px var(--sans)}
+.t-caption{font:600 12px/16px var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.row{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+.state{display:flex;flex-direction:column;gap:12px}
+.state>span{font:500 12px/16px var(--sans);color:var(--ink-2)}
+.on-dark{background:var(--night);padding:28px;display:flex;gap:28px;align-items:center}
+.on-dark .link{color:var(--ivory)}
+.space-list{display:flex;flex-direction:column;gap:14px}
+.space-item{display:flex;align-items:center;gap:24px}
+.space-item i{display:block;height:16px;background:var(--gold);opacity:.85}
+.space-item span{font:500 13px/16px var(--sans);color:var(--ink-2);width:220px}
+.grid-demo{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;height:120px}
+.grid-demo div{background:rgba(212,175,55,.14);border-left:1px solid rgba(212,175,55,.5);border-right:1px solid rgba(212,175,55,.5)}
+.orn{display:flex;gap:56px;align-items:flex-end}
+.orn-item{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.orn-item>span{font:500 12px/16px var(--sans);color:var(--ink-2)}
+.diamond{display:flex;align-items:center;gap:14px;width:200px}
+.diamond::before,.diamond::after{content:"";flex:1;height:1px;background:var(--gold)}
+.diamond i{width:7px;height:7px;border:1px solid var(--gold);transform:rotate(45deg)}
+.photos{display:grid;grid-template-columns:200px 200px 320px 1fr;gap:24px;align-items:end}
+.photos .photo{height:260px}
+.photos .ph-arch{border-radius:100px 100px 0 0}
+.photos p{font:400 14px/22px var(--sans);color:var(--ink-2);align-self:center}
+.voice{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.voice div{padding:24px;border:1px solid var(--line);background:#fff}
+.voice b{display:block;font:600 12px/16px var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+.voice p{font:500 22px/32px var(--serif)}
+.voice .no p{color:#9A958A;text-decoration:line-through;text-decoration-color:rgba(154,149,138,.5)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rule{padding:24px;border:1px solid var(--line);background:#fff}
+.rule .roman{font-size:24px}
+.rule p{font:400 15px/24px var(--sans);color:var(--ink-2);margin-top:12px}
+.rule b{display:block;font:500 22px/28px var(--serif);margin-top:8px}
+
+/* ====== вариант А · Галерея ====== */
+.hero{width:1440px;height:900px;padding:0 120px}
+.nav{height:96px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font:600 20px/24px var(--serif);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.menu{display:flex;gap:40px;font:500 14px/20px var(--sans)}
+.nav .link{font-size:14px;padding-bottom:4px}
+.a-body{position:relative;display:grid;grid-template-columns:660px 1fr;gap:60px;padding-top:72px}
+.a-text{display:flex;flex-direction:column;gap:30px;padding-top:28px}
+.a-text h1{font:500 80px/80px var(--serif);letter-spacing:-.015em}
+.lead{font:400 18px/30px var(--sans);color:var(--ink-2);max-width:560px}
+.cta{display:flex;align-items:center;gap:40px;margin-top:6px}
+.arch-wrap{position:relative;width:440px;height:600px;justify-self:end}
+.arch-line{position:absolute;inset:0;border:1px solid var(--gold);border-radius:220px 220px 0 0}
+.arch{position:absolute;left:20px;top:20px;right:20px;bottom:0;border-radius:200px 200px 0 0}
+.aud{z-index:1;position:absolute;left:120px;right:120px;bottom:0;height:128px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);background:var(--ivory)}
+.aud-item{display:flex;gap:24px;align-items:flex-start;padding:30px 48px 0 0}
+.aud-item+.aud-item{padding-left:48px;border-left:1px solid var(--line)}
+.aud-item b{display:flex;justify-content:space-between;align-items:baseline;font:500 26px/30px var(--serif);margin-bottom:8px}
+.aud-item b small{font:500 13px/16px var(--sans);letter-spacing:.04em;border-bottom:1px solid var(--gold);padding-bottom:3px}
+.aud-item p{font:400 14px/22px var(--sans);color:var(--ink-2)}
+.aud-item>div{flex:1}
+
+/* ====== вариант Б · Ювелирный дом ====== */
+.b{width:1440px;height:900px}
+.b-photo{position:absolute;inset:0}
+.b-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,17,.35) 0%,rgba(18,18,17,.15) 38%,rgba(18,18,17,.78) 80%,#121211 100%)}
+.b-frame{position:absolute;inset:28px;border:1px solid var(--night-line);pointer-events:none}
+.b-nav{position:relative;height:110px;margin:0 120px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid rgba(248,244,233,.14)}
+.b-nav .menu{gap:36px;color:var(--ivory-70)}
+.b-nav .logo{font-size:22px;color:var(--ivory)}
+.b-nav .link{justify-self:end;color:var(--ivory);font-size:14px;padding-bottom:4px}
+.b-body{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px;padding-top:104px}
+.b-body .eyebrow{color:var(--ivory)}
+.b-body h1{font:500 92px/90px var(--serif);letter-spacing:-.015em;max-width:980px;color:var(--ivory)}
+.b-body h1 em{color:var(--gold)}
+.b-body .lead{color:var(--ivory-70);max-width:620px;text-align:center}
+.b-body .cta{gap:40px;margin-top:10px}
+.b-body .link{color:var(--ivory)}
+.b-aud{position:absolute;left:120px;right:120px;bottom:40px;height:116px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--night-line)}
+.b-aud .aud-item b{color:var(--ivory)}
+.b-aud .aud-item b small{color:var(--ivory)}
+.b-aud .aud-item p{color:rgba(248,244,233,.6)}
+.b-aud .aud-item+.aud-item{border-left:1px solid var(--night-line)}
+
+
+.b .hero-ph{left:560px}
+.b .hero-sh{background:linear-gradient(90deg,#121211 0%,#121211 39%,rgba(18,18,17,.55) 56%,rgba(18,18,17,.08) 78%,rgba(18,18,17,.25) 100%)}
+.b .hero-sh2{background:linear-gradient(180deg,rgba(18,18,17,.35) 0%,rgba(18,18,17,0) 22%,rgba(18,18,17,0) 66%,#121211 88%)}
+.b .hero-left{align-items:flex-start;text-align:left;padding:96px 120px 0;width:860px}
+.b .hero-left h1{font-size:84px;line-height:84px;max-width:680px}
+.b .hero-left .lead{text-align:left;max-width:560px}
+
+
+.pd-photo{position:absolute;left:0;right:0;top:0;height:760px}
+.pd-line{position:absolute;left:96px;right:96px;top:760px;height:1px;background:var(--gold)}
+.pd-text{position:absolute;left:96px;right:96px;top:840px;display:flex;flex-direction:column;gap:30px}
+.pd-text .eyebrow{color:var(--ivory);font-size:18px;line-height:22px;letter-spacing:.2em}
+.pd-text .eyebrow::before{width:64px}
+.pd-text h2{font:500 68px/72px var(--serif);letter-spacing:-.01em;color:var(--ivory)}
+.pd-text h2 em{color:var(--gold)}
+.pd-foot{position:absolute;left:96px;right:96px;bottom:64px;display:flex;justify-content:space-between;align-items:flex-end;font:500 18px/22px var(--sans);letter-spacing:.16em;color:var(--ivory-70)}
+.pd-foot .logo{font-size:22px;color:var(--ivory)}
+.pd-foot .brand-sub{font-size:14px;line-height:16px}
+
+/* ====== телефоны ====== */
+.m{width:390px;height:844px;padding:0 20px}
+.m .nav{height:72px}
+.m .logo{font-size:15px;letter-spacing:.2em}
+.burger{width:28px;display:flex;flex-direction:column;gap:7px}
+.burger i{display:block;height:1px;background:currentColor}
+.m-body{display:flex;flex-direction:column;gap:22px;padding-top:36px}
+.m h1{font:500 44px/44px var(--serif);letter-spacing:-.015em}
+.m .lead{font-size:16px;line-height:26px}
+.m .btn{width:100%}
+.m .link{align-self:flex-start}
+.m .m-rect{width:310px;height:360px;justify-self:auto;margin:30px 0 0}
+.m .m-rect .rect-line{left:14px;top:-14px;right:-14px;bottom:14px}
+.m .arch-wrap{width:300px;height:380px;justify-self:auto;margin:14px auto 0}
+.m .arch-line{border-radius:150px 150px 0 0}
+.m .arch{left:14px;top:14px;right:14px;border-radius:136px 136px 0 0}
+.mb{width:390px;height:844px}
+.mb .b-photo{height:360px;bottom:auto}
+.mb .b-shade{background:linear-gradient(180deg,rgba(18,18,17,.45) 0%,rgba(18,18,17,.1) 22%,rgba(18,18,17,.6) 34%,#121211 43%)}
+.mb .b-frame{inset:12px}
+.mb-nav{position:relative;height:72px;margin:0 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(248,244,233,.14)}
+.mb-nav .logo{font-size:15px;letter-spacing:.2em;color:var(--ivory)}
+.mb-body{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;padding:300px 28px 0}
+.mb-body .eyebrow{color:var(--ivory);gap:12px;white-space:nowrap}.mb-body .eyebrow::before,.mb-body .eyebrow::after{width:24px}
+.mb-body h1{font:500 46px/46px var(--serif);letter-spacing:-.015em;color:var(--ivory)}
+.mb-body h1 em{color:var(--gold)}
+.mb-body .lead{font-size:16px;line-height:26px;color:var(--ivory-70);text-align:center}
+.mb-body .btn{width:100%}
+.mb-body .link{color:var(--ivory)}
+
+/* ====== посты ====== */
+.post{width:1080px;height:1350px}
+.pa-photo{position:absolute;left:0;right:0;top:0;height:700px}
+.pa-text{position:absolute;left:0;right:0;top:700px;bottom:0;padding:72px 96px 0;display:flex;flex-direction:column;gap:32px}
+.pa-text .eyebrow{font-size:18px;line-height:22px;letter-spacing:.2em}
+.pa-text .eyebrow::before{width:64px}
+.pa-text h2{font:500 76px/80px var(--serif);letter-spacing:-.01em}
+.post-foot{position:absolute;left:96px;right:96px;bottom:64px;display:flex;justify-content:space-between;align-items:center;font:500 18px/22px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding-top:28px;border-top:1px solid var(--line)}
+.post-foot .logo{font-size:22px;letter-spacing:.22em;text-transform:uppercase}
+.pb-photo{position:absolute;inset:0}
+.pb-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,17,.1) 0%,rgba(18,18,17,.35) 45%,rgba(18,18,17,.92) 75%,#121211 100%)}
+.pb-frame{position:absolute;inset:40px;border:1px solid var(--night-line)}
+.pb-text{position:absolute;left:120px;right:120px;bottom:230px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:36px}
+.pb-text .eyebrow{color:var(--ivory);font-size:18px;line-height:22px;letter-spacing:.2em}
+.pb-text .eyebrow::before,.pb-text .eyebrow::after{width:64px}
+.pb-text h2{font:500 92px/92px var(--serif);letter-spacing:-.015em;color:var(--ivory)}
+.pb-text h2 em{color:var(--gold)}
+.pb-foot{position:absolute;left:120px;right:120px;bottom:104px;display:flex;justify-content:center}
+.pb-foot .logo{font-size:22px;color:var(--ivory)}
+.pb-foot .brand-sub{font-size:15px;line-height:18px}
+</style>
+<style id="rr-css">/* Плашка студии RedRitmo: одна и та же на всех сайтах. Фон прозрачный, тонкая рамка, красный только знак */a.rrS.rrS.rrS{all:unset;box-sizing:border-box;display:inline-block;width:204px;max-width:100%;position:relative;vertical-align:middle;justify-self:start;align-self:center;flex:none;line-height:0;margin:8px 0;border-radius:11px;cursor:pointer;--rrt:#17171a;-webkit-tap-highlight-color:transparent}a.rrS.rrS.rrS.w{--rrt:#fff}a.rrS.rrS.rrS svg{all:unset;display:block;width:100%;height:auto;pointer-events:none}a.rrS.rrS.rrS :is(circle,path,g){stroke:none;opacity:1}a.rrS.rrS.rrS .f{stroke-width:1;stroke-opacity:.26;transition:stroke-opacity .2s}a.rrS.rrS.rrS .h{all:unset;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;font-size:12px;line-height:1}a.rrS.rrS.rrS:focus-visible{outline:2px solid #d31f37;outline-offset:3px}@media(hover:hover){a.rrS.rrS.rrS:hover .f{stroke-opacity:.75}}@media print{a.rrS.rrS.rrS{display:none}}</style>
+</head>
+<body>
+
+<!-- 1. ДИЗАЙН-СИСТЕМА -->
+<section class="block">
+  <div class="frame-label">01 · Дизайн-система</div>
+  <div class="frame ds" id="ds">
+    <div class="ds-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:20px">Татьяна Морозова · ИНТУИТ</div>
+        <div class="ds-title">Дизайн-система</div>
+      </div>
+      <div class="ds-meta">Неоклассика, холодный люкс · основная тема тёмная<br>Версия 2 · ноябрь 2026</div>
+    </div>
+
+    <div class="ds-sec">
+      <div><h3>Цвет</h3><p class="note">Золото — только линии в 1 px. Акцентное слово в заголовке — охрой. Заливки золотом не делаем.</p></div>
+      <div>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="background:#F8F4E9;border-bottom:1px solid var(--line)"></div><div class="info"><span class="name">Слоновая кость</span><span class="hex">#F8F4E9</span><span class="role">Фон, светлая тема</span></div></div>
+          <div class="sw"><div class="chip" style="background:#1A1A1A"></div><div class="info"><span class="name">Графит</span><span class="hex">#1A1A1A</span><span class="role">Текст, кнопки, тёмная тема</span></div></div>
+          <div class="sw"><div class="chip" style="background:#D4AF37"></div><div class="info"><span class="name">Благородное золото</span><span class="hex">#D4AF37</span><span class="role">Линии 1 px, акцент в заголовке</span></div></div>
+        </div>
+        <div class="swatches small">
+          <div class="sw"><div class="chip" style="background:#5C5A55"></div><div class="info"><span class="name">Графит 70</span><span class="hex">#5C5A55</span><span class="role">Второй текст</span></div></div>
+          <div class="sw"><div class="chip" style="background:#EFE7D6"></div><div class="info"><span class="name">Кость глубокая</span><span class="hex">#EFE7D6</span><span class="role">Подложки</span></div></div>
+          <div class="sw"><div class="chip" style="background:#E2D8C2"></div><div class="info"><span class="name">Линия</span><span class="hex">#E2D8C2</span><span class="role">Разделители</span></div></div>
+          <div class="sw"><div class="chip" style="background:#A8862A"></div><div class="info"><span class="name">Охра</span><span class="hex">#A8862A</span><span class="role">Цифры, мелкое</span></div></div>
+          <div class="sw"><div class="chip" style="background:#121211"></div><div class="info"><span class="name">Ночь</span><span class="hex">#121211</span><span class="role">Фон тёмной темы</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-sec">
+      <div><h3>Типографика</h3><p class="note">Заголовки — Cormorant Garamond, текст — Manrope. Без курсива: прямой шрифт звучит твёрже.</p></div>
+      <div>
+        <div class="type-row"><div class="type-spec"><b>Display / H1</b>Cormorant 500 · 80/80<br>телефон 44/44</div><div class="t-display">Хаос — в алгоритм</div></div>
+        <div class="type-row"><div class="type-spec"><b>H2</b>Cormorant 500 · 52/56<br>телефон 34/38</div><div class="t-h2">Работаю с причинами, а&nbsp;не&nbsp;с&nbsp;симптомами</div></div>
+        <div class="type-row"><div class="type-spec"><b>H3</b>Cormorant 500 · 34/40<br>телефон 26/32</div><div class="t-h3">Аудит «Слепые зоны»</div></div>
+        <div class="type-row"><div class="type-spec"><b>Акцент</b>Cormorant 500 · охра</div><div class="t-accent" style="font-style:normal">холодная голова</div></div>
+        <div class="type-row"><div class="type-spec"><b>Текст L</b>Manrope 400 · 18/30<br>телефон 16/26</div><div class="t-body-l">Нахожу паттерны в мышлении, решениях и процессах, которые стоят вам денег, времени и нервов.</div></div>
+        <div class="type-row"><div class="type-spec"><b>Текст</b>Manrope 400 · 16/26</div><div class="t-body">Анализирую систему принятия решений, окружение и расход ресурсов. Результат — карта ограничений и пошаговый протокол.</div></div>
+        <div class="type-row"><div class="type-spec"><b>Подпись</b>Manrope 600 · 12/16 · +18%</div><div class="t-caption">Антикризисное управление · личный аудит</div></div>
+      </div>
+    </div>
+
+    <div class="ds-sec">
+      <div><h3>Кнопки</h3><p class="note">Прямые углы, без теней и градиентов. На экране — одна главная кнопка.</p></div>
+      <div class="row">
+        <div class="state"><span class="btn btn-primary">Записаться на сессию</span><span>Главная</span></div>
+        <div class="state"><span class="btn btn-primary hover">Записаться на сессию</span><span>Наведение</span></div>
+        <div class="state"><span class="btn btn-secondary">Подробнее</span><span>Второстепенная</span></div>
+        <div class="state"><span class="link">Форматы работы <span>→</span></span><span>Ссылка</span></div>
+        <div class="state"><div class="on-dark"><span class="btn btn-light">Записаться на сессию</span><span class="link">Форматы работы <span>→</span></span></div><span>Тёмная тема</span></div>
+      </div>
+    </div>
+
+    <div class="ds-sec">
+      <div><h3>Фото</h3><p class="note">Предметная съёмка: стекло, камень, сталь. Холодный свет, прямые линии.</p></div>
+      <div class="photos">
+        <div class="photo" style="background-image:url(img/tm-blade.webp);background-position:70% center"></div>
+        <div class="photo" style="background-image:url(img/tm-frost.webp);background-position:30% center"></div>
+        <div class="photo" style="background-image:url(img/tm-grid-dark.webp)"></div>
+        <p>Стекло, камень, сталь: прямые линии, трещины, иней, лезвие. Только ч/б, без тёплых тонов.<br>Портрет Татьяны — живой, чёрно-белый, прямой взгляд.</p>
+      </div>
+    </div>
+
+    <div class="ds-sec">
+      <div><h3>Голос</h3><p class="note">Холодно и ультимативно. Ни намёка на «плакательную жилетку».</p></div>
+      <div class="voice">
+        <div><b>Пишем</b><p>60 минут жёсткой калибровки. Результат — протокол действий, а не мотивация.</p></div>
+        <div class="no"><b>Не пишем</b><p>Я рядом и поддержу вас, вместе мы справимся со всем!</p></div>
+      </div>
+    </div>
+
+    <div class="ds-sec">
+      <div><h3>Отступы и сетка</h3><p class="note">Контейнер 1200, 12 колонок, промежуток 24. Телефон: 4 колонки, поля 20.</p></div>
+      <div style="display:grid;grid-template-columns:360px 1fr;gap:56px;align-items:start">
+        <div class="space-list">
+          <div class="space-item"><span>4 · внутри элементов</span><i style="width:4px"></i></div>
+          <div class="space-item"><span>8 · иконка и текст</span><i style="width:8px"></i></div>
+          <div class="space-item"><span>16 · строки в группе</span><i style="width:16px"></i></div>
+          <div class="space-item"><span>24 · промежуток сетки</span><i style="width:24px"></i></div>
+          <div class="space-item"><span>40 · между группами</span><i style="width:40px"></i></div>
+          <div class="space-item"><span>64 · блоки на телефоне</span><i style="width:64px"></i></div>
+          <div class="space-item"><span>120 · блоки на компьютере</span><i style="width:120px"></i></div>
+        </div>
+        <div class="grid-demo"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      </div>
+    </div>
+
+    <div class="ds-sec">
+      <div><h3>Орнамент</h3><p class="note">Прямые углы, тонкая линия, римские цифры, монограмма. Никаких закруглений.</p></div>
+      <div class="orn">
+        <div class="orn-item"><div style="position:relative;width:120px;height:160px;margin-top:12px"><div class="rect-line" style="left:12px;top:-12px;right:-12px;bottom:12px"></div><div style="position:absolute;inset:0;background:#BDBAB2"></div></div><span>Рамка со сдвигом — для фото</span></div>
+        <div class="orn-item"><div class="t-mono">ТМ</div><span>Монограмма — фон экрана</span></div>
+        <div class="orn-item"><div class="diamond"><i></i></div><span>Разделитель</span></div>
+        <div class="orn-item"><div style="display:flex;gap:28px"><span class="roman">I</span><span class="roman">II</span><span class="roman">III</span></div><span>Нумерация форматов</span></div>
+        <div class="orn-item"><div class="eyebrow">Раздел</div><span>Подпись раздела</span></div>
+      </div>
+    </div>
+
+    <div class="ds-sec">
+      <div><h3>Принципы</h3></div>
+      <div class="rules">
+        <div class="rule"><span class="roman">I</span><b>Холод вместо утешения</b><p>Прямые углы, прямой шрифт, ч/б фото. Ни одного мягкого элемента.</p></div>
+        <div class="rule"><span class="roman">II</span><b>Золото — штрихом</b><p>Линии в 1 пиксель и одно слово охрой. Статус — в сдержанности.</p></div>
+        <div class="rule"><span class="roman">III</span><b>Одна сетка везде</b><p>Сайт, посты и обложки на одной модульной сетке — лента читается как продолжение сайта.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ВАРИАНТ Б -->
+<section class="block">
+  <div class="frame-label">02 · Сайт · первый экран · 1440</div>
+  <div class="frame dark b" id="b">
+    <div class="b-photo photo hero-ph" style="background-image:url(img/tm-blade-dark.webp)"></div>
+    <div class="b-shade hero-sh"></div>
+    <div class="b-shade hero-sh2"></div>
+    <div class="b-frame"></div>
+    <div class="mono" style="left:70px;top:150px;font-size:640px">ТМ</div>
+    <div class="b-nav">
+      <nav class="menu"><span>Частным клиентам</span><span>Компаниям</span><span>Подход</span></nav>
+      <div class="brand"><div class="logo">Татьяна Морозова</div><div class="brand-sub">ИНТУИТ</div></div>
+      <span class="link">Связаться</span>
+    </div>
+    <div class="b-body hero-left">
+      <div class="eyebrow">Антикризисное управление и личный аудит</div>
+      <h1>Перевожу хаос в&nbsp;чёткий <em>алгоритм</em></h1>
+      <p class="lead">Без утешений и «волшебных таблеток». Вскрываю паттерны, которые стоят вам денег, времени и нервов, и перевожу их в протокол действий.</p>
+      <div class="cta"><span class="btn btn-light">Записаться на сессию</span><span class="link">Форматы работы <span>→</span></span></div>
+    </div>
+    <div class="b-aud">
+      <div class="aud-item"><span class="roman">I</span><div><b>Частным клиентам <small>7 форматов →</small></b><p>Экстренная сессия, аудит «Слепые зоны», подготовка к сложным переговорам</p></div></div>
+      <div class="aud-item"><span class="roman">II</span><div><b>Компаниям <small>7 форматов →</small></b><p>Аудит HR-процессов, медиация конфликтов, выход собственника из операционки</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Б: телефон + пост -->
+<section class="block pair">
+  <div>
+    <div class="frame-label">03 · Сайт · телефон · 390</div>
+    <div class="frame dark mb" id="bm">
+      <div class="b-photo photo" style="background-image:url(img/tm-ice-dark.webp);background-position:62% center"></div>
+      <div class="b-shade"></div>
+      <div class="b-frame"></div>
+      <div class="mb-nav"><div class="brand"><div class="logo">Т. Морозова</div><div class="brand-sub">ИНТУИТ</div></div><div class="burger" style="color:var(--ivory)"><i></i><i></i></div></div>
+      <div class="mb-body">
+        <div class="eyebrow center">Антикризисное управление</div>
+        <h1>Перевожу хаос в&nbsp;чёткий <em>алгоритм</em></h1>
+        <p class="lead">Вскрываю паттерны, которые стоят вам денег, времени и нервов. Перевожу их в протокол действий.</p>
+        <span class="btn btn-light">Записаться на сессию</span>
+        <span class="link">Форматы работы <span>→</span></span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="frame-label">04 · Пост ВК / Instagram · картинка + текст · 1080×1350</div>
+    <div class="frame dark post" id="ap">
+      <div class="pd-photo photo" style="background-image:url(img/tm-blade.webp);background-position:62% center"></div>
+      <div class="pd-line"></div>
+      <div class="pd-text">
+        <div class="eyebrow">Личный аудит</div>
+        <h2>Я не даю советов. Я&nbsp;вскрываю то, что стоит вам денег, времени и&nbsp;<em>нервов</em></h2>
+      </div>
+      <div class="pd-foot"><div class="brand"><span class="logo">Татьяна Морозова</span><span class="brand-sub">ИНТУИТ</span></div><span>01 / 05</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div>
+    <div class="frame-label">05 · Пост ВК / Instagram · фон-фото · 1080×1350</div>
+    <div class="frame dark post" id="bp">
+      <div class="pb-photo photo" style="background-image:url(img/tm-grid-dark.webp);background-position:40% center"></div>
+      <div class="pb-shade"></div>
+      <div class="pb-frame"></div>
+      <div class="pb-text">
+        <div class="eyebrow center">Для компаний</div>
+        <h2>Работаю с причинами, а&nbsp;не&nbsp;с&nbsp;<em>симптомами</em></h2>
+      </div>
+      <div class="pb-foot"><div class="brand" style="align-items:center"><span class="logo">Татьяна Морозова</span><span class="brand-sub">ИНТУИТ</span></div></div>
+    </div>
+  </div>
+</section>
+
+
+<div class="ysd-line" style="text-align:center;padding:18px 16px 26px;font-size:14px;line-height:1.4"><a class="rrS" href="https://redritmo.com/?utm_source=client_site&amp;utm_medium=badge&amp;utm_campaign=tatyana-morozova" target="_blank" rel="noopener"><svg viewBox="0 0 204 42" width="204" height="42" aria-hidden="true"><rect class="f" x=".5" y=".5" width="203" height="41" rx="10.5" style="fill:none;stroke:var(--rrt)"/><g class="m" style="fill:#d31f37"><circle cx="22" cy="21" r="12"/><path style="fill:#fff" fill-rule="evenodd" transform="matrix(.156 0 -.01366 .156 15.506 13.2)" d="M4 7H60C80.5 7 92 18.5 92 34.3C92 49.2 83 58.9 69.5 61.8L99 93H62L33 62.5V93H4V56L57 38H4Z"/></g><path style="fill:var(--rrt)" transform="translate(43 26.2)" d="M5.6 .1Q4 .1 2.9 -.6Q1.8 -1.3 1.2 -2.5Q.7 -3.7 .7 -5.3Q.7 -6.9 1.2 -8.1Q1.8 -9.3 2.9 -10Q4 -10.7 5.6 -10.7Q6.8 -10.7 7.7 -10.3Q8.6 -10 9.1 -9.3Q9.7 -8.6 9.9 -7.6H8.3Q8.1 -8.4 7.4 -8.8Q6.7 -9.3 5.6 -9.3Q4.4 -9.3 3.7 -8.7Q3 -8.2 2.6 -7.3Q2.3 -6.4 2.3 -5.3Q2.3 -4.3 2.6 -3.4Q3 -2.4 3.7 -1.9Q4.5 -1.3 5.7 -1.3Q6.4 -1.3 6.9 -1.5Q7.5 -1.7 7.9 -2.1Q8.2 -2.5 8.4 -3H10Q9.8 -2 9.2 -1.3Q8.6 -.6 7.7 -.3Q6.8 .1 5.6 .1ZM10.8 2.4V-1.4Q11.2 -1.4 11.5 -1.6Q11.8 -1.8 11.9 -2.2Q12.1 -2.5 12.1 -3Q12.2 -3.4 12.3 -3.8Q12.4 -4.5 12.4 -5.2Q12.4 -5.9 12.4 -6.4Q12.4 -6.8 12.4 -7.1Q12.4 -7.5 12.4 -7.9H18.3V-1.4H19.3V2.4H17.8V0H12.3V2.4ZM16.7 -1.4V-6.5H13.8Q13.8 -5.9 13.8 -5.2Q13.8 -4.5 13.8 -3.9Q13.7 -3.5 13.7 -3.1Q13.7 -2.6 13.5 -2.2Q13.4 -1.7 13.1 -1.4ZM23.9 .1Q22.6 .1 21.8 -.4Q20.9 -.9 20.5 -1.8Q20.1 -2.7 20.1 -3.9Q20.1 -5.1 20.5 -6Q21 -7 21.8 -7.5Q22.7 -8 23.9 -8Q24.7 -8 25.4 -7.7Q26.1 -7.4 26.5 -6.8Q27 -6.2 27.2 -5.5Q27.4 -4.8 27.4 -4Q27.4 -3.9 27.4 -3.7Q27.4 -3.6 27.4 -3.4H21.6Q21.7 -2.8 22 -2.3Q22.2 -1.8 22.7 -1.5Q23.2 -1.2 23.9 -1.2Q24.3 -1.2 24.6 -1.3Q25 -1.4 25.3 -1.7Q25.6 -1.9 25.7 -2.2H27.3Q27.1 -1.4 26.6 -.9Q26.1 -.4 25.4 -.2Q24.6 .1 23.9 .1ZM25.9 -4.6Q25.9 -5.2 25.6 -5.7Q25.3 -6.1 24.9 -6.4Q24.4 -6.7 23.8 -6.7Q23.1 -6.7 22.7 -6.4Q22.2 -6.1 22 -5.6Q21.7 -5.2 21.7 -4.6ZM28.1 -1.4Q28.5 -1.4 28.8 -1.6Q29.1 -1.9 29.2 -2.3Q29.4 -2.7 29.4 -3.1Q29.5 -3.6 29.5 -3.9Q29.5 -4.6 29.6 -5.3Q29.6 -6 29.6 -6.6Q29.6 -7.3 29.6 -7.9H35.4V0H33.8V-6.5H31.1Q31.1 -6 31.1 -5.5Q31 -5 31 -4.5Q31 -4 31 -3.6Q30.9 -3.1 30.9 -2.6Q30.8 -2.1 30.7 -1.7Q30.5 -1.2 30.3 -.9Q30 -.4 29.5 -.2Q29 0 28.1 0ZM39.7 .1Q39.1 .1 38.6 -.1Q38.1 -.2 37.7 -.5Q37.3 -.8 37.1 -1.2Q36.8 -1.7 36.8 -2.3Q36.8 -3 37.1 -3.5Q37.4 -3.9 37.8 -4.2Q38.3 -4.5 38.9 -4.6Q39.5 -4.7 40.2 -4.7H42.1Q42.1 -5.3 41.9 -5.7Q41.7 -6.2 41.4 -6.4Q41 -6.7 40.3 -6.7Q40 -6.7 39.6 -6.6Q39.3 -6.5 39.1 -6.3Q38.8 -6.1 38.7 -5.8H37.1Q37.2 -6.4 37.5 -6.8Q37.9 -7.2 38.3 -7.5Q38.8 -7.8 39.3 -7.9Q39.9 -8 40.5 -8Q41.6 -8 42.3 -7.6Q43 -7.1 43.3 -6.3Q43.6 -5.4 43.6 -4.3V0H42.3L42.2 -1Q41.9 -.5 41.4 -.3Q41 -.1 40.5 0Q40.1 .1 39.7 .1ZM39.9 -1.2Q40.6 -1.2 41.1 -1.4Q41.5 -1.7 41.8 -2.1Q42.1 -2.6 42.1 -3.2V-3.5H40.3Q39.9 -3.5 39.6 -3.5Q39.2 -3.4 39 -3.3Q38.7 -3.2 38.5 -3Q38.4 -2.8 38.4 -2.4Q38.4 -2 38.6 -1.7Q38.8 -1.5 39.1 -1.3Q39.5 -1.2 39.9 -1.2ZM45.3 0V-7.9H46.9V-4.6H50.5V-7.9H52.1V0H50.5V-3.2H46.9V0ZM57.3 .1Q56.1 .1 55.2 -.4Q54.4 -.9 53.9 -1.8Q53.5 -2.7 53.5 -3.9Q53.5 -5.2 53.9 -6.1Q54.4 -7 55.2 -7.5Q56.1 -8 57.3 -8Q58.6 -8 59.4 -7.5Q60.3 -7 60.7 -6.1Q61.2 -5.1 61.2 -3.9Q61.2 -2.7 60.7 -1.8Q60.3 -.9 59.4 -.4Q58.6 .1 57.3 .1ZM57.3 -1.3Q58.1 -1.3 58.6 -1.7Q59.1 -2 59.4 -2.6Q59.6 -3.2 59.6 -3.9Q59.6 -4.7 59.4 -5.3Q59.1 -5.9 58.6 -6.2Q58.1 -6.6 57.3 -6.6Q56.5 -6.6 56 -6.2Q55.5 -5.9 55.3 -5.3Q55 -4.7 55 -3.9Q55 -3.2 55.3 -2.6Q55.5 -2 56 -1.7Q56.5 -1.3 57.3 -1.3ZM66.6 0V-7.9H69.9Q70.4 -7.9 70.9 -7.8Q71.4 -7.8 71.9 -7.6Q72.3 -7.3 72.5 -7Q72.8 -6.6 72.8 -5.9Q72.8 -5.5 72.7 -5.2Q72.6 -4.9 72.4 -4.7Q72.1 -4.4 71.8 -4.3Q72.6 -4.1 72.9 -3.6Q73.2 -3.1 73.2 -2.4Q73.2 -1.7 73 -1.3Q72.7 -.8 72.3 -.6Q71.9 -.3 71.4 -.1Q70.9 0 70.4 0ZM68.1 -1.3H70.1Q70.5 -1.3 70.9 -1.4Q71.2 -1.5 71.5 -1.7Q71.7 -2 71.7 -2.4Q71.7 -2.8 71.5 -3Q71.3 -3.2 71 -3.3Q70.7 -3.4 70.4 -3.4Q70.1 -3.4 69.8 -3.4H68.1ZM68.1 -4.6H69.3Q69.6 -4.6 69.9 -4.6Q70.3 -4.7 70.6 -4.8Q70.9 -4.9 71.1 -5.1Q71.3 -5.3 71.3 -5.6Q71.3 -6.1 71 -6.3Q70.8 -6.5 70.4 -6.5Q70.1 -6.6 69.7 -6.6H68.1ZM78.8 0V-10.6H83.1Q83.9 -10.6 84.6 -10.5Q85.4 -10.3 85.9 -9.9Q86.5 -9.6 86.9 -8.9Q87.2 -8.2 87.2 -7.2Q87.2 -6.4 87 -5.8Q86.7 -5.2 86.2 -4.8Q85.7 -4.3 85 -4.1L87.4 0H85L82.9 -3.7H81V0ZM81 -5.6H83Q83.4 -5.6 83.8 -5.7Q84.2 -5.8 84.5 -6Q84.7 -6.2 84.9 -6.5Q85.1 -6.8 85.1 -7.2Q85.1 -7.8 84.8 -8.1Q84.6 -8.4 84.1 -8.5Q83.7 -8.6 83.1 -8.6H81ZM92.2 .1Q90.9 .1 90.1 -.4Q89.2 -.9 88.7 -1.8Q88.3 -2.7 88.3 -3.9Q88.3 -5.1 88.8 -6.1Q89.2 -7 90.1 -7.5Q91 -8 92.2 -8Q93.1 -8 93.8 -7.7Q94.5 -7.4 94.9 -6.9Q95.4 -6.4 95.6 -5.6Q95.9 -4.9 95.8 -4.1Q95.8 -3.9 95.8 -3.7Q95.8 -3.5 95.8 -3.3H90.4Q90.4 -2.9 90.6 -2.5Q90.8 -2.1 91.2 -1.9Q91.6 -1.7 92.2 -1.7Q92.5 -1.7 92.8 -1.8Q93.2 -1.8 93.4 -2Q93.6 -2.2 93.7 -2.4H95.8Q95.6 -1.6 95 -1Q94.5 -.4 93.8 -.2Q93 .1 92.2 .1ZM93.8 -4.8Q93.8 -5.2 93.6 -5.5Q93.4 -5.9 93.1 -6.1Q92.7 -6.3 92.1 -6.3Q91.6 -6.3 91.2 -6.1Q90.8 -5.9 90.6 -5.5Q90.4 -5.2 90.4 -4.8ZM100.3 .1Q99.1 .1 98.3 -.4Q97.5 -1 97.1 -1.9Q96.7 -2.8 96.7 -4Q96.7 -5.1 97.2 -6.1Q97.6 -7 98.4 -7.5Q99.2 -8 100.5 -8Q100.9 -8 101.3 -7.9Q101.7 -7.8 102.1 -7.7Q102.4 -7.5 102.7 -7.2V-10.6H104.8V0H102.7L102.7 -.9Q102.4 -.5 102.1 -.3Q101.7 -.1 101.2 0Q100.8 .1 100.3 .1ZM100.7 -1.8Q101.4 -1.8 101.8 -2.1Q102.3 -2.4 102.5 -2.9Q102.7 -3.4 102.7 -4Q102.7 -4.6 102.5 -5Q102.3 -5.5 101.8 -5.8Q101.4 -6.1 100.7 -6.1Q100 -6.1 99.6 -5.8Q99.2 -5.5 99 -5Q98.8 -4.5 98.8 -3.9Q98.8 -3.5 98.9 -3.1Q99 -2.7 99.3 -2.4Q99.5 -2.1 99.9 -2Q100.2 -1.8 100.7 -1.8ZM106.6 0V-10.6H110.8Q111.6 -10.6 112.4 -10.5Q113.1 -10.3 113.7 -9.9Q114.3 -9.6 114.6 -8.9Q114.9 -8.2 114.9 -7.2Q114.9 -6.4 114.7 -5.8Q114.4 -5.2 113.9 -4.8Q113.4 -4.3 112.8 -4.1L115.1 0H112.7L110.6 -3.7H108.7V0ZM108.7 -5.6H110.7Q111.2 -5.6 111.5 -5.7Q111.9 -5.8 112.2 -6Q112.5 -6.2 112.6 -6.5Q112.8 -6.8 112.8 -7.2Q112.8 -7.8 112.6 -8.1Q112.3 -8.4 111.9 -8.5Q111.4 -8.6 110.8 -8.6H108.7ZM116.5 0V-7.9H118.6V0ZM117.5 -8.7Q116.9 -8.7 116.6 -9.1Q116.2 -9.4 116.2 -10Q116.2 -10.5 116.6 -10.9Q117 -11.3 117.5 -11.3Q118 -11.3 118.4 -10.9Q118.8 -10.6 118.8 -10Q118.8 -9.4 118.4 -9.1Q118.1 -8.7 117.5 -8.7ZM123.5 0Q122.5 0 121.9 -.2Q121.3 -.5 121 -1.1Q120.7 -1.6 120.7 -2.6V-6H119.5V-7.9H120.7V-10H122.8V-7.9H124.5V-6H122.8V-2.9Q122.8 -2.4 122.9 -2.2Q123.1 -1.9 123.7 -1.9H124.4V0ZM125.4 0V-7.9H127.3L127.5 -7Q127.8 -7.4 128.2 -7.7Q128.5 -7.9 128.9 -8Q129.3 -8 129.6 -8Q130.3 -8 130.8 -7.8Q131.4 -7.5 131.7 -6.9Q132 -7.3 132.4 -7.6Q132.8 -7.8 133.2 -7.9Q133.6 -8 134 -8Q135 -8 135.5 -7.6Q136.1 -7.3 136.3 -6.6Q136.6 -5.9 136.6 -5V0H134.5V-4.5Q134.5 -4.7 134.5 -5Q134.4 -5.3 134.3 -5.5Q134.2 -5.8 134 -6Q133.8 -6.1 133.4 -6.1Q133 -6.1 132.8 -6Q132.5 -5.8 132.4 -5.5Q132.2 -5.2 132.1 -4.9Q132.1 -4.6 132.1 -4.3V0H130V-4.5Q130 -4.7 129.9 -5Q129.9 -5.3 129.8 -5.5Q129.7 -5.8 129.5 -6Q129.2 -6.1 128.8 -6.1Q128.3 -6.1 128 -5.8Q127.7 -5.5 127.6 -5Q127.5 -4.6 127.5 -4.2V0ZM141.7 .1Q140.5 .1 139.6 -.4Q138.7 -.9 138.2 -1.8Q137.7 -2.7 137.7 -3.9Q137.7 -5.2 138.2 -6.1Q138.7 -7 139.6 -7.5Q140.5 -8 141.7 -8Q142.9 -8 143.8 -7.5Q144.7 -7 145.2 -6.1Q145.7 -5.2 145.7 -3.9Q145.7 -2.7 145.2 -1.8Q144.7 -.9 143.8 -.4Q142.9 .1 141.7 .1ZM141.7 -1.8Q142.4 -1.8 142.8 -2.1Q143.2 -2.4 143.4 -2.9Q143.6 -3.4 143.6 -3.9Q143.6 -4.5 143.4 -5Q143.2 -5.5 142.8 -5.8Q142.4 -6.1 141.7 -6.1Q141 -6.1 140.6 -5.8Q140.2 -5.5 140 -5Q139.8 -4.5 139.8 -3.9Q139.8 -3.4 140 -2.9Q140.2 -2.4 140.6 -2.1Q141 -1.8 141.7 -1.8Z"/></svg><span class="h">Сделано в RedRitmo</span></a></div>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Флисовые перчатки — UIII</title>
+<meta name="description" content="Флисовые перчатки UIII с брендированной биркой: флис 280 г/м², мужской и женский размер, чёрный и белый цвет, тиражи от 30 пар.">
+<meta property="og:title" content="Флисовые перчатки — UIII">
+<meta property="og:image" content="https://ysdprojects.space/clients/uiii/img/gloves/01-pile.webp">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="logo/UIII-logo-blue-on-espresso.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/commissioner-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:focus-visible{outline-color:var(--espresso)}
+.top{display:flex;align-items:center;gap:24px;padding:22px var(--pad);max-width:var(--wrap);margin:0 auto}
+.top .mark{height:44px;color:var(--espresso)}
+.crumbs{margin-left:auto;font-size:15px;color:var(--ink-soft)}
+.crumbs a{text-decoration:none;color:var(--espresso);font-weight:500}
+.wrap2{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+h1.name{font-size:clamp(40px,6vw,88px);line-height:.95;letter-spacing:-.035em;margin:clamp(8px,2vw,24px) 0 clamp(24px,3vw,40px)}
+h1.name span{display:block}
+
+/* карусель */
+.gal{position:relative}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--pad);scroll-padding:0 var(--pad);max-width:calc(var(--wrap));margin:0 auto}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 clamp(280px,34vw,460px);scroll-snap-align:start}
+.slide.wide{flex-basis:clamp(320px,50vw,680px)}
+.nav{display:flex;align-items:center;gap:12px;margin-top:16px}
+.nav button.arr{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--espresso);background:transparent;display:grid;place-items:center;transition:background .2s,color .2s}
+.nav button.arr:hover{background:var(--espresso);color:var(--blue)}
+.count{margin-left:auto;font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+
+/* фото с подписями */
+.spec{position:relative;overflow:hidden;background:#d9d9d9;border-radius:6px;container-type:inline-size}
+.spec>img{display:block;width:100%;height:auto}
+.spec>svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.spec .ln{fill:none;stroke:currentColor;stroke-width:1.2;transition:stroke-dashoffset .9s cubic-bezier(.5,0,.2,1)}
+.spec .zone{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 5;opacity:0;transition:opacity .6s}
+.spec .pt{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 28%,transparent);transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.spec .lb{position:absolute;display:grid;gap:5px;justify-items:start;font-size:clamp(8.5px,2.5cqi,12px);font-weight:600;letter-spacing:.14em;line-height:1.35;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.1,1)}
+.spec .lb.r{text-align:right;justify-items:end}
+.spec .lb small{display:block;font-size:.92em;font-weight:400;letter-spacing:.02em;text-transform:none;opacity:.85}
+.spec .lb .ico{width:clamp(13px,3.6cqi,19px);height:clamp(13px,3.6cqi,19px);stroke-width:1.5}
+/* текстовый блок на фото */
+.spec .tx{position:absolute;display:grid;gap:8px;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.1,1)}
+.spec .tx:before{content:"";display:block;height:1.2px;width:0;background:currentColor;transition:width .9s cubic-bezier(.5,0,.2,1) .15s}
+.spec .tx b{font-size:clamp(12px,3.6cqi,17px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.25}
+.spec .tx span{font-size:clamp(11px,3.1cqi,15px);line-height:1.45;font-weight:400}
+.spec .tx.title b{font-size:clamp(18px,7.4cqi,34px);font-weight:200;letter-spacing:-.02em;text-transform:none;line-height:1}
+.spec .tx.title b i{font-style:normal;font-weight:900;display:block}
+.spec .tx.panel{background:rgba(255,255,255,.86);backdrop-filter:blur(8px);padding:14px 16px;border-radius:6px}
+.light .tx.panel{background:rgba(30,20,15,.42);text-shadow:none}
+.spec.on .ln{stroke-dashoffset:0!important}
+.spec.on .pt{transform:scale(1)}
+.spec.on .lb,.spec.on .tx{opacity:1;transform:none}
+.spec.on .tx:before{width:42px}
+.spec.on .zone{opacity:.95}
+.light{color:#fff}.light .lb,.light .tx{text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.dark{color:var(--espresso)}
+@media (prefers-reduced-motion:reduce){.spec *{transition:none!important}}
+
+/* стоимость — мелко, как просила клиентка */
+.price{display:grid;grid-template-columns:auto 1fr auto;gap:12px 32px;align-items:center;margin-top:28px;padding:18px 0;border-top:1px solid rgba(66,44,33,.18);border-bottom:1px solid rgba(66,44,33,.18)}
+.price h2{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.tiers{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 28px;font-size:13px;color:var(--ink-soft)}
+.tiers b{color:var(--espresso);font-weight:700}
+.price p{grid-column:1/-1;font-size:12px;color:var(--ink-soft);margin-top:-4px}
+.price .btn{min-height:44px;padding:0 22px;font-size:14px}
+
+.order{padding:56px var(--pad) 72px;border-top:1.5px solid var(--espresso)}
+.order h2{font-size:clamp(32px,4.4vw,60px);line-height:1;letter-spacing:-.03em}
+.order h2 span{display:block}
+.order p{margin:16px 0 24px;color:var(--ink-soft)}
+.order .links{display:flex;flex-wrap:wrap;gap:12px}
+.btn.ghost-esp{background:transparent;color:var(--espresso);border:1.5px solid var(--espresso)}
+.btn.ghost-esp:hover{background:var(--espresso);color:var(--blue)}
+section[id]{scroll-margin-top:24px}
+/* вкладки */
+.tabs{display:flex;gap:6px;margin-top:40px;overflow-x:auto;scrollbar-width:none;border-bottom:1.5px solid var(--espresso)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:transparent;padding:14px 18px;font-size:15px;font-weight:600;color:var(--ink-soft);border-radius:6px 6px 0 0;transition:background .2s,color .2s}
+.tabs button[aria-selected=true]{background:var(--espresso);color:var(--blue)}
+.tabs button:hover:not([aria-selected=true]){color:var(--espresso);background:rgba(66,44,33,.06)}
+.panel-box{padding:36px 0 80px}
+.panel-box[hidden]{display:none}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px}
+.panel-box h3{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+.panel-box p{color:var(--ink-soft);margin:0 0 14px;max-width:62ch}
+.panel-box ul,.panel-box ol{margin:0 0 14px;padding-left:20px;color:var(--ink-soft)}
+.panel-box li{margin:0 0 6px}
+.temps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.temps div{border:1px solid rgba(66,44,33,.18);border-radius:6px;padding:14px 16px}
+.temps small{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:6px}
+.temps b{display:block;font-size:15px;font-weight:600}
+.note{font-size:13px;color:var(--ink-soft)}
+.steps{list-style:none;padding:0!important;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:16px 0;border-top:1px solid rgba(66,44,33,.15);margin:0}
+.steps li:before{content:counter(s);grid-row:span 2;font-size:28px;font-weight:200;line-height:1;color:var(--espresso)}
+.steps b{color:var(--espresso)}
+.sample{margin-top:8px;font-size:16px;color:var(--espresso)}
+.sample b{font-weight:800}
+/* размерная сетка */
+.size{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.size-head{grid-column:1/-1;border-bottom:1.5px solid var(--espresso);padding-bottom:14px}
+.size-head b{display:block;font-size:clamp(24px,3vw,36px);font-weight:300;letter-spacing:-.02em}
+.size-head span{color:var(--ink-soft)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;font-variant-numeric:tabular-nums}
+th{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:12px 8px;color:var(--ink-soft);border-bottom:1px solid rgba(66,44,33,.25);vertical-align:bottom}
+td{text-align:center;padding:14px 8px;border-bottom:1px solid rgba(66,44,33,.12)}
+td:first-child{font-weight:700}
+tbody tr:hover{background:rgba(182,221,246,.35)}
+.jacket{position:relative;max-width:340px;justify-self:center;width:100%;margin-left:110px}
+.jacket img{display:block;width:100%;height:auto}
+.jacket span{position:absolute;left:0;transform:translate(calc(-100% - 10px),-50%);font-size:13px;color:var(--ink-soft);white-space:nowrap}
+@media (max-width:860px){
+  .cols,.size{grid-template-columns:1fr}
+  .price{grid-template-columns:1fr}
+  .jacket{max-width:260px;margin-left:100px}
+}
+@media (max-width:560px){
+  .slide,.slide.wide{flex-basis:86vw}
+  .tabs button{padding:12px 14px;font-size:14px}
+  .temps{grid-template-columns:1fr}
+}
+</style>
+<style id="rr-css">/* Плашка студии RedRitmo: одна и та же на всех сайтах. Фон прозрачный, тонкая рамка, красный только знак */a.rrS.rrS.rrS{all:unset;box-sizing:border-box;display:inline-block;width:204px;max-width:100%;position:relative;vertical-align:middle;justify-self:start;align-self:center;flex:none;line-height:0;margin:8px 0;border-radius:11px;cursor:pointer;--rrt:#17171a;-webkit-tap-highlight-color:transparent}a.rrS.rrS.rrS.w{--rrt:#fff}a.rrS.rrS.rrS svg{all:unset;display:block;width:100%;height:auto;pointer-events:none}a.rrS.rrS.rrS :is(circle,path,g){stroke:none;opacity:1}a.rrS.rrS.rrS .f{stroke-width:1;stroke-opacity:.26;transition:stroke-opacity .2s}a.rrS.rrS.rrS .h{all:unset;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;font-size:12px;line-height:1}a.rrS.rrS.rrS:focus-visible{outline:2px solid #d31f37;outline-offset:3px}@media(hover:hover){a.rrS.rrS.rrS:hover .f{stroke-opacity:.75}}@media print{a.rrS.rrS.rrS{display:none}}</style>
+</head>
+<body class="on-light">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="uiii" viewBox="296 439 407 781.5"><path fill="currentColor" d="M703 439H440C356.48 439 296 507.46 296 602C296 696.54 356.48 765 440 765H703V676H446C405.98 676 377 644.71 377 601.5C377 558.29 405.98 527 446 527H703Z"/><rect fill="currentColor" x="315" y="821" width="388" height="90.5"/><rect fill="currentColor" x="315" y="975.5" width="388" height="90.5"/><rect fill="currentColor" x="315" y="1130" width="388" height="90.5"/></symbol></svg>
+<header class="top">
+  <a class="mark" href="intro.html" aria-label="UIII — на главную"><svg viewBox="0 0 407 781.5"><use href="#uiii"/></svg></a>
+  <nav class="crumbs" aria-label="Навигация"><a href="merch.html">Спортивный мерч</a> / <a href="catalog.html">Каталог</a> / Аксессуары</nav>
+</header>
+
+<main>
+  <div class="wrap2"><h1 class="name"><span class="lt">Флисовые</span><span class="bk">перчатки</span></h1></div>
+
+  <section class="gal" aria-label="Фото изделия">
+    <div class="track" id="track">
+      <div class="slide"><div class="spec dark" data-spots='[{"type": "title", "x": 3, "y": 64, "w": 86, "t": "Флисовые", "t2": "перчатки", "panel": 1}, {"type": "text", "x": 3, "y": 80, "w": 86, "t": "Материал повышенной плотности", "d": "С высокими теплоизоляционными свойствами.", "panel": 1}]'><img src="img/gloves/01-pile.webp" alt="Чёрные и белые флисовые перчатки UIII" width="1100" height="1648"></div></div>
+      <div class="slide"><div class="spec dark" data-spots='[{"type": "text", "x": 4, "y": 70, "w": 70, "t": "Бирки с вашим индивидуальным дизайном", "d": "Изготовление и нанесение фирменных текстильных бирок на обе перчатки входит в стоимость пары.", "panel": 1}]'><img src="img/gloves/02-tags.webp" alt="Белые перчатки с брендированными бирками" width="1086" height="1448" loading="lazy"></div></div>
+      <div class="slide"><div class="spec light" data-spots='[{"type": "text", "x": 4, "y": 60, "w": 86, "t": "Дизайн без ограничений", "d": "Различные материалы и варианты исполнения текстильных бирок. Полноцветная печать, фотографии, иллюстрации, логотипы, географические координаты, символика экспедиции, названия команд и слоганы.<br>Размер бирки на внешней стороне перчатки — 1 × 3 см.", "panel": 1}]'><img src="img/gloves/03-tag-variants.webp" alt="Четыре варианта текстильных бирок" width="1100" height="1375" loading="lazy"></div></div>
+      <div class="slide"><div class="spec dark" data-spots='[{"type": "text", "x": 54, "y": 6, "w": 42, "t": "Дополнительные варианты брендирования", "d": "• Нашивки с вышивкой.<br>• Текстильные нашивки с полноцветной печатью.<br>• Объёмные силиконовые нашивки с рельефным изображением.<br>• Светоотражающие нашивки с вашей символикой.<br><br>Стоимость и условия изготовления обсуждаются отдельно."}]'><img src="img/gloves/04-patches.webp" alt="Перчатки с нашивками" width="1100" height="1377" loading="lazy"></div></div>
+      <div class="slide"><div class="spec dark" data-spots='[{"type": "text", "x": 4, "y": 3, "w": 66, "t": "Темляки с индивидуальным брендированием", "d": "Эластичные страховочные петли для фиксации перчаток на запястьях. Возможность изготовления брендированной ленты с вашим логотипом, названием команды или слоганом.<br>Стоимость рассчитывается отдельно.", "panel": 1}]'><img src="img/gloves/05-leash.webp" alt="Брендированные темляки UIII" width="1100" height="1375" loading="lazy"></div></div>
+      <div class="slide"><div class="spec light" data-spots='[{"type": "text", "x": 3, "y": 3, "w": 94, "t": "Флисовые перчатки", "d": "<strong>Аккумуляция тепла.</strong> Сохранение тепла в условиях низких температур.<br><strong>Интенсивный влагоотвод.</strong> Отведение избыточной влаги от поверхности кожи.<br><strong>Быстрое высыхание.</strong> Особенно актуально в условиях многодневных экспедиций.<br><strong>Сохранение тепла во влажном состоянии.</strong> Материал сохраняет часть теплоизоляционных свойств даже при намокании.<br><strong>Самостоятельный или утепляющий слой.</strong> Возможность использования в качестве самостоятельных перчаток или дополнительного утепляющего слоя под верхними рукавицами-верхонками.<br><strong>От экспедиции до повседневной жизни.</strong> Для альпинизма, трекинга, зимних видов спорта, пребывания в базовом лагере и повседневного использования.", "panel": 1}]'><img src="img/gloves/06-rock.webp" alt="Чёрные флисовые перчатки на камне" width="1100" height="1375" loading="lazy"></div></div>
+    </div>
+    <div class="wrap2 nav">
+      <button class="arr" type="button" data-go="-1" aria-label="Предыдущие фото"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="arr" type="button" data-go="1" aria-label="Следующие фото"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      <span class="count" id="count">1 / 6</span>
+    </div>
+  </section>
+
+  <div class="wrap2">
+    <section class="price" aria-label="Стоимость производства">
+      <h2>Стоимость производства</h2>
+      <ul class="tiers">
+        <li>от 30 пар — <b>1 090 ₽/пара</b></li>
+        <li>от 50 пар — <b>990 ₽/пара</b></li>
+        <li>от 100 пар — <b>790 ₽/пара</b></li>
+        <li>от 500 пар — <b>690 ₽/пара</b></li>
+      </ul>
+      <a class="btn btn-esp" href="#order">Рассчитать заказ</a>
+      <p>Стоимость одной пары перчаток зависит от объёма партии. Для расчёта стоимости другого тиража свяжитесь с нами напрямую.</p>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Об изделии">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Описание изделия</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Технологичность</button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Размерная линейка</button>
+      <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Ваша идея</button>
+      <button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Порядок работы</button>
+    </div>
+
+    <section class="panel-box" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div class="cols">
+        <div>
+          <p>Флисовые перчатки с индивидуальным брендированием для спортивных команд, экспедиций, туристических клубов и компаний.</p>
+          <p>Плотный мягкий флис обеспечивает сохранение тепла, сбалансированный теплообмен и комфорт при длительном использовании.</p>
+          <p>Используются как самостоятельный слой или дополнительный утепляющий слой под верхонками и утеплёнными варежками.</p>
+          <p>Функциональный аксессуар для альпинизма, трекинга, горнолыжного спорта, сноубординга, путешествий и повседневного использования.</p>
+          <p>Два размера: мужской и женский.</p>
+          <p>Базовые цвета изделия — чёрный и белый.</p>
+          <h3>Температурный режим</h3>
+          <div class="temps">
+            <div><small>Самостоятельный слой</small><b>от −5 до +10 °С</b></div>
+            <div><small>Утепляющий слой под верхонками, пуховыми или другими утеплёнными варежками</small><b>от −20 до −5 °С</b></div>
+          </div>
+          <p class="note">Температурный режим индивидуален и зависит от интенсивности физической нагрузки, погодных условий, дополнительных слоёв экипировки и особенностей терморегуляции организма.</p>
+        </div>
+        <div>
+          <h3>Материалы и состав</h3>
+          <p>Материал — флис высокой плотности.</p>
+          <p>Плотность материала — 280 г/м².</p>
+          <p>Состав — 100% полиэстер.</p>
+          <h3>Характеристики материала</h3>
+          <ul>
+            <li>Аккумуляция тепла.</li>
+            <li>Интенсивный влагоотвод.</li>
+            <li>Быстрое высыхание.</li>
+            <li>Воздухопроницаемость.</li>
+            <li>Сбалансированный теплообмен.</li>
+            <li>Сохранение теплоизоляционных свойств даже во влажном состоянии.</li>
+            <li>Износостойкость.</li>
+            <li>Высокий тактильный комфорт.</li>
+          </ul>
+          <h3>Уход за изделием</h3>
+          <ul>
+            <li>Машинная стирка при температуре до 30 °С.</li>
+            <li>Отжим — не более 800 оборотов в минуту.</li>
+            <li>Не использовать кондиционер для белья и отбеливатель.</li>
+            <li>Не скручивать изделие при ручном отжиме.</li>
+            <li>Не сушить на отопительных приборах и других нагревательных поверхностях.</li>
+            <li>Не использовать машинную сушку.</li>
+            <li>Не гладить.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-box" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <div class="cols">
+        <div>
+          <ul>
+            <li>Флис высокой плотности 280 г/м².</li>
+            <li>Аккумуляция тепла.</li>
+            <li>Сбалансированный теплообмен.</li>
+            <li>Свобода движения пальцев.</li>
+            <li>Интенсивный влагоотвод.</li>
+            <li>Быстрое высыхание материала.</li>
+            <li>Лёгкость и компактность.</li>
+            <li>Возможность использования в многослойной системе экипировки.</li>
+            <li>Индивидуальное брендирование каждой перчатки.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Брендирование, включённое в стоимость изделия</h3>
+          <p>Нашивная бирка с индивидуальным дизайном заказчика на каждой перчатке.</p>
+          <div class="temps">
+            <div><small>Высота бирки</small><b>1,5 см</b></div>
+            <div><small>Ширина бирки</small><b>3 см</b></div>
+          </div>
+          <p>На бирке могут быть размещены логотип, название команды или экспедиции, фирменная символика, цитата, слоган или индивидуальная надпись.</p>
+          <p>Разработка одного дизайна, изготовление и крепление базовых брендированных бирок на обеих перчатках включены в стоимость изделия.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-box" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <div class="size" style="grid-template-columns:1fr">
+        <div class="size-head"><b>Размерная линейка</b><span>Два размера</span></div>
+        <div class="temps">
+          <div><small>Женский</small><b>Размер 20</b></div>
+          <div><small>Мужской</small><b>Размер 24</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-box" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <ul>
+        <li>Изготовим индивидуальные брендированные страховочные темляки. Эластичные петли на запястьях позволяют снимать перчатки, не теряя их.</li>
+        <li>Разработаем индивидуальные нашивки с использованием различных технологий: тканые нашивки, нашивки с вышивкой, нашивки с полноцветными изображениями, светоотражающие нашивки.</li>
+        <li>Изготовим нестандартные бирки с вашими логотипами, цитатами, слоганами, шутками и индивидуальными надписями.</li>
+        <li>Реализуем разные варианты брендирования правой и левой перчаток.</li>
+        <li>Базовые цвета изделия — чёрный и белый. Возможность производства в других цветах обсуждается индивидуально.</li>
+        <li>Добавим функциональные элементы и дополнительную фурнитуру, в том числе брендированную.</li>
+      </ul>
+      <p>Разработка одного дизайна базовой брендированной бирки для всей партии включена в стоимость заказа. Разработка дополнительных вариантов дизайна оплачивается отдельно.</p>
+      <p>Изготовление страховочных темляков, индивидуальных нашивок, дополнительных бирок и других брендированных элементов рассчитывается отдельно и не входит в указанную стоимость изделия.</p>
+      <a class="btn btn-esp" href="#order">Обсудить идею</a>
+    </section>
+
+    <section class="panel-box" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+      <ol class="steps">
+        <li><b>Знакомство</b><span>Свяжитесь с нами и расскажите о вашей задаче. Направьте нам брендбук, логотип, фирменные цвета и пожелания по дизайну изделия.</span></li>
+        <li><b>Разработка дизайна</b><span>Подготовим дизайн брендированных элементов в соответствии с вашими пожеланиями.</span></li>
+        <li><b>Расчёт стоимости</b><span>Рассчитаем стоимость партии с учётом количества изделий и выбранных вариантов брендирования. При внесении изменений в базовую модель произведём дополнительный расчёт.</span></li>
+        <li><b>Пробный образец</b><span>Перед запуском партии обязательно изготавливаем пробный образец, чтобы вы могли оценить качество изделия, брендированных элементов и их крепления.</span></li>
+        <li><b>Запуск производства</b><span>Приступаем к изготовлению партии только после согласования пробного образца.</span></li>
+      </ol>
+      <p class="sample">Стоимость изготовления пробного образца — <b>4 000 ₽</b>.</p>
+    </section>
+
+  </div>
+  <section class="wrap2 order" id="order" aria-label="Рассчитать заказ">
+    <h2><span class="lt">Рассчитаем</span><span class="bk">ваш заказ</span></h2>
+    <p>Напишите тираж, размеры и что нанести — посчитаем стоимость и сроки.</p>
+    <div class="links">
+      <a class="btn btn-esp" href="tel:+79939639843"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>Позвонить</a>
+      <a class="btn ghost-esp" href="mailto:uiiimail@mail.ru"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Написать на почту</a>
+      <a class="btn ghost-esp" href="https://www.instagram.com/uiii.sport" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>Instagram</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap2" style="padding-bottom:32px;font-size:12px;color:var(--ink-soft)"><a class="rrS" href="https://redritmo.com/?utm_source=client_site&amp;utm_medium=badge&amp;utm_campaign=uiii" target="_blank" rel="noopener"><svg viewBox="0 0 204 42" width="204" height="42" aria-hidden="true"><rect class="f" x=".5" y=".5" width="203" height="41" rx="10.5" style="fill:none;stroke:var(--rrt)"/><g class="m" style="fill:#d31f37"><circle cx="22" cy="21" r="12"/><path style="fill:#fff" fill-rule="evenodd" transform="matrix(.156 0 -.01366 .156 15.506 13.2)" d="M4 7H60C80.5 7 92 18.5 92 34.3C92 49.2 83 58.9 69.5 61.8L99 93H62L33 62.5V93H4V56L57 38H4Z"/></g><path style="fill:var(--rrt)" transform="translate(43 26.2)" d="M5.6 .1Q4 .1 2.9 -.6Q1.8 -1.3 1.2 -2.5Q.7 -3.7 .7 -5.3Q.7 -6.9 1.2 -8.1Q1.8 -9.3 2.9 -10Q4 -10.7 5.6 -10.7Q6.8 -10.7 7.7 -10.3Q8.6 -10 9.1 -9.3Q9.7 -8.6 9.9 -7.6H8.3Q8.1 -8.4 7.4 -8.8Q6.7 -9.3 5.6 -9.3Q4.4 -9.3 3.7 -8.7Q3 -8.2 2.6 -7.3Q2.3 -6.4 2.3 -5.3Q2.3 -4.3 2.6 -3.4Q3 -2.4 3.7 -1.9Q4.5 -1.3 5.7 -1.3Q6.4 -1.3 6.9 -1.5Q7.5 -1.7 7.9 -2.1Q8.2 -2.5 8.4 -3H10Q9.8 -2 9.2 -1.3Q8.6 -.6 7.7 -.3Q6.8 .1 5.6 .1ZM10.8 2.4V-1.4Q11.2 -1.4 11.5 -1.6Q11.8 -1.8 11.9 -2.2Q12.1 -2.5 12.1 -3Q12.2 -3.4 12.3 -3.8Q12.4 -4.5 12.4 -5.2Q12.4 -5.9 12.4 -6.4Q12.4 -6.8 12.4 -7.1Q12.4 -7.5 12.4 -7.9H18.3V-1.4H19.3V2.4H17.8V0H12.3V2.4ZM16.7 -1.4V-6.5H13.8Q13.8 -5.9 13.8 -5.2Q13.8 -4.5 13.8 -3.9Q13.7 -3.5 13.7 -3.1Q13.7 -2.6 13.5 -2.2Q13.4 -1.7 13.1 -1.4ZM23.9 .1Q22.6 .1 21.8 -.4Q20.9 -.9 20.5 -1.8Q20.1 -2.7 20.1 -3.9Q20.1 -5.1 20.5 -6Q21 -7 21.8 -7.5Q22.7 -8 23.9 -8Q24.7 -8 25.4 -7.7Q26.1 -7.4 26.5 -6.8Q27 -6.2 27.2 -5.5Q27.4 -4.8 27.4 -4Q27.4 -3.9 27.4 -3.7Q27.4 -3.6 27.4 -3.4H21.6Q21.7 -2.8 22 -2.3Q22.2 -1.8 22.7 -1.5Q23.2 -1.2 23.9 -1.2Q24.3 -1.2 24.6 -1.3Q25 -1.4 25.3 -1.7Q25.6 -1.9 25.7 -2.2H27.3Q27.1 -1.4 26.6 -.9Q26.1 -.4 25.4 -.2Q24.6 .1 23.9 .1ZM25.9 -4.6Q25.9 -5.2 25.6 -5.7Q25.3 -6.1 24.9 -6.4Q24.4 -6.7 23.8 -6.7Q23.1 -6.7 22.7 -6.4Q22.2 -6.1 22 -5.6Q21.7 -5.2 21.7 -4.6ZM28.1 -1.4Q28.5 -1.4 28.8 -1.6Q29.1 -1.9 29.2 -2.3Q29.4 -2.7 29.4 -3.1Q29.5 -3.6 29.5 -3.9Q29.5 -4.6 29.6 -5.3Q29.6 -6 29.6 -6.6Q29.6 -7.3 29.6 -7.9H35.4V0H33.8V-6.5H31.1Q31.1 -6 31.1 -5.5Q31 -5 31 -4.5Q31 -4 31 -3.6Q30.9 -3.1 30.9 -2.6Q30.8 -2.1 30.7 -1.7Q30.5 -1.2 30.3 -.9Q30 -.4 29.5 -.2Q29 0 28.1 0ZM39.7 .1Q39.1 .1 38.6 -.1Q38.1 -.2 37.7 -.5Q37.3 -.8 37.1 -1.2Q36.8 -1.7 36.8 -2.3Q36.8 -3 37.1 -3.5Q37.4 -3.9 37.8 -4.2Q38.3 -4.5 38.9 -4.6Q39.5 -4.7 40.2 -4.7H42.1Q42.1 -5.3 41.9 -5.7Q41.7 -6.2 41.4 -6.4Q41 -6.7 40.3 -6.7Q40 -6.7 39.6 -6.6Q39.3 -6.5 39.1 -6.3Q38.8 -6.1 38.7 -5.8H37.1Q37.2 -6.4 37.5 -6.8Q37.9 -7.2 38.3 -7.5Q38.8 -7.8 39.3 -7.9Q39.9 -8 40.5 -8Q41.6 -8 42.3 -7.6Q43 -7.1 43.3 -6.3Q43.6 -5.4 43.6 -4.3V0H42.3L42.2 -1Q41.9 -.5 41.4 -.3Q41 -.1 40.5 0Q40.1 .1 39.7 .1ZM39.9 -1.2Q40.6 -1.2 41.1 -1.4Q41.5 -1.7 41.8 -2.1Q42.1 -2.6 42.1 -3.2V-3.5H40.3Q39.9 -3.5 39.6 -3.5Q39.2 -3.4 39 -3.3Q38.7 -3.2 38.5 -3Q38.4 -2.8 38.4 -2.4Q38.4 -2 38.6 -1.7Q38.8 -1.5 39.1 -1.3Q39.5 -1.2 39.9 -1.2ZM45.3 0V-7.9H46.9V-4.6H50.5V-7.9H52.1V0H50.5V-3.2H46.9V0ZM57.3 .1Q56.1 .1 55.2 -.4Q54.4 -.9 53.9 -1.8Q53.5 -2.7 53.5 -3.9Q53.5 -5.2 53.9 -6.1Q54.4 -7 55.2 -7.5Q56.1 -8 57.3 -8Q58.6 -8 59.4 -7.5Q60.3 -7 60.7 -6.1Q61.2 -5.1 61.2 -3.9Q61.2 -2.7 60.7 -1.8Q60.3 -.9 59.4 -.4Q58.6 .1 57.3 .1ZM57.3 -1.3Q58.1 -1.3 58.6 -1.7Q59.1 -2 59.4 -2.6Q59.6 -3.2 59.6 -3.9Q59.6 -4.7 59.4 -5.3Q59.1 -5.9 58.6 -6.2Q58.1 -6.6 57.3 -6.6Q56.5 -6.6 56 -6.2Q55.5 -5.9 55.3 -5.3Q55 -4.7 55 -3.9Q55 -3.2 55.3 -2.6Q55.5 -2 56 -1.7Q56.5 -1.3 57.3 -1.3ZM66.6 0V-7.9H69.9Q70.4 -7.9 70.9 -7.8Q71.4 -7.8 71.9 -7.6Q72.3 -7.3 72.5 -7Q72.8 -6.6 72.8 -5.9Q72.8 -5.5 72.7 -5.2Q72.6 -4.9 72.4 -4.7Q72.1 -4.4 71.8 -4.3Q72.6 -4.1 72.9 -3.6Q73.2 -3.1 73.2 -2.4Q73.2 -1.7 73 -1.3Q72.7 -.8 72.3 -.6Q71.9 -.3 71.4 -.1Q70.9 0 70.4 0ZM68.1 -1.3H70.1Q70.5 -1.3 70.9 -1.4Q71.2 -1.5 71.5 -1.7Q71.7 -2 71.7 -2.4Q71.7 -2.8 71.5 -3Q71.3 -3.2 71 -3.3Q70.7 -3.4 70.4 -3.4Q70.1 -3.4 69.8 -3.4H68.1ZM68.1 -4.6H69.3Q69.6 -4.6 69.9 -4.6Q70.3 -4.7 70.6 -4.8Q70.9 -4.9 71.1 -5.1Q71.3 -5.3 71.3 -5.6Q71.3 -6.1 71 -6.3Q70.8 -6.5 70.4 -6.5Q70.1 -6.6 69.7 -6.6H68.1ZM78.8 0V-10.6H83.1Q83.9 -10.6 84.6 -10.5Q85.4 -10.3 85.9 -9.9Q86.5 -9.6 86.9 -8.9Q87.2 -8.2 87.2 -7.2Q87.2 -6.4 87 -5.8Q86.7 -5.2 86.2 -4.8Q85.7 -4.3 85 -4.1L87.4 0H85L82.9 -3.7H81V0ZM81 -5.6H83Q83.4 -5.6 83.8 -5.7Q84.2 -5.8 84.5 -6Q84.7 -6.2 84.9 -6.5Q85.1 -6.8 85.1 -7.2Q85.1 -7.8 84.8 -8.1Q84.6 -8.4 84.1 -8.5Q83.7 -8.6 83.1 -8.6H81ZM92.2 .1Q90.9 .1 90.1 -.4Q89.2 -.9 88.7 -1.8Q88.3 -2.7 88.3 -3.9Q88.3 -5.1 88.8 -6.1Q89.2 -7 90.1 -7.5Q91 -8 92.2 -8Q93.1 -8 93.8 -7.7Q94.5 -7.4 94.9 -6.9Q95.4 -6.4 95.6 -5.6Q95.9 -4.9 95.8 -4.1Q95.8 -3.9 95.8 -3.7Q95.8 -3.5 95.8 -3.3H90.4Q90.4 -2.9 90.6 -2.5Q90.8 -2.1 91.2 -1.9Q91.6 -1.7 92.2 -1.7Q92.5 -1.7 92.8 -1.8Q93.2 -1.8 93.4 -2Q93.6 -2.2 93.7 -2.4H95.8Q95.6 -1.6 95 -1Q94.5 -.4 93.8 -.2Q93 .1 92.2 .1ZM93.8 -4.8Q93.8 -5.2 93.6 -5.5Q93.4 -5.9 93.1 -6.1Q92.7 -6.3 92.1 -6.3Q91.6 -6.3 91.2 -6.1Q90.8 -5.9 90.6 -5.5Q90.4 -5.2 90.4 -4.8ZM100.3 .1Q99.1 .1 98.3 -.4Q97.5 -1 97.1 -1.9Q96.7 -2.8 96.7 -4Q96.7 -5.1 97.2 -6.1Q97.6 -7 98.4 -7.5Q99.2 -8 100.5 -8Q100.9 -8 101.3 -7.9Q101.7 -7.8 102.1 -7.7Q102.4 -7.5 102.7 -7.2V-10.6H104.8V0H102.7L102.7 -.9Q102.4 -.5 102.1 -.3Q101.7 -.1 101.2 0Q100.8 .1 100.3 .1ZM100.7 -1.8Q101.4 -1.8 101.8 -2.1Q102.3 -2.4 102.5 -2.9Q102.7 -3.4 102.7 -4Q102.7 -4.6 102.5 -5Q102.3 -5.5 101.8 -5.8Q101.4 -6.1 100.7 -6.1Q100 -6.1 99.6 -5.8Q99.2 -5.5 99 -5Q98.8 -4.5 98.8 -3.9Q98.8 -3.5 98.9 -3.1Q99 -2.7 99.3 -2.4Q99.5 -2.1 99.9 -2Q100.2 -1.8 100.7 -1.8ZM106.6 0V-10.6H110.8Q111.6 -10.6 112.4 -10.5Q113.1 -10.3 113.7 -9.9Q114.3 -9.6 114.6 -8.9Q114.9 -8.2 114.9 -7.2Q114.9 -6.4 114.7 -5.8Q114.4 -5.2 113.9 -4.8Q113.4 -4.3 112.8 -4.1L115.1 0H112.7L110.6 -3.7H108.7V0ZM108.7 -5.6H110.7Q111.2 -5.6 111.5 -5.7Q111.9 -5.8 112.2 -6Q112.5 -6.2 112.6 -6.5Q112.8 -6.8 112.8 -7.2Q112.8 -7.8 112.6 -8.1Q112.3 -8.4 111.9 -8.5Q111.4 -8.6 110.8 -8.6H108.7ZM116.5 0V-7.9H118.6V0ZM117.5 -8.7Q116.9 -8.7 116.6 -9.1Q116.2 -9.4 116.2 -10Q116.2 -10.5 116.6 -10.9Q117 -11.3 117.5 -11.3Q118 -11.3 118.4 -10.9Q118.8 -10.6 118.8 -10Q118.8 -9.4 118.4 -9.1Q118.1 -8.7 117.5 -8.7ZM123.5 0Q122.5 0 121.9 -.2Q121.3 -.5 121 -1.1Q120.7 -1.6 120.7 -2.6V-6H119.5V-7.9H120.7V-10H122.8V-7.9H124.5V-6H122.8V-2.9Q122.8 -2.4 122.9 -2.2Q123.1 -1.9 123.7 -1.9H124.4V0ZM125.4 0V-7.9H127.3L127.5 -7Q127.8 -7.4 128.2 -7.7Q128.5 -7.9 128.9 -8Q129.3 -8 129.6 -8Q130.3 -8 130.8 -7.8Q131.4 -7.5 131.7 -6.9Q132 -7.3 132.4 -7.6Q132.8 -7.8 133.2 -7.9Q133.6 -8 134 -8Q135 -8 135.5 -7.6Q136.1 -7.3 136.3 -6.6Q136.6 -5.9 136.6 -5V0H134.5V-4.5Q134.5 -4.7 134.5 -5Q134.4 -5.3 134.3 -5.5Q134.2 -5.8 134 -6Q133.8 -6.1 133.4 -6.1Q133 -6.1 132.8 -6Q132.5 -5.8 132.4 -5.5Q132.2 -5.2 132.1 -4.9Q132.1 -4.6 132.1 -4.3V0H130V-4.5Q130 -4.7 129.9 -5Q129.9 -5.3 129.8 -5.5Q129.7 -5.8 129.5 -6Q129.2 -6.1 128.8 -6.1Q128.3 -6.1 128 -5.8Q127.7 -5.5 127.6 -5Q127.5 -4.6 127.5 -4.2V0ZM141.7 .1Q140.5 .1 139.6 -.4Q138.7 -.9 138.2 -1.8Q137.7 -2.7 137.7 -3.9Q137.7 -5.2 138.2 -6.1Q138.7 -7 139.6 -7.5Q140.5 -8 141.7 -8Q142.9 -8 143.8 -7.5Q144.7 -7 145.2 -6.1Q145.7 -5.2 145.7 -3.9Q145.7 -2.7 145.2 -1.8Q144.7 -.9 143.8 -.4Q142.9 .1 141.7 .1ZM141.7 -1.8Q142.4 -1.8 142.8 -2.1Q143.2 -2.4 143.4 -2.9Q143.6 -3.4 143.6 -3.9Q143.6 -4.5 143.4 -5Q143.2 -5.5 142.8 -5.8Q142.4 -6.1 141.7 -6.1Q141 -6.1 140.6 -5.8Q140.2 -5.5 140 -5Q139.8 -4.5 139.8 -3.9Q139.8 -3.4 140 -2.9Q140.2 -2.4 140.6 -2.1Q141 -1.8 141.7 -1.8Z"/></svg><span class="h">Сделано в RedRitmo</span></a></footer>
+
+<script>
+(function(){
+  // иконки Lucide (ISC)
+  var IC={
+    logo:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/>',
+    flag:'<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/>',
+    logos:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+    text:'<path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/>',
+    hood:'<path d="M12 22a7 7 0 0 0 7-7V9A7 7 0 0 0 5 9v6a7 7 0 0 0 7 7z"/><path d="M9 15a3 3 0 0 0 6 0V11a3 3 0 0 0-6 0z"/>',
+    zip:'<path d="M12 2v20"/><path d="M8 5h3"/><path d="M13 8h3"/><path d="M8 11h3"/><path d="M13 14h3"/><rect x="9" y="16" width="6" height="6" rx="1"/>',
+    cord:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/>',
+    shirt:'<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
+    layers:'<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+    drop:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+    hook:'<path d="M9 3h6a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z"/><path d="M5 10h6"/>',
+    hat:'<path d="M5 15a7 7 0 0 1 14 0"/><path d="M2 15h17"/><path d="M12 8V6"/>',
+    wind:'<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>',
+    mask:'<path d="M4 7c3 1 13 1 16 0v5a8 8 0 0 1-16 0z"/><path d="M8 12h8"/>',
+    feather:'<path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>',
+    needle:'<path d="M5 19 19 5"/><path d="M16 5a3 3 0 1 1 3 3"/><path d="M3 21c2-1 4-3 4-3"/>'
+  };
+  var NS='http://www.w3.org/2000/svg';
+  function draw(sp){
+    var W=sp.clientWidth,H=sp.clientHeight,svg=sp._svg;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML='';
+    sp._spots.forEach(function(s,k){
+      if(s.type==='dim'){var X0=s.a[0]*W/100,Y0=s.a[1]*H/100,X1=s.b[0]*W/100,Y1=s.b[1]*H/100,dx=X1-X0,dy=Y1-Y0,LL=Math.hypot(dx,dy),nx=-dy/LL,ny=dx/LL,tk=5,o=(s.o||1)*(Math.abs(dy)>Math.abs(dx)?22:11),g=document.createElementNS(NS,'g');g.setAttribute('class','dim');g.style.transitionDelay=d+'s';if(s.c)g.style.color=s.c;var pp=document.createElementNS(NS,'path');pp.setAttribute('d','M'+X0+' '+Y0+'L'+X1+' '+Y1+'M'+(X0-nx*tk)+' '+(Y0-ny*tk)+'L'+(X0+nx*tk)+' '+(Y0+ny*tk)+'M'+(X1-nx*tk)+' '+(Y1-ny*tk)+'L'+(X1+nx*tk)+' '+(Y1+ny*tk));g.appendChild(pp);var te=document.createElementNS(NS,'text');te.setAttribute('x',(X0+X1)/2+nx*o);te.setAttribute('y',(Y0+Y1)/2+ny*o);te.setAttribute('text-anchor','middle');te.setAttribute('dominant-baseline','central');te.style.fontSize=Math.max(9,Math.min(13,W*.024))+'px';te.textContent=s.t;g.appendChild(te);svg.appendChild(g);return;}
+      if(s.type)return;
+      var d=k*0.35,X=function(v){return v*W/100},Y=function(v){return v*H/100},col=s.c||'';
+      if(s.zone){var r=document.createElementNS(NS,'rect');r.setAttribute('x',X(s.zone[0]));r.setAttribute('y',Y(s.zone[1]));r.setAttribute('width',X(s.zone[2]));r.setAttribute('height',Y(s.zone[3]));r.setAttribute('rx',3);r.setAttribute('class','zone');r.style.transitionDelay=d+'s';if(s.zc||col)r.style.color=s.zc||col;svg.appendChild(r)}
+      var w=s.w||30,end=s.side==='r'?Math.min(97,s.lx+w):Math.max(3,s.lx),start=s.side==='r'?s.lx:Math.min(97,s.lx+w);
+      var p=document.createElementNS(NS,'path');
+      p.setAttribute('d','M'+X(s.x)+' '+Y(s.y)+' L'+X(start)+' '+Y(s.ly+3)+' L'+X(end)+' '+Y(s.ly+3));
+      p.setAttribute('class','ln');svg.appendChild(p);
+      var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.style.transitionDelay=(d+.2)+'s';if(col)p.style.color=col;
+      var lb=sp._els[k];lb.style.left=lb.style.right='';lb.style.maxWidth=w+'%';
+      if(s.side==='r')lb.style.right=(100-end)+'%';else lb.style.left=end+'%';
+      lb.style.top=lb.style.bottom='';
+      if(s.below)lb.style.top=(s.ly+4.2)+'%';else lb.style.bottom=(100-(s.ly+2.2))+'%';
+    });
+  }
+  document.querySelectorAll('.spec').forEach(function(sp){
+    var spots=JSON.parse(sp.getAttribute('data-spots'));sp._spots=spots;sp._els=[];
+    var svg=document.createElementNS(NS,'svg');svg.setAttribute('class','lines');svg.setAttribute('aria-hidden','true');sp._svg=svg;sp.appendChild(svg);
+    spots.forEach(function(s,k){
+      var d=k*0.35;
+      if(s.type==='dim'){sp._els.push(null);return;}
+      if(s.type){ // текстовый блок или название
+        var tx=document.createElement('div');tx.className='tx'+(s.type==='title'?' title':'')+(s.panel?' panel':'');
+        tx.style.left=s.x+'%';tx.style.top=s.y+'%';tx.style.width=s.w+'%';tx.style.transitionDelay=(d+.1)+'s';
+        tx.innerHTML=s.type==='title'?'<b>'+s.t+'<i>'+s.t2+'</i></b>':'<b>'+s.t+'</b>'+(s.d?'<span>'+s.d+'</span>':'');
+        if(s.tc){tx.style.color=s.tc;tx.style.textShadow='none'}sp.appendChild(tx);sp._els.push(tx);return;
+      }
+      var pt=document.createElement('i');pt.className='pt';pt.style.left=s.x+'%';pt.style.top=s.y+'%';pt.style.transitionDelay=d+'s';if(s.c)pt.style.color=s.c;sp.appendChild(pt);
+      var lb=document.createElement('span');lb.className='lb'+(s.side==='r'?' r':'');lb.style.transitionDelay=(d+.75)+'s';
+      lb.innerHTML='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(IC[s.icon]||'')+'</svg><span>'+s.t+(s.d?'<small>'+s.d+'</small>':'')+'</span>';
+      if(s.tc){lb.style.color=s.tc;lb.style.textShadow='none'}sp.appendChild(lb);sp._els.push(lb);
+    });
+    var img=sp.querySelector('img');
+    var go=function(){draw(sp)};if(img.complete)go();else img.addEventListener('load',go);
+    new ResizeObserver(go).observe(sp);
+  });
+  // подписи появляются, когда фото на экране: сначала чистое фото, через 1,2 с — подписи
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    var sp=e.target;clearTimeout(sp._t);
+    if(e.isIntersecting&&e.intersectionRatio>.7)sp._t=setTimeout(function(){sp.classList.add('on')},reduce?0:1200);
+    else if(!e.isIntersecting)sp.classList.remove('on');
+  })},{threshold:[0,.7]});
+  document.querySelectorAll('.spec').forEach(function(sp){io.observe(sp)});
+  // карусель
+  var track=document.getElementById('track'),slides=[].slice.call(track.children),cnt=document.getElementById('count');
+  function idx(){var x=track.scrollLeft,b=0,best=1e9;slides.forEach(function(s,i){var dd=Math.abs(s.offsetLeft-track.offsetLeft-parseFloat(getComputedStyle(track).paddingLeft)-x);if(dd<best){best=dd;b=i}});return b}
+  track.addEventListener('scroll',function(){cnt.textContent=(idx()+1)+' / '+slides.length},{passive:true});
+  document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){var i=Math.max(0,Math.min(slides.length-1,idx()+(+b.dataset.go)));track.scrollTo({left:slides[i].offsetLeft-track.offsetLeft-parseFloat(getComputedStyle(track).paddingLeft),behavior:'smooth'})}});
+  // вкладки
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(n===null)return;n=(n+tabs.length)%tabs.length;sel(tabs[n]);tabs[n].focus()})});
+  document.documentElement.classList.add('ready');
+})();
+</script>
+</body>
+</html>
