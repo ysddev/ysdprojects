@@ -9,6 +9,7 @@ import os
 import re
 import sys
 
+import podpis as P
 from podpis import podpis, sign, CSS
 
 NAME = r'(?:YSD(?:\s|&nbsp;)+DEV(?:\s+STUDIO)?|RedRitmo)'
@@ -45,6 +46,7 @@ if __name__ == '__main__':
                 old = open(path, encoding='utf-8', newline='').read()
             except (UnicodeDecodeError, OSError):
                 continue
+            P.CUR = os.path.relpath(path, sys.argv[1])
             new = rebrand(old)
             if new != old:
                 open(path, 'w', encoding='utf-8', newline='').write(new)
