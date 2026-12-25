@@ -1,5 +1,9 @@
 """Студия переехала на redritmo.com: каждая старая работа ведёт на страницу RedRitmo про такую же задачу.
-Папки клиентов (clients/), демо бота (d/), 404 и файлы подтверждения не трогаем.
+С 25.12.2026 по слову владельца («кроме элвиса остальное все перекинь») страницы в папках клиентов тоже ведут на redritmo.com:
+на страницу проекта этого клиента, если она есть, иначе в «Проекты»; счета, договоры и предложения ведут на главную.
+Не трогаем: папки из KEEP, демо бота (d/), 404, файлы подтверждения и все файлы, кроме .html. Картинки, видео, шрифты и PDF
+в папках клиентов остаются на месте: их берут рабочие сайты kakvkusno.ru (clients/kakvkusno-v2) и uiiisport.com (clients/uiii).
+Вернуть папку клиента: добавить её имя в KEEP и запустить сборку (исходники в clients/ не меняются).
 Запуск: python3 tools/moved.py <папка сайта>. Старая витрина целиком — в ветке gh-pages-old."""
 import os, sys
 
@@ -41,6 +45,26 @@ MAP = {
 MAP.update({'collection/dal': 'dalshe/', 'collection/ember': 'zhar/', 'collection/roast': 'zerno/', 'collection/rosa': 'mera/', 'collection/wave': 'noir/', 'atelier': 'atelye-9/', 'avtoshkola': 'avtoshkola-start/', 'barber': 'kraft/', 'boxing': 'udar/', 'dance': 'pa/', 'foto': 'vera-svetlova/', 'drive': 'drayv/', 'english': 'fluent-club/', 'farm': 'zareche/', 'garage': 'garazh-116/', 'hotel': 'lesnaya-tishina/', 'interior': 'obyom/', 'jewelry': 'aurum/', 'kids': 'umka/', 'law': 'status/', 'logistics': 'vostochnyy-vektor/', 'massage': 'tonus/', 'metall': 'stalkonstrukt/', 'nails': 'lak/', 'pizza': 'drovyanaya/', 'stroy': 'osnova/', 'tattoo': 'chernila/', 'wedding': 'belyy-lyon/', 'yoga': 'prana/', 'miniapp': 'penka/', 'kovsh': 'kovsh/', 'okna': 'tyoplyy-kontur/'})
 
 
+# папки клиентов, которые открываются как раньше: Элвис (три варианта) по слову владельца, ЕЛП до его решения
+KEEP = {'elvis', 'elvis-b', 'elvis-c', 'elp'}
+# папка клиента → страница его проекта на redritmo.com без .html
+P = 'proekt-'
+CLIENT = {
+    '66volt': P + '66-volt', 'chaynaya-zaycev': P + 'chaykino', 'osanka': P + 'filosofiya-tela', 'homuting': P + 'homuting',
+    'kakvkusno': P + 'kak-vkusno', 'kakvkusno-v2': P + 'kak-vkusno', 'kraschu': P + 'krashu-sama', 'ladoga-sky-direct-7q4m': P + 'ladoga-sky',
+    'niipbss': P + 'niipbss', 'olgamarkina-psy': P + 'olga-markina', 'parketdekor': P + 'parketdekor', 'parketdekor-help': P + 'parketdekor',
+    'pawsitivecare': P + 'pawsitive-care', 'perila-stroy': P + 'perilastroytorg', 'ruspirog': P + 'ruspirog', 'uiii': P + 'uiii',
+    'put-k-sebe': P + 'istoriya-menya',
+}
+
+
+def client_target(name):
+    if name.startswith(('dogovor-', 'schet-', 'kp-')):
+        return ''
+    hit = CLIENT.get(name)
+    return hit + '.html' if hit else 'Portfolio.html'
+
+
 def target(rel):
     if rel == '.':
         return ''
@@ -52,8 +76,8 @@ def target(rel):
     return 'Portfolio.html'
 
 
-def page(rel):
-    url = SITE + target(rel)
+def page(rel, to=None):
+    url = SITE + (target(rel) if to is None else to)
     tag = rel.replace('/', '-') if rel != '.' else 'home'
     full = url + '?utm_source=ysdprojects&utm_medium=redirect&utm_campaign=' + tag
     return ('<!DOCTYPE html>\n<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -75,3 +99,19 @@ if __name__ == '__main__':
             open(os.path.join(folder, name), 'w', encoding='utf-8').write(page(rel))
             n += 1
     print('страниц ведёт на redritmo.com:', n)
+    c = k = 0
+    croot = os.path.join(ROOT, 'clients')
+    for folder, _, files in os.walk(croot):
+        rel = os.path.relpath(folder, croot).replace(os.sep, '/')
+        if rel == '.':
+            continue
+        name = rel.split('/')[0]
+        for f in files:
+            if not f.endswith('.html') or f.startswith(('yandex_', 'google')):
+                continue
+            if name in KEEP:
+                k += 1
+                continue
+            open(os.path.join(folder, f), 'w', encoding='utf-8').write(page('clients/' + name, client_target(name)))
+            c += 1
+    print('страниц клиентов ведёт на redritmo.com:', c, '| оставлено как есть:', k, sorted(KEEP))
