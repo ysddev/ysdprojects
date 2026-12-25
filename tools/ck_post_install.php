@@ -61,15 +61,4 @@ if (!$d->query("SELECT 1 FROM {$p}banner WHERE name='Главная — перв
 	$lang = (int)$d->query("SELECT language_id FROM {$p}language WHERE code='ru-ru' LIMIT 1")->fetch_row()[0] ?: 1;
 	$d->query("INSERT INTO {$p}banner_image SET banner_id=$bid, language_id=$lang, title='Глиняный чайник и пиала на деревянной чабани', link='', image='$hero', sort_order=0");
 }
-// СДЭК: права на страницу настроек доставки
-$r = $d->query("SELECT user_group_id, permission FROM {$p}user_group");
-while ($g = $r->fetch_assoc()) {
-	$perm = json_decode($g['permission'], true) ?: [];
-	if (!in_array('marketplace/extension', isset($perm['access']) ? $perm['access'] : [])) continue;
-	foreach (['access', 'modify'] as $t) {
-		$perm[$t] = isset($perm[$t]) ? $perm[$t] : [];
-		if (!in_array('extension/shipping/ck_delivery', $perm[$t])) $perm[$t][] = 'extension/shipping/ck_delivery';
-	}
-	$d->query("UPDATE {$p}user_group SET permission='" . $d->real_escape_string(json_encode($perm)) . "' WHERE user_group_id=" . (int)$g['user_group_id']);
-}
 echo "POST_INSTALL_OK\n";
