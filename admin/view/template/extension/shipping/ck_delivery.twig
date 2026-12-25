@@ -1,0 +1,64 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header"><div class="container-fluid">
+    <div class="pull-right">
+      <button type="submit" form="form-shipping" title="Сохранить" class="btn btn-primary"><i class="fa fa-save"></i></button>
+      <a href="{{ cancel }}" title="Отмена" class="btn btn-default"><i class="fa fa-reply"></i></a>
+    </div>
+    <h1>{{ heading_title }}</h1>
+    <ul class="breadcrumb">{% for b in breadcrumbs %}<li><a href="{{ b.href }}">{{ b.text }}</a></li>{% endfor %}</ul>
+  </div></div>
+  <div class="container-fluid">
+    {% if error_warning %}<div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}</div>{% endif %}
+    {% if success %}<div class="alert alert-success"><i class="fa fa-check-circle"></i> {{ success }}</div>{% endif %}
+    {% if check %}<div class="alert {{ check.ok ? 'alert-success' : 'alert-danger' }}" id="ck-check"><b>{{ check.ok ? 'СДЭК подключён' : 'СДЭК не подключён' }}</b>{% for r in check.rows %}<br>{{ r }}{% endfor %}</div>
+    {% else %}<div class="alert alert-info">Вставьте Account и Secure password и нажмите «Сохранить». Пока ключей нет, покупатель видит доставку «по тарифу службы, оплата при получении».</div>{% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading"><h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_edit }}</h3></div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" id="form-shipping" class="form-horizontal">
+          <h4 style="margin:26px 0 14px">Ключи СДЭК</h4>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-account">Account (логин)</label>
+            <div class="col-sm-9"><input type="text" name="shipping_ck_delivery_account" value="{{ account }}" id="i-account" class="form-control" autocomplete="off" /><p class="help-block">Из личного кабинета СДЭК: Интеграция → Ключи интеграции</p></div></div>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-secure">Secure password (пароль)</label>
+            <div class="col-sm-9"><input type="password" name="shipping_ck_delivery_secure" value="" id="i-secure" class="form-control" autocomplete="new-password" placeholder="{% if has_secure %}сохранён, оставьте пустым, чтобы не менять{% endif %}" /></div></div>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-from_code">Код города отправки</label>
+            <div class="col-sm-9"><input type="number" name="shipping_ck_delivery_from_code" value="{{ from_code }}" id="i-from_code" class="form-control" autocomplete="off" /><p class="help-block">44 — Москва</p></div></div>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-cdek_status">Точная цена СДЭК на сайте</label>
+            <div class="col-sm-9"><select name="shipping_ck_delivery_cdek_status" id="i-cdek_status" class="form-control"><option value="1"{% if cdek_status %} selected{% endif %}>Включена</option><option value="0"{% if not cdek_status %} selected{% endif %}>Выключена: «по тарифу службы, оплата при получении»</option></select></div></div>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-courier">СДЭК курьером до двери</label>
+            <div class="col-sm-9"><select name="shipping_ck_delivery_courier" id="i-courier" class="form-control"><option value="1"{% if courier %} selected{% endif %}>Показывать</option><option value="0"{% if not courier %} selected{% endif %}>Не показывать</option></select></div></div>
+          <h4 style="margin:26px 0 14px">Посылка</h4>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-box_l">Длина коробки, см</label>
+            <div class="col-sm-9"><input type="number" name="shipping_ck_delivery_box_l" value="{{ box_l }}" id="i-box_l" class="form-control" autocomplete="off" /></div></div>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-box_w">Ширина, см</label>
+            <div class="col-sm-9"><input type="number" name="shipping_ck_delivery_box_w" value="{{ box_w }}" id="i-box_w" class="form-control" autocomplete="off" /></div></div>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-box_h">Высота, см</label>
+            <div class="col-sm-9"><input type="number" name="shipping_ck_delivery_box_h" value="{{ box_h }}" id="i-box_h" class="form-control" autocomplete="off" /></div></div>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-box_weight">Вес пустой коробки, г</label>
+            <div class="col-sm-9"><input type="number" name="shipping_ck_delivery_box_weight" value="{{ box_weight }}" id="i-box_weight" class="form-control" autocomplete="off" /><p class="help-block">Прибавляется к весу чая</p></div></div>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-box_capacity">Сколько граммов товара входит в коробку</label>
+            <div class="col-sm-9"><input type="number" name="shipping_ck_delivery_box_capacity" value="{{ box_capacity }}" id="i-box_capacity" class="form-control" autocomplete="off" /><p class="help-block">Если заказ тяжелее, сайт посчитает две коробки и больше</p></div></div>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-item_weight">Вес товара, если он не указан в карточке, г</label>
+            <div class="col-sm-9"><input type="number" name="shipping_ck_delivery_item_weight" value="{{ item_weight }}" id="i-item_weight" class="form-control" autocomplete="off" /><p class="help-block">Например, для чайников и чашек</p></div></div>
+          <h4 style="margin:26px 0 14px">Цена для покупателя</h4>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-add_rub">Добавить к цене СДЭК, ₽</label>
+            <div class="col-sm-9"><input type="number" name="shipping_ck_delivery_add_rub" value="{{ add_rub }}" id="i-add_rub" class="form-control" autocomplete="off" step=any /><p class="help-block">Например, за упаковку. 0 — ровно по тарифу</p></div></div>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-add_percent">Добавить к цене СДЭК, %</label>
+            <div class="col-sm-9"><input type="number" name="shipping_ck_delivery_add_percent" value="{{ add_percent }}" id="i-add_percent" class="form-control" autocomplete="off" step=any /></div></div>
+          <h4 style="margin:26px 0 14px">Для специалиста</h4>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-tariff_pvz">Тариф до пункта выдачи</label>
+            <div class="col-sm-9"><input type="number" name="shipping_ck_delivery_tariff_pvz" value="{{ tariff_pvz }}" id="i-tariff_pvz" class="form-control" autocomplete="off" /><p class="help-block">136 — посылка склад — склад</p></div></div>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-tariff_door">Тариф курьером</label>
+            <div class="col-sm-9"><input type="number" name="shipping_ck_delivery_tariff_door" value="{{ tariff_door }}" id="i-tariff_door" class="form-control" autocomplete="off" /><p class="help-block">137 — посылка склад — дверь</p></div></div>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-status">Способ доставки</label>
+            <div class="col-sm-9"><select name="shipping_ck_delivery_status" id="i-status" class="form-control"><option value="1"{% if status %} selected{% endif %}>Включён</option><option value="0"{% if not status %} selected{% endif %}>Выключен</option></select></div></div>
+          <div class="form-group"><label class="col-sm-3 control-label" for="i-sort_order">Порядок в списке</label>
+            <div class="col-sm-9"><input type="number" name="shipping_ck_delivery_sort_order" value="{{ sort_order }}" id="i-sort_order" class="form-control" autocomplete="off" /></div></div>
+          <div class="text-right"><button type="submit" class="btn btn-primary">Сохранить и проверить</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}

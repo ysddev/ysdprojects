@@ -94,7 +94,7 @@ class ControllerCheckoutPaymentMethod extends Controller {
 		}
 
 		if (isset($this->session->data['comment'])) {
-			$data['comment'] = trim(preg_replace('/\s*\[Согласие на обработку ПДн:[^\]]*\]\s*$/u', '', $this->session->data['comment']));
+			$data['comment'] = trim(preg_replace(array('/\s*\[Согласие на обработку ПДн:[^\]]*\]\s*$/u', '/\s*\[СДЭК:[^\]]*\]\s*$/u'), '', $this->session->data['comment']));
 		} else {
 			$data['comment'] = '';
 		}
@@ -187,6 +187,11 @@ class ControllerCheckoutPaymentMethod extends Controller {
 			$this->session->data['ck_ads'] = empty($this->request->post['ck_ads']) ? 0 : 1;
 			// Отметка о согласиях попадает в комментарий заказа, чтобы её было видно в панели
 			$marks = "\n\n[Согласие на обработку ПДн: да, " . date('d.m.Y H:i') . "; согласие на рассылку: " . ($this->session->data['ck_ads'] ? 'да' : 'нет') . "]";
+			// Полный адрес пункта выдачи СДЭК: по нему собирают посылку
+			$ck = isset($this->session->data['shipping_method']['ck_point']) ? $this->session->data['shipping_method']['ck_point'] : null;
+			if ($ck) {
+				$marks = "\n\n[СДЭК: пункт выдачи " . $ck['code'] . ", " . str_replace(array('[', ']'), '', $ck['name'] . ", " . $ck['address']) . "]" . $marks;
+			}
 			$this->session->data['comment'] = trim($comment . $marks);
 		}
 
