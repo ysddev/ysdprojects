@@ -14,6 +14,7 @@ import re
 import sys
 import urllib.request
 
+from moved import KEEP, client_target, page as moved_page  # с 25.12.2026 страницы клиентов ведут на redritmo.com
 from rebrand import rebrand
 
 BASE = "https://demo.ysdprojects.space"
@@ -48,6 +49,8 @@ def main(out: str) -> int:
         if b"<html" not in html[:2000].lower() and b"<!doctype" not in html[:200].lower():
             continue
         html = rebrand(html.decode("utf-8", "replace")).encode("utf-8")  # 23.12: студия — RedRitmo
+        if slug not in KEEP:  # 25.12: по слову владельца всё на ysdprojects.space ведёт на RedRitmo, демо бота тоже
+            html = moved_page("clients/" + slug, client_target(slug)).encode("utf-8")
         folder = os.path.join(out, "clients", slug)
         os.makedirs(os.path.join(folder, "img"), exist_ok=True)
         page = os.path.join(folder, "index.html")
