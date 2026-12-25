@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ЭЛВИС-ПЛЮС — российский разработчик средств защиты информации</title>
+<meta name="description" content="ЗАСТАВА и ОПЛОТ — российские решения для защиты корпоративных сетей и рабочих мест. Калькулятор, партнёрская программа, новости.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="site.css?v=2612240342">
+<style id="rr-css">/* Плашка студии RedRitmo: одна и та же на всех сайтах. Фон прозрачный, тонкая рамка, красный только знак */a.rrS.rrS.rrS{all:unset;box-sizing:border-box;display:inline-block;width:204px;max-width:100%;position:relative;vertical-align:middle;justify-self:start;align-self:center;flex:none;line-height:0;margin:8px 0;border-radius:11px;cursor:pointer;--rrt:#17171a;-webkit-tap-highlight-color:transparent}a.rrS.rrS.rrS.w{--rrt:#fff}a.rrS.rrS.rrS svg{all:unset;display:block;width:100%;height:auto;pointer-events:none}a.rrS.rrS.rrS :is(circle,path,g){stroke:none;opacity:1}a.rrS.rrS.rrS .f{stroke-width:1;stroke-opacity:.26;transition:stroke-opacity .2s}a.rrS.rrS.rrS .h{all:unset;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;font-size:12px;line-height:1}a.rrS.rrS.rrS:focus-visible{outline:2px solid #d31f37;outline-offset:3px}@media(hover:hover){a.rrS.rrS.rrS:hover .f{stroke-opacity:.75}}@media print{a.rrS.rrS.rrS{display:none}}</style>
+<style>
+/* Главная */
+.hero {position:relative;background:var(--graphite);color:#fff;overflow:hidden}
+.slides {position:relative;display:grid}
+.slide {grid-area:1/1;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);min-height:clamp(470px,38vw,560px);opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+.slide.on {opacity:1;visibility:visible;transition:opacity .9s ease}
+.slide .slide-text {opacity:0;transition:opacity .25s ease}
+.slide.on .slide-text {opacity:1;transition:opacity .5s ease .4s}
+.slide-text {display:flex;flex-direction:column;justify-content:center;padding:56px clamp(24px,4vw,56px) 96px max(var(--gutter),calc((100vw - var(--wrap))/2))}
+.eyebrow {display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.eyebrow::before {content:"";width:28px;height:2px;background:var(--amber)}
+.product-name {margin-top:22px;font-size:18px;font-weight:700;color:var(--amber)}
+.slide h2,.hero h1.slide-title {margin-top:8px;font-size:clamp(34px,3.5vw,52px);line-height:1.08;letter-spacing:-.025em;max-width:12em}
+.slide p {margin-top:18px;max-width:30em;color:var(--on-dark);font-size:clamp(16px,1.2vw,18px)}
+.slide .actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.slide-visual {position:relative;min-height:100%}
+.slide-visual.tone img {position:absolute;inset:0}
+.slide-visual::after {background:linear-gradient(90deg,#202c33 0%,#202c3300 30%),linear-gradient(115deg,#202c33aa 0%,#202c3322 50%,#e5a05230 100%)}
+.stage {background:radial-gradient(70% 80% at 62% 56%,#3a3f3a 0%,#25323a 46%,#202c33 80%)}
+.stage::before {content:"";position:absolute;inset:0;background:radial-gradient(#ffffff17 1px,transparent 1.2px) 0 0/22px 22px;mask:radial-gradient(70% 70% at 60% 50%,#000 30%,transparent 75%)}
+.stage .device {position:absolute;left:50%;top:54%;width:min(78%,560px);transform:translate(-50%,-50%);filter:drop-shadow(0 34px 28px #0009);z-index:2}
+.orbits {position:absolute;left:52%;top:55%;width:118%;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
+.orbits.back {z-index:1}
+.orbits.front {z-index:3}
+.hero-ui {position:absolute;left:0;right:0;bottom:30px;z-index:5;pointer-events:none}
+.hero-ui .wrap {display:flex;align-items:center;gap:18px}
+.dots {display:flex;gap:8px;pointer-events:auto}
+.dots button {width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before {content:"";width:28px;height:3px;border-radius:2px;background:#ffffff4d;transition:background .3s}
+.dots button[aria-current=true]::before {background:var(--amber)}
+.counter {font-size:14px;color:var(--on-dark);font-variant-numeric:tabular-nums}
+.arrows {display:flex;gap:10px;margin-left:auto;pointer-events:auto}
+.arrows button {display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff59;background:#202c3366;color:#fff;cursor:pointer}
+.arrows button:hover {border-color:var(--amber);color:var(--amber)}
+.arrows .icon {width:18px;height:18px}
+
+.facts {background:var(--mist)}
+.facts .wrap {display:grid;grid-template-columns:1.25fr repeat(3,1fr);align-items:center}
+.facts .lead-in {padding:34px 32px 34px 0;font-size:17px;font-weight:700;line-height:1.45}
+.fact {padding:30px 0 30px clamp(20px,2.6vw,36px);border-left:1px solid #cfd7da}
+.fact b {display:block;font-size:clamp(34px,3vw,44px);line-height:1;letter-spacing:-.02em}
+.fact span {display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+
+.products {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pcard {position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);min-height:260px;border-radius:var(--radius);overflow:hidden;background:var(--graphite);color:#fff;text-decoration:none;isolation:isolate;transition:transform .25s ease,box-shadow .25s ease}
+.pcard:hover {transform:translateY(-3px);box-shadow:0 18px 40px #202c3333}
+.pcard .text {display:flex;flex-direction:column;padding:clamp(22px,2.4vw,32px)}
+.pcard .mark {width:44px;height:44px;border-radius:8px;background:#fff;padding:5px;object-fit:contain}
+.pcard h3 {margin-top:18px;font-size:clamp(26px,2.2vw,32px);letter-spacing:-.01em}
+.pcard p {margin-top:10px;color:var(--on-dark);font-size:16px}
+.pcard .more {margin-top:auto;padding-top:22px}
+.pcard .pic {position:relative}
+.pcard .pic img {position:absolute;inset:0}
+.pcard .pic.stage img {position:absolute;inset:auto;left:50%;top:52%;width:auto;height:auto;max-width:88%;max-height:80%;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 20px 18px #0008)}
+.pcard .pic::after {background:linear-gradient(90deg,#202c33 0%,#202c3300 34%),linear-gradient(115deg,#202c3399,#e5a05230)}
+.pcard .pic.stage::after {content:none}
+.calc-band {margin-top:20px}
+.calc-band .btn {flex:none}
+
+.cards2 {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.icard {display:flex;gap:20px;padding:clamp(22px,2.4vw,30px);border:1px solid var(--line);border-radius:var(--radius);background:#fff;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.icard:hover {border-color:#c9d1d5;box-shadow:0 12px 30px #202c3314}
+.icard h3 {font-size:clamp(20px,1.6vw,23px)}
+.icard p {margin-top:6px;color:var(--muted);font-size:15px}
+.icard .more {margin-top:14px}
+
+.partners h2 {color:#fff}
+.pp {position:relative;display:flex;align-items:center;gap:20px;padding:clamp(24px,2.6vw,34px);border-radius:var(--radius);background:var(--graphite-2);text-decoration:none;color:#fff;border:1px solid #ffffff14;transition:border-color .2s;text-align:left;width:100%;cursor:pointer}
+.pp.warm {background:var(--graphite-warm)}
+.pp:hover {border-color:#e5a05280}
+.pp .text {flex:1;min-width:0}
+.pp h3 {font-size:clamp(21px,1.7vw,25px)}
+.pp p {margin-top:6px;font-size:15px}
+.pp .go {display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;border:1px solid #ffffff59;color:#fff}
+.pp.warm .go {background:var(--amber);border-color:var(--amber);color:var(--graphite)}
+
+.ncard {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;text-decoration:none;min-height:230px;transition:box-shadow .2s}
+.ncard:hover {box-shadow:0 12px 30px #202c3314}
+.ncard .pic img {position:absolute;inset:0}
+.ncard .text {display:flex;flex-direction:column;padding:clamp(20px,2.2vw,28px)}
+.ncard .kind {font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink)}
+.ncard h3 {margin-top:10px;font-size:clamp(18px,1.4vw,21px);line-height:1.3}
+.ncard time,.ncard p {margin-top:8px;font-size:14px;color:var(--muted)}
+.ncard .more {margin-top:auto;padding-top:18px}
+.contact-band {margin-top:20px}
+
+@media(max-width:1100px){
+  .facts .wrap {grid-template-columns:repeat(3,1fr)}
+  .facts .lead-in {grid-column:1/-1;padding:28px 0 6px}
+  .fact:first-of-type {border-left:0;padding-left:0}
+  .pcard {grid-template-columns:1fr;grid-template-rows:auto 200px}
+  .pcard .pic {order:2}
+  .pcard .pic::after {background:linear-gradient(180deg,#202c33 0%,#202c3300 30%),linear-gradient(115deg,#202c3399,#e5a05230)}
+}
+@media(max-width:860px){
+  .slide {grid-template-columns:1fr;grid-template-rows:clamp(220px,52vw,380px) auto;min-height:0}
+  .slide-visual {grid-row:1}
+  .slide-visual::after {background:linear-gradient(0deg,#202c33 0%,#202c3300 40%),linear-gradient(115deg,#202c33aa 0%,#202c3322 50%,#e5a05230 100%)}
+  .slide-text {padding:8px var(--gutter) 100px}
+  .stage .device {width:min(72%,420px)}
+  .orbits {width:110%}
+  .products,.cards2 {grid-template-columns:1fr}
+  .ncard {grid-template-columns:1fr;grid-template-rows:180px auto}
+}
+@media(max-width:640px){
+  .fact {padding:14px 0 22px 14px}
+  .fact b {font-size:30px}
+  .fact span {font-size:13px}
+  .slide h2,.hero h1.slide-title {font-size:clamp(30px,8.4vw,38px)}
+  .slide .actions .btn {flex:1 1 100%}
+  .icard {flex-direction:column;gap:14px}
+  .arrows button {width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){.slide {transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="calc-icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6.5h8M8 11h.2m3.7 0h.2m3.7 0h.2M8 14.5h.2m3.7 0h.2m3.7 0h.2M8 18h.2m3.7 0h.2m3.7 0h.2"/></symbol>
+  <symbol id="nodes" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M10.9 6.9 6.1 16m6.9-9.1 4.9 9.1M7.2 18h9.6"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></symbol>
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6m-6 4h4"/></symbol>
+</svg>
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href=""><img src="img/logo-color.svg" width="2812" height="642" alt="ЭЛВИС-ПЛЮС — Защита без границ"></a>
+    <nav class="nav" aria-label="Основное меню">
+      <ul>
+        <li class="nav-item"><button class="nav-link" type="button" aria-expanded="false" aria-controls="m-products">Продукты<svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+          <div class="drop mega" id="m-products">
+            <a href="#products"><img src="img/zastava-icon.png" alt=""><b>ЗАСТАВА</b><span>Защита корпоративных сетей: VPN-шлюзы, межсетевые экраны, управление</span></a>
+            <a href="#products"><img src="img/bdm-icon.png" alt=""><b>ОПЛОТ</b><span>Базовый доверенный модуль для защищённых рабочих мест</span></a>
+          </div></li>
+        <li class="nav-item"><button class="nav-link" type="button" aria-expanded="false" aria-controls="m-expertise">Экспертиза<svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+          <div class="drop" id="m-expertise"><a href="#expertise">Наши компетенции</a><a href="#expertise">Реализованные проекты</a></div></li>
+        <li class="nav-item"><button class="nav-link" type="button" aria-expanded="false" aria-controls="m-partners">Партнёрам<svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+          <div class="drop" id="m-partners"><a href="#partners">Стать партнёром</a><a href="#partners">Найти партнёра</a></div></li>
+        <li class="nav-item"><a class="nav-link" href="#support">Поддержка</a></li>
+        <li class="nav-item"><button class="nav-link" type="button" aria-expanded="false" aria-controls="m-press">Пресс-центр<svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+          <div class="drop" id="m-press"><a href="#press">Новости</a><a href="#press">Мероприятия</a><a href="#press">Материалы для СМИ</a></div></li>
+        <li class="nav-item"><a class="nav-link" href="#contacts">О компании</a></li>
+      </ul>
+      <div class="mobile-only">
+        <button class="btn btn-line" type="button" data-modal="login"><svg class="icon" aria-hidden="true"><use href="#user"/></svg>Партнёрский кабинет</button>
+        <button class="btn btn-amber" type="button" data-modal="contact">Связаться с нами</button>
+      </div>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn search-toggle" type="button" aria-label="Поиск по сайту"><svg class="icon" aria-hidden="true"><use href="#search"/></svg></button>
+      <button class="btn btn-line cabinet" type="button" data-modal="login" aria-label="Партнёрский кабинет" title="Партнёрский кабинет"><svg class="icon" aria-hidden="true"><use href="#user"/></svg>Кабинет</button>
+      <button class="btn btn-amber contact-btn" type="button" data-modal="contact">Связаться с нами</button>
+      <button class="icon-btn burger" type="button" aria-label="Меню" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#bars"/></svg></button>
+    </div>
+  </div>
+  <div class="search-panel">
+    <div class="wrap">
+      <form class="search-field" role="search"><label class="visually-hidden" for="search-q">Поиск по сайту</label><input id="search-q" type="search" placeholder="Продукт, артикул, новость" autocomplete="off"><button class="btn btn-dark" type="submit">Найти</button></form>
+      <ul class="search-results"></ul>
+      <p class="search-empty" hidden>Ничего не нашли. Попробуйте другое слово, например «ЗАСТАВА» или «партнёр».</p>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-roledescription="карусель" aria-label="Главные продукты и партнёрская программа">
+    <div class="slides">
+      <article class="slide on" aria-roledescription="слайд" aria-label="1 из 3">
+        <div class="slide-text">
+          <span class="eyebrow">Флагманский продукт</span>
+          <span class="product-name">ЗАСТАВА</span>
+          <h1 class="slide-title">Технологии, которым доверяют</h1>
+          <p>Российские решения для сетевой безопасности: VPN-шлюзы, межсетевые экраны и централизованное управление.</p>
+          <div class="actions"><a class="btn btn-amber" href="#products">Подробнее о продукте <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn btn-ghost" href="calculator/">Рассчитать стоимость</a></div>
+        </div>
+        <div class="slide-visual stage" aria-hidden="true">
+          <svg class="orbits back" viewBox="0 0 800 800" aria-hidden="true">
+          <defs>
+            <linearGradient id="orbit-amber" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="800" y2="0">
+              <stop offset="0" stop-color="#e5a052" stop-opacity=".2"/><stop offset=".28" stop-color="#f6c98c"/>
+              <stop offset=".6" stop-color="#e5a052"/><stop offset=".92" stop-color="#c27420" stop-opacity=".4"/><stop offset="1" stop-color="#c27420" stop-opacity=".08"/>
+            </linearGradient>
+            <filter id="orbit-glow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+          </defs>
+          <g transform="rotate(-11 400 400)" fill="none">
+            <ellipse cx="400" cy="400" rx="388" ry="150" stroke="url(#orbit-amber)" stroke-width="16" opacity=".4" filter="url(#orbit-glow)"/>
+            <ellipse cx="400" cy="400" rx="388" ry="150" stroke="url(#orbit-amber)" stroke-width="2.4"/>
+            <ellipse cx="400" cy="430" rx="318" ry="104" stroke="url(#orbit-amber)" stroke-width="9" opacity=".28" filter="url(#orbit-glow)"/>
+            <ellipse cx="400" cy="430" rx="318" ry="104" stroke="url(#orbit-amber)" stroke-width="1.3" opacity=".75"/>
+          </g>
+        </svg>
+          <img class="device" src="img/zastava-device.png" alt="" width="1000" height="452">
+          <svg class="orbits front" viewBox="0 0 800 800" aria-hidden="true">
+          <g transform="rotate(-11 400 400)" fill="none">
+            <clipPath id="orbit-near-a"><rect x="-40" y="400" width="880" height="200"/></clipPath>
+            <clipPath id="orbit-near-b"><rect x="-40" y="430" width="880" height="200"/></clipPath>
+            <ellipse cx="400" cy="400" rx="388" ry="150" stroke="url(#orbit-amber)" stroke-width="16" opacity=".4" filter="url(#orbit-glow)" clip-path="url(#orbit-near-a)"/>
+            <ellipse cx="400" cy="400" rx="388" ry="150" stroke="url(#orbit-amber)" stroke-width="2.4" clip-path="url(#orbit-near-a)"/>
+            <ellipse cx="400" cy="430" rx="318" ry="104" stroke="url(#orbit-amber)" stroke-width="9" opacity=".28" filter="url(#orbit-glow)" clip-path="url(#orbit-near-b)"/>
+            <ellipse cx="400" cy="430" rx="318" ry="104" stroke="url(#orbit-amber)" stroke-width="1.3" opacity=".75" clip-path="url(#orbit-near-b)"/>
+          </g>
+        </svg>
+        </div>
+      </article>
+      <article class="slide" aria-roledescription="слайд" aria-label="2 из 3">
+        <div class="slide-text">
+          <span class="eyebrow">Доверенная среда</span>
+          <span class="product-name">ОПЛОТ</span>
+          <h2>Базовый доверенный модуль</h2>
+          <p>Создаёт доверенную вычислительную среду на устройствах Intel x64 без аппаратных модулей безопасности.</p>
+          <div class="actions"><a class="btn btn-amber" href="#products" tabindex="-1">Подробнее о продукте <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </div>
+        <div class="slide-visual tone"><img src="img/bdm-laptop.jpg" alt="" width="1200" height="800" loading="lazy"></div>
+      </article>
+      <article class="slide" aria-roledescription="слайд" aria-label="3 из 3">
+        <div class="slide-text">
+          <span class="eyebrow">Партнёрская программа</span>
+          <h2 style="margin-top:22px">Развиваем бизнес вместе</h2>
+          <p>Для дистрибьюторов и интеграторов: регистрация проектов, прайс-лист и материалы в партнёрском кабинете.</p>
+          <div class="actions"><button class="btn btn-amber" type="button" data-modal="partner" tabindex="-1">Стать партнёром <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><a class="btn btn-ghost" href="#partners" tabindex="-1">Найти партнёра</a></div>
+        </div>
+        <div class="slide-visual tone"><img src="img/soc.jpg" alt="" width="1400" height="788" loading="lazy"></div>
+      </article>
+    </div>
+    <div class="hero-ui">
+      <div class="wrap">
+        <div class="dots" role="group" aria-label="Выбор слайда"><button type="button" aria-label="Слайд 1: ЗАСТАВА" aria-current="true"></button><button type="button" aria-label="Слайд 2: ОПЛОТ"></button><button type="button" aria-label="Слайд 3: партнёрская программа"></button></div>
+        <span class="counter" aria-hidden="true">01 / 03</span>
+        <div class="arrows"><button type="button" class="prev" aria-label="Предыдущий слайд"><svg class="icon" aria-hidden="true"><use href="#left"/></svg></button><button type="button" class="next" aria-label="Следующий слайд"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Компания в цифрах">
+    <div class="wrap">
+      <p class="lead-in">ЭЛВИС-ПЛЮС — российский разработчик решений в сфере информационной безопасности.</p>
+      <div class="fact"><b>35</b><span>лет на рынке</span></div>
+      <div class="fact"><b>100+</b><span>реализованных проектов</span></div>
+      <div class="fact"><b>XX+</b><span>защищённых устройств</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="wrap">
+      <div class="section-head"><h2>Наши продукты</h2></div>
+      <div class="products">
+        <a class="pcard" href="#products">
+          <div class="text"><img class="mark" src="img/zastava-icon.png" alt="" width="64" height="64"><h3>ЗАСТАВА</h3><p>Решения для защиты корпоративных сетей.</p><span class="more">Подробнее о продукте <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div>
+          <div class="pic tone stage"><img src="img/zastava-device.png" alt="Аппаратно-программный комплекс ЗАСТАВА" width="1000" height="452" loading="lazy"></div>
+        </a>
+        <a class="pcard" href="#products">
+          <div class="text"><img class="mark" src="img/bdm-icon.png" alt="" width="64" height="64"><h3>ОПЛОТ</h3><p>Базовый доверенный модуль.</p><span class="more">Подробнее о продукте <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div>
+          <div class="pic tone"><img src="img/bdm-laptop.jpg" alt="" width="1200" height="800" loading="lazy"></div>
+        </a>
+      </div>
+      <div class="band calc-band">
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#calc-icon"/></svg></span>
+        <div class="text"><h3>Подберите подходящие продукты</h3><p>Сформируйте спецификацию и рассчитайте её стоимость.</p></div>
+        <a class="btn btn-dark" href="calculator/">Перейти к расчёту <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="expertise" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><h2>Экспертиза</h2></div>
+      <div class="cards2">
+        <a class="icard" href="#expertise"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#nodes"/></svg></span><div><h3>Наши компетенции</h3><p>Технологическая экспертиза в сфере информационной безопасности.</p><span class="more">Подробнее <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div></a>
+        <a class="icard" href="#expertise"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg></span><div><h3>Реализованные проекты</h3><p>Опыт защиты инфраструктуры организаций.</p><span class="more">Подробнее <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark partners" id="partners">
+    <div class="wrap">
+      <div class="section-head"><h2>Партнёрская программа</h2></div>
+      <div class="cards2">
+        <button class="pp warm" type="button" data-modal="partner"><div class="text"><h3>Стать партнёром</h3><p>Развивайте бизнес вместе с ЭЛВИС-ПЛЮС.</p></div><span class="go"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></button>
+        <a class="pp" href="#partners"><div class="text"><h3>Найти партнёра</h3><p>Выберите партнёра или дистрибьютора в вашем регионе.</p></div><span class="go"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="press">
+    <div class="wrap">
+      <div class="section-head"><h2>Новости и мероприятия</h2></div>
+      <div class="cards2">
+        <a class="ncard" href="#press">
+          <div class="pic tone"><img src="img/network-icons.jpg" alt="" width="1400" height="933" loading="lazy"></div>
+          <div class="text"><span class="kind">Новости</span><h3>ЭЛВИС-ПЛЮС и SafeTech Lab подтвердили совместимость «ЗАСТАВА» с центром сертификации SafeTech CA</h3><time datetime="2026-12-11">11 декабря 2026</time><span class="more">Все новости <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div>
+        </a>
+        <a class="ncard" href="#press">
+          <div class="pic tone"><img src="img/cybersecurity.jpg" alt="" width="1400" height="958" loading="lazy"></div>
+          <div class="text"><span class="kind">Мероприятия</span><h3>Встречи и профессиональные события</h3><p>Здесь появится ближайшее мероприятие с датой и регистрацией.</p><span class="more">Все мероприятия <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div>
+        </a>
+      </div>
+      <div class="band contact-band" id="support">
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg></span>
+        <div class="text"><h3>Свяжитесь с нами</h3><p>Ответим на вопросы о продуктах, поддержке и сотрудничестве.</p></div>
+        <button class="btn btn-amber" type="button" data-modal="contact">Связаться с нами <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot" id="contacts">
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="Разделы сайта"><a href="#products">Продукты</a><a href="#expertise">Экспертиза</a><a href="#partners">Партнёрам</a><a href="#support">Поддержка</a><a href="#press">Пресс-центр</a><a href="#contacts">О компании</a></nav>
+    <div class="foot-cols">
+      <div><img class="logo" src="img/logo-light.svg" width="2812" height="642" alt="ЭЛВИС-ПЛЮС"><p>Российский разработчик средств защиты информации с 1991 года.</p></div>
+      <div><h4>Телефон</h4><ul><li><a href="tel:+74952760211">+7 (495) 276-02-11</a></li><li>Пн–Пт, 9:00–18:00</li></ul></div>
+      <div><h4>Электронная почта</h4><ul><li><a href="mailto:info@elvis.ru">info@elvis.ru</a> — общие вопросы</li><li><a href="mailto:partners@elvis.ru">partners@elvis.ru</a> — партнёрам</li></ul></div>
+      <div><h4>Адрес</h4><p>Москва, Зеленоград, Солнечная аллея, д.&nbsp;6, помещение VI, офис&nbsp;7</p><button class="btn btn-ghost" type="button" data-modal="subscribe" style="margin-top:16px">Подписаться на рассылку</button></div>
+    </div>
+    <div class="foot-legal">
+      <a href="#" data-doc>Политика обработки персональных данных</a><a href="#" data-doc>Согласие на обработку данных</a><a href="#" data-doc>Условия использования</a>
+      <span class="copy">© АО «ЭЛВИС-ПЛЮС», 1991–2026</span>
+      <a class="rrS w" href="https://redritmo.com/?utm_source=client_site&amp;utm_medium=badge&amp;utm_campaign=elvis-plus" target="_blank" rel="noopener"><svg viewBox="0 0 204 42" width="204" height="42" aria-hidden="true"><rect class="f" x=".5" y=".5" width="203" height="41" rx="10.5" style="fill:none;stroke:var(--rrt)"/><g class="m" style="fill:#d31f37"><circle cx="22" cy="21" r="12"/><path style="fill:#fff" fill-rule="evenodd" transform="matrix(.156 0 -.01366 .156 15.506 13.2)" d="M4 7H60C80.5 7 92 18.5 92 34.3C92 49.2 83 58.9 69.5 61.8L99 93H62L33 62.5V93H4V56L57 38H4Z"/></g><path style="fill:var(--rrt)" transform="translate(43 26.2)" d="M5.6 .1Q4 .1 2.9 -.6Q1.8 -1.3 1.2 -2.5Q.7 -3.7 .7 -5.3Q.7 -6.9 1.2 -8.1Q1.8 -9.3 2.9 -10Q4 -10.7 5.6 -10.7Q6.8 -10.7 7.7 -10.3Q8.6 -10 9.1 -9.3Q9.7 -8.6 9.9 -7.6H8.3Q8.1 -8.4 7.4 -8.8Q6.7 -9.3 5.6 -9.3Q4.4 -9.3 3.7 -8.7Q3 -8.2 2.6 -7.3Q2.3 -6.4 2.3 -5.3Q2.3 -4.3 2.6 -3.4Q3 -2.4 3.7 -1.9Q4.5 -1.3 5.7 -1.3Q6.4 -1.3 6.9 -1.5Q7.5 -1.7 7.9 -2.1Q8.2 -2.5 8.4 -3H10Q9.8 -2 9.2 -1.3Q8.6 -.6 7.7 -.3Q6.8 .1 5.6 .1ZM10.8 2.4V-1.4Q11.2 -1.4 11.5 -1.6Q11.8 -1.8 11.9 -2.2Q12.1 -2.5 12.1 -3Q12.2 -3.4 12.3 -3.8Q12.4 -4.5 12.4 -5.2Q12.4 -5.9 12.4 -6.4Q12.4 -6.8 12.4 -7.1Q12.4 -7.5 12.4 -7.9H18.3V-1.4H19.3V2.4H17.8V0H12.3V2.4ZM16.7 -1.4V-6.5H13.8Q13.8 -5.9 13.8 -5.2Q13.8 -4.5 13.8 -3.9Q13.7 -3.5 13.7 -3.1Q13.7 -2.6 13.5 -2.2Q13.4 -1.7 13.1 -1.4ZM23.9 .1Q22.6 .1 21.8 -.4Q20.9 -.9 20.5 -1.8Q20.1 -2.7 20.1 -3.9Q20.1 -5.1 20.5 -6Q21 -7 21.8 -7.5Q22.7 -8 23.9 -8Q24.7 -8 25.4 -7.7Q26.1 -7.4 26.5 -6.8Q27 -6.2 27.2 -5.5Q27.4 -4.8 27.4 -4Q27.4 -3.9 27.4 -3.7Q27.4 -3.6 27.4 -3.4H21.6Q21.7 -2.8 22 -2.3Q22.2 -1.8 22.7 -1.5Q23.2 -1.2 23.9 -1.2Q24.3 -1.2 24.6 -1.3Q25 -1.4 25.3 -1.7Q25.6 -1.9 25.7 -2.2H27.3Q27.1 -1.4 26.6 -.9Q26.1 -.4 25.4 -.2Q24.6 .1 23.9 .1ZM25.9 -4.6Q25.9 -5.2 25.6 -5.7Q25.3 -6.1 24.9 -6.4Q24.4 -6.7 23.8 -6.7Q23.1 -6.7 22.7 -6.4Q22.2 -6.1 22 -5.6Q21.7 -5.2 21.7 -4.6ZM28.1 -1.4Q28.5 -1.4 28.8 -1.6Q29.1 -1.9 29.2 -2.3Q29.4 -2.7 29.4 -3.1Q29.5 -3.6 29.5 -3.9Q29.5 -4.6 29.6 -5.3Q29.6 -6 29.6 -6.6Q29.6 -7.3 29.6 -7.9H35.4V0H33.8V-6.5H31.1Q31.1 -6 31.1 -5.5Q31 -5 31 -4.5Q31 -4 31 -3.6Q30.9 -3.1 30.9 -2.6Q30.8 -2.1 30.7 -1.7Q30.5 -1.2 30.3 -.9Q30 -.4 29.5 -.2Q29 0 28.1 0ZM39.7 .1Q39.1 .1 38.6 -.1Q38.1 -.2 37.7 -.5Q37.3 -.8 37.1 -1.2Q36.8 -1.7 36.8 -2.3Q36.8 -3 37.1 -3.5Q37.4 -3.9 37.8 -4.2Q38.3 -4.5 38.9 -4.6Q39.5 -4.7 40.2 -4.7H42.1Q42.1 -5.3 41.9 -5.7Q41.7 -6.2 41.4 -6.4Q41 -6.7 40.3 -6.7Q40 -6.7 39.6 -6.6Q39.3 -6.5 39.1 -6.3Q38.8 -6.1 38.7 -5.8H37.1Q37.2 -6.4 37.5 -6.8Q37.9 -7.2 38.3 -7.5Q38.8 -7.8 39.3 -7.9Q39.9 -8 40.5 -8Q41.6 -8 42.3 -7.6Q43 -7.1 43.3 -6.3Q43.6 -5.4 43.6 -4.3V0H42.3L42.2 -1Q41.9 -.5 41.4 -.3Q41 -.1 40.5 0Q40.1 .1 39.7 .1ZM39.9 -1.2Q40.6 -1.2 41.1 -1.4Q41.5 -1.7 41.8 -2.1Q42.1 -2.6 42.1 -3.2V-3.5H40.3Q39.9 -3.5 39.6 -3.5Q39.2 -3.4 39 -3.3Q38.7 -3.2 38.5 -3Q38.4 -2.8 38.4 -2.4Q38.4 -2 38.6 -1.7Q38.8 -1.5 39.1 -1.3Q39.5 -1.2 39.9 -1.2ZM45.3 0V-7.9H46.9V-4.6H50.5V-7.9H52.1V0H50.5V-3.2H46.9V0ZM57.3 .1Q56.1 .1 55.2 -.4Q54.4 -.9 53.9 -1.8Q53.5 -2.7 53.5 -3.9Q53.5 -5.2 53.9 -6.1Q54.4 -7 55.2 -7.5Q56.1 -8 57.3 -8Q58.6 -8 59.4 -7.5Q60.3 -7 60.7 -6.1Q61.2 -5.1 61.2 -3.9Q61.2 -2.7 60.7 -1.8Q60.3 -.9 59.4 -.4Q58.6 .1 57.3 .1ZM57.3 -1.3Q58.1 -1.3 58.6 -1.7Q59.1 -2 59.4 -2.6Q59.6 -3.2 59.6 -3.9Q59.6 -4.7 59.4 -5.3Q59.1 -5.9 58.6 -6.2Q58.1 -6.6 57.3 -6.6Q56.5 -6.6 56 -6.2Q55.5 -5.9 55.3 -5.3Q55 -4.7 55 -3.9Q55 -3.2 55.3 -2.6Q55.5 -2 56 -1.7Q56.5 -1.3 57.3 -1.3ZM66.6 0V-7.9H69.9Q70.4 -7.9 70.9 -7.8Q71.4 -7.8 71.9 -7.6Q72.3 -7.3 72.5 -7Q72.8 -6.6 72.8 -5.9Q72.8 -5.5 72.7 -5.2Q72.6 -4.9 72.4 -4.7Q72.1 -4.4 71.8 -4.3Q72.6 -4.1 72.9 -3.6Q73.2 -3.1 73.2 -2.4Q73.2 -1.7 73 -1.3Q72.7 -.8 72.3 -.6Q71.9 -.3 71.4 -.1Q70.9 0 70.4 0ZM68.1 -1.3H70.1Q70.5 -1.3 70.9 -1.4Q71.2 -1.5 71.5 -1.7Q71.7 -2 71.7 -2.4Q71.7 -2.8 71.5 -3Q71.3 -3.2 71 -3.3Q70.7 -3.4 70.4 -3.4Q70.1 -3.4 69.8 -3.4H68.1ZM68.1 -4.6H69.3Q69.6 -4.6 69.9 -4.6Q70.3 -4.7 70.6 -4.8Q70.9 -4.9 71.1 -5.1Q71.3 -5.3 71.3 -5.6Q71.3 -6.1 71 -6.3Q70.8 -6.5 70.4 -6.5Q70.1 -6.6 69.7 -6.6H68.1ZM78.8 0V-10.6H83.1Q83.9 -10.6 84.6 -10.5Q85.4 -10.3 85.9 -9.9Q86.5 -9.6 86.9 -8.9Q87.2 -8.2 87.2 -7.2Q87.2 -6.4 87 -5.8Q86.7 -5.2 86.2 -4.8Q85.7 -4.3 85 -4.1L87.4 0H85L82.9 -3.7H81V0ZM81 -5.6H83Q83.4 -5.6 83.8 -5.7Q84.2 -5.8 84.5 -6Q84.7 -6.2 84.9 -6.5Q85.1 -6.8 85.1 -7.2Q85.1 -7.8 84.8 -8.1Q84.6 -8.4 84.1 -8.5Q83.7 -8.6 83.1 -8.6H81ZM92.2 .1Q90.9 .1 90.1 -.4Q89.2 -.9 88.7 -1.8Q88.3 -2.7 88.3 -3.9Q88.3 -5.1 88.8 -6.1Q89.2 -7 90.1 -7.5Q91 -8 92.2 -8Q93.1 -8 93.8 -7.7Q94.5 -7.4 94.9 -6.9Q95.4 -6.4 95.6 -5.6Q95.9 -4.9 95.8 -4.1Q95.8 -3.9 95.8 -3.7Q95.8 -3.5 95.8 -3.3H90.4Q90.4 -2.9 90.6 -2.5Q90.8 -2.1 91.2 -1.9Q91.6 -1.7 92.2 -1.7Q92.5 -1.7 92.8 -1.8Q93.2 -1.8 93.4 -2Q93.6 -2.2 93.7 -2.4H95.8Q95.6 -1.6 95 -1Q94.5 -.4 93.8 -.2Q93 .1 92.2 .1ZM93.8 -4.8Q93.8 -5.2 93.6 -5.5Q93.4 -5.9 93.1 -6.1Q92.7 -6.3 92.1 -6.3Q91.6 -6.3 91.2 -6.1Q90.8 -5.9 90.6 -5.5Q90.4 -5.2 90.4 -4.8ZM100.3 .1Q99.1 .1 98.3 -.4Q97.5 -1 97.1 -1.9Q96.7 -2.8 96.7 -4Q96.7 -5.1 97.2 -6.1Q97.6 -7 98.4 -7.5Q99.2 -8 100.5 -8Q100.9 -8 101.3 -7.9Q101.7 -7.8 102.1 -7.7Q102.4 -7.5 102.7 -7.2V-10.6H104.8V0H102.7L102.7 -.9Q102.4 -.5 102.1 -.3Q101.7 -.1 101.2 0Q100.8 .1 100.3 .1ZM100.7 -1.8Q101.4 -1.8 101.8 -2.1Q102.3 -2.4 102.5 -2.9Q102.7 -3.4 102.7 -4Q102.7 -4.6 102.5 -5Q102.3 -5.5 101.8 -5.8Q101.4 -6.1 100.7 -6.1Q100 -6.1 99.6 -5.8Q99.2 -5.5 99 -5Q98.8 -4.5 98.8 -3.9Q98.8 -3.5 98.9 -3.1Q99 -2.7 99.3 -2.4Q99.5 -2.1 99.9 -2Q100.2 -1.8 100.7 -1.8ZM106.6 0V-10.6H110.8Q111.6 -10.6 112.4 -10.5Q113.1 -10.3 113.7 -9.9Q114.3 -9.6 114.6 -8.9Q114.9 -8.2 114.9 -7.2Q114.9 -6.4 114.7 -5.8Q114.4 -5.2 113.9 -4.8Q113.4 -4.3 112.8 -4.1L115.1 0H112.7L110.6 -3.7H108.7V0ZM108.7 -5.6H110.7Q111.2 -5.6 111.5 -5.7Q111.9 -5.8 112.2 -6Q112.5 -6.2 112.6 -6.5Q112.8 -6.8 112.8 -7.2Q112.8 -7.8 112.6 -8.1Q112.3 -8.4 111.9 -8.5Q111.4 -8.6 110.8 -8.6H108.7ZM116.5 0V-7.9H118.6V0ZM117.5 -8.7Q116.9 -8.7 116.6 -9.1Q116.2 -9.4 116.2 -10Q116.2 -10.5 116.6 -10.9Q117 -11.3 117.5 -11.3Q118 -11.3 118.4 -10.9Q118.8 -10.6 118.8 -10Q118.8 -9.4 118.4 -9.1Q118.1 -8.7 117.5 -8.7ZM123.5 0Q122.5 0 121.9 -.2Q121.3 -.5 121 -1.1Q120.7 -1.6 120.7 -2.6V-6H119.5V-7.9H120.7V-10H122.8V-7.9H124.5V-6H122.8V-2.9Q122.8 -2.4 122.9 -2.2Q123.1 -1.9 123.7 -1.9H124.4V0ZM125.4 0V-7.9H127.3L127.5 -7Q127.8 -7.4 128.2 -7.7Q128.5 -7.9 128.9 -8Q129.3 -8 129.6 -8Q130.3 -8 130.8 -7.8Q131.4 -7.5 131.7 -6.9Q132 -7.3 132.4 -7.6Q132.8 -7.8 133.2 -7.9Q133.6 -8 134 -8Q135 -8 135.5 -7.6Q136.1 -7.3 136.3 -6.6Q136.6 -5.9 136.6 -5V0H134.5V-4.5Q134.5 -4.7 134.5 -5Q134.4 -5.3 134.3 -5.5Q134.2 -5.8 134 -6Q133.8 -6.1 133.4 -6.1Q133 -6.1 132.8 -6Q132.5 -5.8 132.4 -5.5Q132.2 -5.2 132.1 -4.9Q132.1 -4.6 132.1 -4.3V0H130V-4.5Q130 -4.7 129.9 -5Q129.9 -5.3 129.8 -5.5Q129.7 -5.8 129.5 -6Q129.2 -6.1 128.8 -6.1Q128.3 -6.1 128 -5.8Q127.7 -5.5 127.6 -5Q127.5 -4.6 127.5 -4.2V0ZM141.7 .1Q140.5 .1 139.6 -.4Q138.7 -.9 138.2 -1.8Q137.7 -2.7 137.7 -3.9Q137.7 -5.2 138.2 -6.1Q138.7 -7 139.6 -7.5Q140.5 -8 141.7 -8Q142.9 -8 143.8 -7.5Q144.7 -7 145.2 -6.1Q145.7 -5.2 145.7 -3.9Q145.7 -2.7 145.2 -1.8Q144.7 -.9 143.8 -.4Q142.9 .1 141.7 .1ZM141.7 -1.8Q142.4 -1.8 142.8 -2.1Q143.2 -2.4 143.4 -2.9Q143.6 -3.4 143.6 -3.9Q143.6 -4.5 143.4 -5Q143.2 -5.5 142.8 -5.8Q142.4 -6.1 141.7 -6.1Q141 -6.1 140.6 -5.8Q140.2 -5.5 140 -5Q139.8 -4.5 139.8 -3.9Q139.8 -3.4 140 -2.9Q140.2 -2.4 140.6 -2.1Q141 -1.8 141.7 -1.8Z"/></svg><span class="h">Сделано в RedRitmo</span></a>
+    </div>
+  </div>
+</footer>
+<script src="site.js?v=2612240342"></script>
+<script>
+// Первый экран: три слайда, смена каждые 7 секунд; при наведении и фокусе — пауза; без анимации, если она выключена в системе
+(() => {
+  const hero = document.querySelector('.hero');
+  const slides = [...hero.querySelectorAll('.slide')];
+  const dots = [...hero.querySelectorAll('.dots button')];
+  const counter = hero.querySelector('.counter');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0, timer = null, paused = false;
+  function show(i) {
+    current = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => {
+      const on = n === current;
+      s.classList.toggle('on', on);
+      s.setAttribute('aria-hidden', String(!on));
+      s.querySelectorAll('a,button').forEach(el => el.tabIndex = on ? 0 : -1);
+    });
+    dots.forEach((d, n) => d.setAttribute('aria-current', String(n === current)));
+    counter.textContent = String(current + 1).padStart(2, '0') + ' / 03';
+  }
+  function plan() {
+    clearTimeout(timer);
+    if (!still && !paused && !document.hidden) timer = setTimeout(() => { show(current + 1); plan(); }, 7000);
+  }
+  dots.forEach((d, n) => d.addEventListener('click', () => { show(n); plan(); }));
+  hero.querySelector('.prev').addEventListener('click', () => { show(current - 1); plan(); });
+  hero.querySelector('.next').addEventListener('click', () => { show(current + 1); plan(); });
+  hero.addEventListener('mouseenter', () => { paused = true; plan(); });
+  hero.addEventListener('mouseleave', () => { paused = false; plan(); });
+  hero.addEventListener('focusin', () => { paused = true; plan(); });
+  hero.addEventListener('focusout', e => { if (!hero.contains(e.relatedTarget)) { paused = false; plan(); } });
+  document.addEventListener('visibilitychange', plan);
+  let x0 = null;
+  hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive:true});
+  hero.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) { show(current + (dx < 0 ? 1 : -1)); plan(); }
+    x0 = null;
+  });
+  show(0);
+  plan();
+})();
+</script>
+</body>
+</html>
