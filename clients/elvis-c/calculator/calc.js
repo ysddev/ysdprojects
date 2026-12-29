@@ -1,31 +1,29 @@
-// Калькулятор ЗАСТАВА по прайс-листу от 01.10.2026. Цены в прайсе — с НДС 22%; цена без НДС = цена / 1,22.
+// Калькулятор ЗАСТАВА по прайс-листу от 01.10.2026. Лицензии на ПО — без НДС, остальные позиции — цена, в т.ч. НДС 22%.
 // В теме WordPress позиции, цены и подсказки редактируются в панели управления, расчёт уходит письмом с файлом Excel.
 (() => {
 const priceDate = '01.10.2026';
 const VAT = 0.22;
 const money = new Intl.NumberFormat('ru-RU', {maximumFractionDigits:0});
 const rub = n => money.format(Math.round(n)) + '\u00a0₽';
-const net = n => n / (1 + VAT);
+const vatIn = n => n * VAT / (1 + VAT);
 const one = s => document.querySelector(s);
 
 const catalog = {};
-function product(code, name, price, unit, object, t1, et1, hint) {
-  catalog[code] = {art:'P-ZSTV-UL-' + code, name, price, unit, object, t1, et1, hint};
+// vat: false — лицензии на ПО (КС1, КС3): в прайсе у них нет пометки «В цену включён НДС 22%»
+function product(code, name, price, unit, hint) {
+  catalog[code] = {art:'P-ZSTV-UL-' + code, name, price, unit, hint, vat:!/KC\d$/.test(code)};
 }
-const tpName = (level, object) => 'Сертификат на ' + (level === 'T1' ? 'стандартную' : 'расширенную') + ' техническую поддержку ' + object + ' сроком на 1 год';
-const soft = (kind, cls) => (cls === 'KC1' ? 'программного' : 'программно-аппаратного') + ' комплекса «VPN/FW «ЗАСТАВА-' + kind + '», версия 8 ' + (cls === 'KC1' ? 'КС1' : 'КС3');
 const virt = 'Может быть установлено как в виртуальную инфраструктуру, так и на аппаратную платформу Заказчика.';
 
-product('ZM-KC1', 'Лицензия на право использования программного комплекса «ЗАСТАВА-Управление», версия 8 КС1', 123000, 'лиц.', soft('Управление','KC1'), 24600, 36900,
-  'Нужен при создании новой сети. ' + virt);
-product('ZM-KC3', 'Лицензия на право использования программно-аппаратного комплекса «ЗАСТАВА-Управление», версия 8 КС3', 123000, 'лиц.', soft('Управление','KC3'), 24600, 36900,
-  'Нужен при создании новой сети. Устанавливается только на аппаратную платформу с сертифицированным аппаратным модулем датчика случайных чисел.');
-product('ZM-APK-1500', 'Аппаратно-программный комплекс «ЗАСТАВА-Управление 1500», версия 8 КС3', 980000, 'шт.', 'продукта АПК «VPN/FW ЗАСТАВА-Управление-1500»', 196000, 294000,
-  'Нужен при создании новой сети. Сервер 1U с предустановленным ПО; до 1 000 VPN-клиентов или до 50 VPN-шлюзов.');
-product('ZM-APK-6000', 'Аппаратно-программный комплекс «ЗАСТАВА-Управление 6000», версия 8 КС3', 2650000, 'шт.', 'продукта АПК «VPN/FW ЗАСТАВА-Управление-6000»', 530000, 795000,
-  'Нужен при создании новой сети. Сервер 2U с предустановленным ПО; свыше 1 000 VPN-клиентов или свыше 50 VPN-шлюзов.');
-product('ZO-KC1', 'Лицензия на право использования программного комплекса «VPN/FW «ЗАСТАВА-Офис», версия 8 КС1', 123000, 'лиц.', soft('Офис','KC1'), 24600, 36900, virt);
-product('ZO-KC3', 'Лицензия на право использования и управления программно-аппаратного комплекса «VPN/FW «ЗАСТАВА-Офис», версия 8 КС3', 123000, 'лиц.', soft('Офис','KC3'), 24600, 36900,
+product('ZM-KC1', 'Лицензия на право использования программного комплекса «ЗАСТАВА-Управление», версия 8 КС1', 123000, 'лиц.', 'Нужен при создании новой сети. ' + virt);
+product('ZM-KC3', 'Лицензия на право использования программно-аппаратного комплекса «ЗАСТАВА-Управление», версия 8 КС3', 123000, 'лиц.',
+  'Нужен при создании новой сети. Устанавливается только на аппаратную платформу Заказчика с сертифицированным аппаратным модулем датчика случайных чисел.');
+product('ZM-APK-1500', 'Аппаратно-программный комплекс «ЗАСТАВА-Управление 1500», версия 8 КС3', 980000, 'шт.',
+  'Нужен при создании новой сети. Сервер 1U с предустановленным ПО; возможность управления до 1 000 VPN-клиентов или до 50 VPN-шлюзов.');
+product('ZM-APK-6000', 'Аппаратно-программный комплекс «ЗАСТАВА-Управление 6000», версия 8 КС3', 2650000, 'шт.',
+  'Нужен при создании новой сети. Сервер 2U с предустановленным ПО; возможность управления свыше 1 000 VPN-клиентов или свыше 50 VPN-шлюзов.');
+product('ZO-KC1', 'Лицензия на право использования программного комплекса «VPN/FW «ЗАСТАВА-Офис», версия 8 КС1', 123000, 'лиц.', virt);
+product('ZO-KC3', 'Лицензия на право использования и управления программно-аппаратного комплекса «VPN/FW «ЗАСТАВА-Офис», версия 8 КС3', 123000, 'лиц.',
   'Устанавливается на аппаратную платформу с сертифицированным ФСБ России АПМДЗ «Соболь».');
 const datasheet = {
   150: ['6×1 GbE'], 1500: ['4×1 GbE, 2×1 Gb SFP','8×1 GbE, 2×1 Gb SFP','12×1 GbE, 2×1 Gb SFP','4×1 GbE, 10×1 Gb SFP','4×1 GbE, 2×1 Gb SFP, 4×10 Gb SFP+'],
@@ -38,25 +36,31 @@ const apkHint = (model, set) => {
   return 'Интерфейсы: ' + datasheet[model][set - 1] + '. Шифрование до ' + money.format(crypto) + ' Мб/с, межсетевой экран до ' + money.format(fw) +
     ' Мб/с, до ' + money.format(clients) + ' одновременно подключаемых VPN-клиентов.';
 };
-product('ZO-APK-150', 'Аппаратно-программный комплекс «VPN/FW ЗАСТАВА-150»', 270000, 'шт.', 'продукта АПК «VPN/FW ЗАСТАВА-150»', 54000, 81000, apkHint(150, 1));
+product('ZO-APK-150', 'Аппаратно-программный комплекс «VPN/FW ЗАСТАВА-150»', 270000, 'шт.', apkHint(150, 1));
 const series = {
-  1500: [[980000,196000,294000],[1180000,236000,354000],[1250000,250000,375000],[1305000,261000,391500],[1370000,274000,411000]],
-  6000: [[2750000,550000,825000],[2830000,566000,849000],[2910000,582000,873000],[2980000,596000,894000]],
-  10000: [[6120000,1224000,1836000],[6250000,1250000,1875000],[6580000,1316000,1974000]]
+  1500: [980000, 1180000, 1250000, 1305000, 1370000],
+  6000: [2750000, 2830000, 2910000, 2980000],
+  10000: [6120000, 6250000, 6580000]
 };
-Object.entries(series).forEach(([model, sets]) => sets.forEach(([price, t1, et1], i) => {
-  product('ZO-APK-' + model + '-K' + (i + 1), 'Аппаратно-программный комплекс «VPN/FW ЗАСТАВА-' + model + '» комплектация ' + (i + 1), price, 'шт.',
-    'продукта АПК «VPN/FW ЗАСТАВА-' + model + '» комплектация ' + (i + 1), t1, et1, apkHint(model, i + 1));
+Object.entries(series).forEach(([model, sets]) => sets.forEach((price, i) => {
+  product('ZO-APK-' + model + '-K' + (i + 1), 'Аппаратно-программный комплекс «VPN/FW ЗАСТАВА-' + model + '» комплектация ' + (i + 1), price, 'шт.', apkHint(model, i + 1));
 }));
-catalog.TK = {art:'P-ZSTV-UL-APK-TK', name:'Аппаратно-программный комплекс «VPN/FW ЗАСТАВА-ТК», версия 6', price:240000, unit:'шт.', object:'продукта АПК «VPN/FW ЗАСТАВА-ТК»', t1:48000, et1:72000, tpCode:'APK-TK'};
+catalog.TK = {art:'P-ZSTV-UL-APK-TK', name:'Аппаратно-программный комплекс «VPN/FW ЗАСТАВА-ТК», версия 6', price:240000, unit:'шт.', vat:true};
 // ЗАСТАВА-Клиент: цена за место по шкале 1–50, 51–250, 251–500, более 500
-const clientTiers = [[50,'50',8300,1660,2490],[250,'250',8000,1600,2400],[500,'500',7300,1460,2190],[Infinity,'999',5800,1160,1740]];
+const clientTiers = [[50,8300],[250,8000],[500,7300],[Infinity,5800]];
 const clientName = cls => 'Лицензия на право использования ' + (cls === 'KC1' ? 'программного' : 'программно-аппаратного') + ' комплекса «VPN/FW «ЗАСТАВА-Клиент», версия 8 ' + (cls === 'KC1' ? 'КС1' : 'КС3');
 const extras = {
   token: {art:'P-ZSTV-UL-ESMART-TG', name:'USB-носитель ESMART Token ГОСТ Metal Gold', price:23500, unit:'шт.'},
   card: {art:'P-ZSTV-UL-ESMART-T', name:'Смарт-карта ESMART Token ГОСТ', price:12800, unit:'шт.'},
   mount: {art:'P-ZSTV-APK-150-MK', name:'Монтажный комплект для АПК «VPN/FW «ЗАСТАВА-150»', price:7200, unit:'шт.'}
 };
+// Техподдержка — одной строкой: процент от стоимости аппаратных платформ и ПО (так в прайсе), без токенов, смарт-карт и комплектов
+const supportTypes = {
+  st: {art:'P-ZSTV-SUP-DIR-ST', name:'Сертификат на прямую стандартную техническую поддержку сроком на 1 год', rate:0.2, fix:0},
+  ext: {art:'P-ZSTV-SUP-DIR-EXT', name:'Сертификат на прямую расширенную техническую поддержку сроком на 1 год', rate:0.3, fix:0},
+  vip: {art:'P-ZSTV-SUP-DIR-VIP', name:'Сертификат на VIP техническую поддержку сроком на 1 год', rate:0.3, fix:5000000}
+};
+const supportYears = {1:['первый год', 1], 2:['2-й год', 1], 23:['2-й и 3-й год', 2]};
 const kitNames = {ZM:'«ЗАСТАВА-Управление»', ZO:'«VPN/FW «ЗАСТАВА-Офис»', ZC:'«VPN/FW «ЗАСТАВА-Клиент»'};
 
 const estimate = one('#estimate');
@@ -64,7 +68,7 @@ const fields = estimate.elements;
 let spec = [];
 
 function option(select, value, text, group = select) { group.append(new Option(text, value)); }
-const labels = {'ZM-KC1':'ПО «ЗАСТАВА-Управление», КС1','ZM-KC3':'ПО «ЗАСТАВА-Управление», КС3','ZM-APK-1500':'АПК «ЗАСТАВА-Управление 1500»','ZM-APK-6000':'АПК «ЗАСТАВА-Управление 6000»'};
+const labels = {'ZM-KC1':'ПО «ЗАСТАВА-Управление», КС1','ZM-KC3':'ПО «ЗАСТАВА-Управление», КС3','ZM-APK-1500':'АПК «ЗАСТАВА-Управление 1500», КС3','ZM-APK-6000':'АПК «ЗАСТАВА-Управление 6000», КС3'};
 option(fields.manager, '', 'Не нужен — сервер управления уже есть');
 Object.keys(labels).forEach(code => option(fields.manager, code, labels[code] + ' — ' + rub(catalog[code].price)));
 fields.manager.value = 'ZM-KC1';
@@ -83,63 +87,57 @@ option(fields.gateway, 'ZO-APK-150', 'ЗАСТАВА-150 — ' + rub(270000), g)
 option(fields.gateway, 'ZO-APK-150+MK', 'ЗАСТАВА-150 с монтажным комплектом в стойку — ' + rub(277200), g);
 Object.entries(series).forEach(([model, sets]) => {
   g = group('ЗАСТАВА-' + model);
-  sets.forEach(([price], i) => option(fields.gateway, 'ZO-APK-' + model + '-K' + (i + 1), 'ЗАСТАВА-' + model + ', комплектация ' + (i + 1) + ' — ' + rub(price), g));
+  sets.forEach((price, i) => option(fields.gateway, 'ZO-APK-' + model + '-K' + (i + 1), 'ЗАСТАВА-' + model + ', комплектация ' + (i + 1) + ' — ' + rub(price), g));
 });
 fields.gateway.value = 'ZO-APK-150';
 
-const priceLine = (withVat, suffix = '') => 'Цена с НДС: ' + rub(withVat) + suffix + ', без НДС: ' + rub(net(withVat)) + suffix + '.';
+const vatNote = vat => vat ? 'в т.ч. НДС 22%' : 'без НДС';
+const priceLine = (price, vat, suffix = '') => 'Цена ' + rub(price) + suffix + ', ' + vatNote(vat) + '.';
 function tier(count) { return clientTiers.find(([limit]) => count <= limit); }
-function line(art, name, unit, qty, price) { if (qty > 0) spec.push({art, name, unit, qty, price}); }
+function line(item, qty, price = item.price) { if (qty > 0) spec.push({art:item.art, name:item.name, unit:item.unit, qty, price, vat:item.vat !== false}); }
 function build() {
   spec = [];
-  const years = Number(fields.support.value.split('-')[1] || 0);
-  const level = fields.support.value.split('-')[0].toUpperCase();
-  const supported = [];
+  let base = 0;                       // от чего считается техподдержка
   const kits = new Set();
-  const take = (code, qty) => {
-    const item = catalog[code];
-    line(item.art, item.name, item.unit, qty, item.price);
-    if (qty > 0) supported.push([item, qty, code]);
-  };
+  const take = (item, qty, price = item.price) => { line(item, qty, price); base += qty * price; };
   if (fields.manager.value) {
-    take(fields.manager.value, 1);
+    take(catalog[fields.manager.value], 1);
     if (/KC\d$/.test(fields.manager.value)) kits.add(fields.manager.value);
   }
   const gateways = fields.gateways.valueAsNumber || 0;
   const gateway = fields.gateway.value;
   if (gateway && gateways > 0) {
-    take(gateway.replace('+MK', ''), gateways);
-    if (gateway.endsWith('+MK')) line(extras.mount.art, extras.mount.name, extras.mount.unit, gateways, extras.mount.price);
+    take(catalog[gateway.replace('+MK', '')], gateways);
+    if (gateway.endsWith('+MK')) line(extras.mount, gateways);
     if (/KC\d$/.test(gateway)) kits.add(gateway);
   }
   const seats = fields.seats.valueAsNumber || 0;
   const cls = fields.clientClass.value;
-  const [, suffix, seatPrice, seatT1, seatET1] = tier(Math.max(seats, 1));
-  line('P-ZSTV-UL-ZC-' + cls, clientName(cls), 'лиц.', seats, seatPrice);
+  take({art:'P-ZSTV-UL-ZC-' + cls, name:clientName(cls), unit:'лиц.', vat:false}, seats, tier(Math.max(seats, 1))[1]);
   if (seats > 0) kits.add('ZC-' + cls);
-  take('TK', fields.thin.valueAsNumber || 0);
-  line(extras.token.art, extras.token.name, extras.token.unit, fields.tokens.valueAsNumber || 0, extras.token.price);
-  line(extras.card.art, extras.card.name, extras.card.unit, fields.cards.valueAsNumber || 0, extras.card.price);
+  line(extras.token, fields.tokens.valueAsNumber || 0);
+  take(catalog.TK, fields.thin.valueAsNumber || 0);
+  line(extras.card, fields.cards.valueAsNumber || 0);
   if (fields.kits.checked) kits.forEach(code => {
     const [family, kc] = code.split('-');
-    line('P-ZSTV-' + family + '-' + kc + '-INST', 'Установочный комплект ' + kitNames[family] + ', версия 8 ' + (kc === 'KC1' ? 'КС1' : 'КС3'), 'шт.', 1, 1850);
+    line({art:'P-ZSTV-' + family + '-' + kc + '-INST', name:'Установочный комплект ' + kitNames[family] + ', версия 8 ' + (kc === 'KC1' ? 'КС1' : 'КС3'), unit:'шт.', price:1850}, 1);
   });
-  if (years) {
-    supported.forEach(([item, qty, code]) => {
-      line('P-ZSTV-' + level + '-' + (item.tpCode || code), tpName(level, item.object), 'шт.', qty * years, level === 'T1' ? item.t1 : item.et1);
-    });
-    line('P-ZSTV-' + level + '-ZC-' + cls + '-' + suffix, tpName(level, soft('Клиент', cls)), 'шт.', seats * years, level === 'T1' ? seatT1 : seatET1);
+  const [level, period] = fields.support.value.split('-');
+  if (period && base > 0) {
+    const type = supportTypes[level], [label, years] = supportYears[period];
+    line({art:type.art, name:type.name + ' (' + label + ')', unit:'шт.'}, years, Math.round(base * type.rate) + type.fix);
   }
   return spec.reduce((t, r) => t + r.qty * r.price, 0);
 }
+const vatTotal = () => vatIn(spec.reduce((t, r) => t + (r.vat ? r.qty * r.price : 0), 0));
 function cell(tag, text, cls) {
   const n = document.createElement(tag);
-  n.textContent = text;
+  n.textContent = text.replace(/(\d)-(й)/g, '$1\u2060-\u2060$2');   // «3-й» не рвётся по дефису
   if (cls) n.className = cls;
-  if (tag === 'td' && cls) n.dataset.label = {unit:'Ед.', qty:'Кол-во', pnet:'Цена без НДС', pvat:'Цена с НДС', snet:'Сумма без НДС', svat:'Сумма с НДС'}[cls.split(' ')[0]] || '';
+  if (tag === 'td' && cls) n.dataset.label = {unit:'Ед.', qty:'Кол-во', price:'Цена', vat:'НДС', sum:'Сумма'}[cls.split(' ')[0]] || '';
   return n;
 }
-const sumBox = one('#sum'), netBox = one('#sum-net'), vatBox = one('#sum-vat'), countBox = one('#count');
+const sumBox = one('#sum'), vatBox = one('#sum-vat'), countBox = one('#count');
 const tbody = one('#spec tbody'), foot = one('#spec tfoot'), note = one('#calc-note');
 const buttons = [one('#send-calc'), one('#ask-kp')];
 let total = 0;
@@ -148,21 +146,21 @@ function calculate() {
   fields.gateways.disabled = !fields.gateway.value;
   const valid = ['gateways','seats','thin','tokens','cards'].every(n => fields[n].disabled || fields[n].validity.valid);
   const m = fields.manager.value, gw = fields.gateway.value.replace('+MK', '');
-  one('#hint-manager').textContent = m ? priceLine(catalog[m].price) + ' ' + catalog[m].hint : 'Сервер управления в расчёт не добавлен.';
-  one('#hint-gateway').textContent = gw ? priceLine(catalog[gw].price + (fields.gateway.value.endsWith('+MK') ? extras.mount.price : 0), ' за шлюз') + ' ' + catalog[gw].hint : 'VPN-шлюз в расчёт не добавлен.';
+  one('#hint-manager').textContent = m ? priceLine(catalog[m].price, catalog[m].vat) + ' ' + catalog[m].hint : 'Сервер управления в расчёт не добавлен.';
+  one('#hint-gateway').textContent = gw ? priceLine(catalog[gw].price + (fields.gateway.value.endsWith('+MK') ? extras.mount.price : 0), catalog[gw].vat, ' за шлюз') + ' ' + catalog[gw].hint : 'VPN-шлюз в расчёт не добавлен.';
   const seats = fields.seats.valueAsNumber || 0;
-  one('#hint-seats').textContent = seats > 0 ? priceLine(tier(seats)[2], ' за место') : 'Шкала цены: 1–50, 51–250, 251–500, более 500 мест.';
+  one('#hint-seats').textContent = seats > 0 ? priceLine(tier(seats)[1], false, ' за место') : 'Шкала цены: 1–50, 51–250, 251–500, более 500 мест.';
   tbody.replaceChildren();
   if (!valid) {
     spec = []; total = 0;
     note.textContent = 'Укажите количество целым числом от 0.';
   } else {
     total = build();
-    note.textContent = 'Прайс-лист от ' + priceDate + '. Стандартная техподдержка (8/5) предоставляется бесплатно в первый год владения.';
+    note.textContent = 'Прайс-лист от ' + priceDate + '. Лицензии на ПО — без НДС, остальные позиции — в т.ч. НДС 22%.';
     spec.forEach((r, i) => {
       const tr = document.createElement('tr');
       tr.append(cell('td', String(i + 1), 'n'), cell('td', r.art, 'art'), cell('td', r.name, 'name'), cell('td', r.unit, 'unit'), cell('td', money.format(r.qty), 'qty num'),
-        cell('td', rub(net(r.price)), 'pnet num'), cell('td', rub(r.price), 'pvat num'), cell('td', rub(net(r.qty * r.price)), 'snet num'), cell('td', rub(r.qty * r.price), 'svat num'));
+        cell('td', rub(r.price), 'price num'), cell('td', r.vat ? 'в т.ч. 22%' : 'без НДС', 'vat'), cell('td', rub(r.qty * r.price), 'sum num'));
       tbody.append(tr);
     });
   }
@@ -170,17 +168,16 @@ function calculate() {
     const tr = document.createElement('tr');
     tr.className = 'empty';
     tr.append(cell('td', valid ? 'Позиции не выбраны — укажите оборудование или лицензии выше.' : 'Проверьте количество в полях выше.'));
-    tr.firstChild.colSpan = 9;
+    tr.firstChild.colSpan = 8;
     tbody.append(tr);
   }
   const has = spec.length > 0;
   sumBox.textContent = has ? rub(total) : '—';
-  netBox.textContent = has ? rub(net(total)) : '—';
-  vatBox.textContent = has ? rub(total - net(total)) : '—';
+  vatBox.textContent = has ? rub(vatTotal()) : '—';
   countBox.textContent = has ? spec.length + ' ' + plural(spec.length) : 'Нет позиций';
   foot.hidden = !has;
-  one('#foot-net').textContent = rub(net(total));
-  one('#foot-vat').textContent = rub(total);
+  one('#foot-sum').textContent = rub(total);
+  one('#foot-vat').textContent = rub(vatTotal());
   buttons.forEach(b => b.disabled = !has);
 }
 estimate.addEventListener('input', calculate);
@@ -213,30 +210,27 @@ async function workbook() {
   const logo = new Uint8Array(await (await fetch('../img/logo-xlsx.png')).arrayBuffer());
   const today = new Date().toLocaleDateString('ru-RU');
   const T = (ref, v, s = 0) => '<c r="' + ref + '" t="inlineStr" s="' + s + '"><is><t xml:space="preserve">' + esc(v) + '</t></is></c>';
-  const N = (ref, v, s = 0, f = '') => '<c r="' + ref + '" s="' + s + '">' + (f ? '<f>' + f + '</f>' : '') + '<v>' + v + '</v></c>';
+  const N = (ref, v, s = 0, f = '') => '<c r="' + ref + '" s="' + s + '">' + (f ? '<f>' + esc(f) + '</f>' : '') + '<v>' + v + '</v></c>';
   const rows = [];
-  rows.push('<row r="1" ht="20" customHeight="1">' + T('I1', 'Дата формирования: ' + today, 7) + '</row>');
-  rows.push('<row r="2">' + T('I2', 'АО «ЭЛВИС-ПЛЮС»', 7) + '</row>');
-  rows.push('<row r="3">' + T('I3', '8 (495) 276-02-11', 8) + '</row>');
-  rows.push('<row r="4">' + T('I4', 'www.elvis.ru', 8) + '</row>');
+  rows.push('<row r="1" ht="20" customHeight="1">' + T('H1', 'Дата формирования: ' + today, 7) + '</row>');
+  rows.push('<row r="2">' + T('H2', 'АО «ЭЛВИС-ПЛЮС»', 7) + '</row>');
+  rows.push('<row r="3">' + T('H3', '8 (495) 276-02-11', 8) + '</row>');
+  rows.push('<row r="4">' + T('H4', 'www.elvis.ru', 8) + '</row>');
   rows.push('<row r="6" ht="24" customHeight="1">' + T('A6', 'Спецификация', 1) + '</row>');
-  rows.push('<row r="7">' + T('A7', 'Предварительный расчёт по прайс-листу от ' + priceDate + '. Цены в рублях, НДС 22%.', 9) + '</row>');
-  const head = ['№','Артикул','Наименование','Ед.','Кол-во','Цена без НДС, ₽','Цена с НДС, ₽','Сумма без НДС, ₽','Сумма с НДС, ₽'];
-  rows.push('<row r="9" ht="36" customHeight="1">' + head.map((h, i) => T('ABCDEFGHI'[i] + 9, h, 2)).join('') + '</row>');
+  rows.push('<row r="7">' + T('A7', 'Предварительный расчёт по прайс-листу от ' + priceDate + '. Цены в рублях. Лицензии на ПО — без НДС, остальные позиции — в т.ч. НДС 22%.', 9) + '</row>');
+  const head = ['№','Артикул','Наименование','Ед.','Кол-во','Цена, ₽','НДС','Сумма, ₽'];
+  rows.push('<row r="9" ht="36" customHeight="1">' + head.map((h, i) => T('ABCDEFGH'[i] + 9, h, 2)).join('') + '</row>');
   spec.forEach((r, i) => {
     const n = i + 10;
     rows.push('<row r="' + n + '">' + N('A' + n, i + 1, 5) + T('B' + n, r.art, 5) + T('C' + n, r.name, 4) + T('D' + n, r.unit, 5) + N('E' + n, r.qty, 5) +
-      N('F' + n, (r.price / 1.22).toFixed(2), 3, 'ROUND(G' + n + '/1.22,2)') + N('G' + n, r.price, 3) +
-      N('H' + n, (r.qty * r.price / 1.22).toFixed(2), 3, 'ROUND(I' + n + '/1.22,2)') + N('I' + n, r.qty * r.price, 3, 'E' + n + '*G' + n) + '</row>');
+      N('F' + n, r.price, 3) + T('G' + n, r.vat ? 'в т.ч. 22%' : 'без НДС', 5) + N('H' + n, r.qty * r.price, 3, 'E' + n + '*F' + n) + '</row>');
   });
   const last = spec.length + 9, a = last + 2;
-  const sumNet = spec.reduce((t, r) => t + Math.round(r.qty * r.price / 1.22 * 100) / 100, 0);
-  rows.push('<row r="' + a + '">' + T('G' + a, 'Итого без НДС', 10) + N('I' + a, sumNet.toFixed(2), 6, 'SUM(H10:H' + last + ')') + '</row>');
-  rows.push('<row r="' + (a + 1) + '">' + T('G' + (a + 1), 'НДС 22%', 10) + N('I' + (a + 1), (total - sumNet).toFixed(2), 6, 'I' + (a + 2) + '-I' + a) + '</row>');
-  rows.push('<row r="' + (a + 2) + '">' + T('G' + (a + 2), 'Итого с НДС', 11) + T('H' + (a + 2), '', 11) + N('I' + (a + 2), total, 12, 'SUM(I10:I' + last + ')') + '</row>');
+  rows.push('<row r="' + a + '">' + T('F' + a, '', 11) + T('G' + a, 'Итого', 11) + N('H' + a, total, 12, 'SUM(H10:H' + last + ')') + '</row>');
+  rows.push('<row r="' + (a + 1) + '">' + T('G' + (a + 1), 'в т.ч. НДС 22%', 10) + N('H' + (a + 1), vatTotal().toFixed(2), 6, 'ROUND(SUMIF(G10:G' + last + ',"в т.ч. 22%",H10:H' + last + ')*22/122,2)') + '</row>');
   const sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
     '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="9" topLeftCell="A10" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
-    '<cols><col min="1" max="1" width="5" customWidth="1"/><col min="2" max="2" width="27" customWidth="1"/><col min="3" max="3" width="58" customWidth="1"/><col min="4" max="4" width="7" customWidth="1"/><col min="5" max="5" width="8" customWidth="1"/><col min="6" max="9" width="15" customWidth="1"/></cols>' +
+    '<cols><col min="1" max="1" width="5" customWidth="1"/><col min="2" max="2" width="27" customWidth="1"/><col min="3" max="3" width="58" customWidth="1"/><col min="4" max="4" width="7" customWidth="1"/><col min="5" max="5" width="8" customWidth="1"/><col min="6" max="6" width="15" customWidth="1"/><col min="7" max="7" width="14" customWidth="1"/><col min="8" max="8" width="17" customWidth="1"/></cols>' +
     '<sheetData>' + rows.join('') + '</sheetData><mergeCells count="2"><mergeCell ref="A6:C6"/><mergeCell ref="A7:F7"/></mergeCells>' +
     '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/><drawing r:id="rId1"/></worksheet>';
   const font = (b, i, color, sz = 10) => '<font>' + (b ? '<b/>' : '') + (i ? '<i/>' : '') + '<sz val="' + sz + '"/><color rgb="' + color + '"/><name val="Arial"/></font>';
@@ -258,8 +252,8 @@ async function workbook() {
     xf(0,0,0,0,'right','center') +        // 8 реквизиты справа
     xf(0,4,0,0,'left','center') +         // 9 пояснение
     xf(0,0,0,0,'right','center') +        // 10 подписи итогов
-    xf(0,5,3,0,'right','center') +        // 11 «Итого с НДС»
-    xf(164,5,3,0,'right','center') +      // 12 сумма с НДС
+    xf(0,5,3,0,'right','center') +        // 11 «Итого»
+    xf(164,5,3,0,'right','center') +      // 12 сумма «Итого»
     '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
   const drawing = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
     '<xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>38100</xdr:rowOff></xdr:from><xdr:ext cx="2560320" cy="585216"/>' +
@@ -292,7 +286,7 @@ window.elvisWorkbook = workbook;
 
 /* ---------- Две кнопки: расчёт на почту и запрос КП ---------- */
 const forms = window.elvisForms;
-const attach = () => '<div class="attach"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg><span>Спецификация Excel: ' + spec.length + ' ' + plural(spec.length) + ', ' + rub(total) + ' с НДС — приложим автоматически</span></div>';
+const attach = () => '<div class="attach"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg><span>Спецификация Excel: ' + spec.length + ' ' + plural(spec.length) + ', ' + rub(total) + ' — приложим автоматически</span></div>';
 const after = box => {
   const p = document.createElement('p');
   p.className = 'demo-note';
@@ -301,12 +295,12 @@ const after = box => {
   box.append(p);
 };
 forms.sendcalc = {
-  title: 'Отправить расчёт на почту', lead: 'Пришлём спецификацию файлом Excel. Копия расчёта придёт в ЭЛВИС-ПЛЮС.',
+  title: 'Отправить расчёт на почту', lead: 'Пришлём спецификацию файлом Excel.',
   body: '<label class="field">Электронная почта<input name="email" type="email" autocomplete="email" required data-check="email"><span class="err">Проверьте адрес почты</span></label>' +
     '<label class="field">Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required data-check="phone"><span class="err">Телефон — не меньше 10 цифр</span></label>' +
     '<label class="consent"><input type="checkbox" name="consent" required> <span>Согласен на <a href="#" data-doc>обработку персональных данных</a></span></label>',
   button: 'Отправить расчёт',
-  done: d => 'Спецификация (' + spec.length + ' ' + plural(spec.length) + ', ' + rub(total) + ' с НДС) придёт на ' + d.email + ', копия — в ЭЛВИС-ПЛЮС.'
+  done: d => 'Спецификация (' + spec.length + ' ' + plural(spec.length) + ', ' + rub(total) + ') придёт на ' + d.email + '.'
 };
 forms.kp = {
   title: 'Запросить коммерческое предложение', lead: 'Сотрудник ЭЛВИС-ПЛЮС подготовит КП по вашей спецификации.',

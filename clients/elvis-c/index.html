@@ -8,7 +8,7 @@
 <meta name="description" content="ЗАСТАВА и ОПЛОТ — российские решения для защиты корпоративных сетей и рабочих мест. Калькулятор, партнёрская программа, новости.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="site.css?v=2612240342">
+<link rel="stylesheet" href="site.css?v=2612291430">
 <style id="rr-css">/* Плашка студии RedRitmo «Стык»: одна и та же на всех сайтах, свой фон, поэтому видна на любом цвете */a.rrS.rrS.rrS{all:unset;box-sizing:border-box;display:inline-block;width:221px;max-width:100%;position:relative;vertical-align:middle;justify-self:start;align-self:center;flex:none;line-height:0;margin:8px 0;border-radius:22px;cursor:pointer;--rra:#120f12;--rrb:#fff;-webkit-tap-highlight-color:transparent}a.rrS.rrS.rrS.w{--rra:#fff8f6;--rrb:#120f12}a.rrS.rrS.rrS svg{all:unset;display:block;width:100%;height:auto;pointer-events:none}a.rrS.rrS.rrS :is(circle,path,rect){stroke:none;opacity:1}a.rrS.rrS.rrS .h{all:unset;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;font-size:12px;line-height:1}a.rrS.rrS.rrS:focus-visible{outline:2px solid #d31f37;outline-offset:3px}@media print{a.rrS.rrS.rrS{display:none}}</style>
 <style>
 /* Главная */
@@ -49,9 +49,9 @@
 .facts {background:var(--mist)}
 .facts .wrap {display:grid;grid-template-columns:1.25fr repeat(3,1fr);align-items:center}
 .facts .lead-in {padding:34px 32px 34px 0;font-size:17px;font-weight:700;line-height:1.45}
-.fact {padding:30px 0 30px clamp(20px,2.6vw,36px);border-left:1px solid #cfd7da}
+.fact {align-self:stretch;padding:30px 0 30px clamp(20px,2.6vw,36px);border-left:1px solid #cfd7da}
 .fact b {display:block;font-size:clamp(34px,3vw,44px);line-height:1;letter-spacing:-.02em}
-.fact span {display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+.fact span {display:block;margin-top:10px;font-size:14px;color:var(--muted);text-wrap:balance}
 
 .products {display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .pcard {position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);min-height:260px;border-radius:var(--radius);overflow:hidden;background:var(--graphite);color:#fff;text-decoration:none;isolation:isolate;transition:transform .25s ease,box-shadow .25s ease}
@@ -115,9 +115,11 @@
   .ncard {grid-template-columns:1fr;grid-template-rows:180px auto}
 }
 @media(max-width:640px){
-  .fact {padding:14px 0 22px 14px}
+  .facts .wrap {grid-template-columns:1fr;padding-bottom:10px}
+  .facts .lead-in {padding-bottom:14px}
+  .fact,.fact:first-of-type {display:grid;grid-template-columns:132px 1fr;align-items:center;padding:14px 0;border-left:0;border-top:1px solid #cfd7da}
   .fact b {font-size:30px}
-  .fact span {font-size:13px}
+  .fact span {margin-top:0;font-size:15px;line-height:1.4}
   .slide h2,.hero h1.slide-title {font-size:clamp(30px,8.4vw,38px)}
   .slide .actions .btn {flex:1 1 100%}
   .icard {flex-direction:column;gap:14px}
@@ -253,8 +255,8 @@
     <div class="wrap">
       <p class="lead-in">ЭЛВИС-ПЛЮС — российский разработчик решений в сфере информационной безопасности.</p>
       <div class="fact"><b>35</b><span>лет на рынке</span></div>
-      <div class="fact"><b>100+</b><span>реализованных проектов</span></div>
-      <div class="fact"><b>XX+</b><span>защищённых устройств</span></div>
+      <div class="fact"><b>1000+</b><span>реализованных проектов</span></div>
+      <div class="fact"><b>50&nbsp;000+</b><span>защищённых устройств по всей стране</span></div>
     </div>
   </section>
 
@@ -324,7 +326,7 @@
   <div class="wrap">
     <nav class="foot-nav" aria-label="Разделы сайта"><a href="#products">Продукты</a><a href="#expertise">Экспертиза</a><a href="#partners">Партнёрам</a><a href="#support">Поддержка</a><a href="#press">Пресс-центр</a><a href="#contacts">О компании</a></nav>
     <div class="foot-cols">
-      <div><img class="logo" src="img/logo-light.svg" width="2812" height="642" alt="ЭЛВИС-ПЛЮС"><p>Российский разработчик средств защиты информации с 1991 года.</p></div>
+      <div><img class="logo" src="img/logo-light.svg" width="2812" height="642" alt="ЭЛВИС-ПЛЮС"><p>Российский разработчик средств защиты информации с 1991 года.</p><div class="social"><a href="https://t.me/Elvis_Plus" target="_blank" rel="noopener">Telegram</a><a href="https://max.ru/join/ZBxti6HxYVElXmAMsgu4gVCCyBhGx2B0Q0wJcqH-zOk" target="_blank" rel="noopener">MAX</a></div></div>
       <div><h4>Телефон</h4><ul><li><a href="tel:+74952760211">+7 (495) 276-02-11</a></li><li>Пн–Пт, 9:00–18:00</li></ul></div>
       <div><h4>Электронная почта</h4><ul><li><a href="mailto:info@elvis.ru">info@elvis.ru</a> — общие вопросы</li><li><a href="mailto:partners@elvis.ru">partners@elvis.ru</a> — партнёрам</li></ul></div>
       <div><h4>Адрес</h4><p>Москва, Зеленоград, Солнечная аллея, д.&nbsp;6, помещение VI, офис&nbsp;7</p><button class="btn btn-ghost" type="button" data-modal="subscribe" style="margin-top:16px">Подписаться на рассылку</button></div>
@@ -336,7 +338,7 @@
     </div>
   </div>
 </footer>
-<script src="site.js?v=2612240342"></script>
+<script src="site.js?v=2612291430"></script>
 <script>
 // Первый экран: три слайда, смена каждые 7 секунд; при наведении и фокусе — пауза; без анимации, если она выключена в системе
 (() => {
