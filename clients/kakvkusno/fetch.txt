@@ -1,0 +1,17 @@
+# Файлы с kakvkusno.ru: <куда> <откуда>
+img/logo.jpg https://kakvkusno.ru/wp-content/uploads/2026/06/cropped-%D0%9B%D0%BE%D0%B3%D0%BE-%D0%9A%D0%90%D0%9A%D0%92%D0%9A%D0%A3%D0%A1%D0%9D%D0%9E-270x270.jpg
+img/zavod.jpg https://kakvkusno.ru/wp-content/uploads/2026/06/c21e47d4-bb10-4074-bd43-9009d6eddda3.jpg
+img/obed.webp https://kakvkusno.ru/wp-content/uploads/2026/06/3aa961e3-3991-44fd-8cd4-83f238e75eb3-2-1.webp
+img/about.png https://kakvkusno.ru/wp-content/uploads/2026/06/IMG_7523.png
+img/tehnika.png https://kakvkusno.ru/wp-content/uploads/2026/06/IMG_7520-2.png
+img/c7507.png https://kakvkusno.ru/wp-content/uploads/2026/06/IMG_7507.png
+img/c7508.png https://kakvkusno.ru/wp-content/uploads/2026/06/IMG_7508.png
+img/c7509.png https://kakvkusno.ru/wp-content/uploads/2026/06/IMG_7509.png
+img/c7510.png https://kakvkusno.ru/wp-content/uploads/2026/06/IMG_7510.png
+img/c7512.png https://kakvkusno.ru/wp-content/uploads/2026/06/IMG_7512.png
+img/c7513.png https://kakvkusno.ru/wp-content/uploads/2026/06/IMG_7513.png
+img/c7514.png https://kakvkusno.ru/wp-content/uploads/2026/06/IMG_7514.png
+img/c7515.png https://kakvkusno.ru/wp-content/uploads/2026/06/IMG_7515.png
+img/c7516.png https://kakvkusno.ru/wp-content/uploads/2026/06/IMG_7516.png
+img/c7517.png https://kakvkusno.ru/wp-content/uploads/2026/06/IMG_7517.png
+policy.docx https://kakvkusno.ru/wp-content/uploads/2026/06/%D0%9F%D0%9E%D0%9B%D0%98%D0%A2%D0%98%D0%9A%D0%90-%D0%9A%D0%9E%D0%9D%D0%A4%D0%98%D0%94%D0%95%D0%9D%D0%A6%D0%98%D0%90%D0%9B%D0%AC%D0%9D%D0%9E%D0%A1%D0%A2%D0%98.docx
