@@ -40,12 +40,12 @@
 <body class="ck">
 <header class="ck-top">
   <div class="ck-wrap">
-    <a class="ck-logo" href="{{ home }}">{% if logo %}<img src="{{ logo }}" alt="{{ name }}" width="480" height="174" />{% else %}{{ name }}{% endif %}</a>
+    <a class="ck-logo" href="{{ base }}">{% if logo %}<img src="{{ logo }}" alt="{{ name }}" width="480" height="174" />{% else %}{{ name }}{% endif %}</a>
     <nav class="ck-nav" aria-label="Разделы">
-      <a href="{{ home }}chay">Каталог</a>
-      <a href="{{ home }}#quiz">Подбор чая</a>
-      <a href="{{ home }}afisha">Афиша</a>
-      <a href="{{ home }}dostavka-i-oplata">Доставка и оплата</a>
+      <a href="{{ base }}chay">Каталог</a>
+      <a href="{{ base }}#quiz">Подбор чая</a>
+      <a href="{{ base }}afisha">Афиша</a>
+      <a href="{{ base }}dostavka-i-oplata">Доставка и оплата</a>
       <a href="{{ account }}" class="ck-nav-account" title="{{ text_account }}"><i class="fa fa-user-o" aria-hidden="true"></i><span class="sr-only">{{ text_account }}</span></a>
     </nav>
     <div class="ck-cart">{{ cart }}</div>
